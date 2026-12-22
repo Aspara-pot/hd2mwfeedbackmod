@@ -1,0 +1,14 @@
+{
+  "version": "0.4.170",
+  "loader": "MDL",
+  "packages": {
+    "en": "cf9fec49f1444ac382e0125d5fda1aaae878f43b47b6bbe9c3d3abf238dd0e5f",
+    "zh-CN": "78a67912b84f589f4d01dc84cd8b97b79b538870b9e19e683ffe09d502ec3781"
+  },
+  "locks": {
+    "guard.py": "5a999dca6d3766203d058608fd871f9ef2fcd118ee78893bdac7a0e82a5b551c",
+    "baseline.json": "528755826b663a0e7172ad041e04865bac5f263c71dbbf0068405b8761a9f8cf",
+    "layout.json": "aa33a914f83cea054c403b514627ca184506bf6de80cf490231419717f40bd11",
+    "tools.lock.json": "ee5c9a45697dcf1f7982b0d814a555e22870229e47ccdfb051211a0dc96456af"
+  }
+}

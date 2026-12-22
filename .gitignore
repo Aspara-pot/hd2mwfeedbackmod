@@ -1,0 +1,8 @@
+.mw/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.zip
+
+/assets/Bitmap4K/9ba626afa44a3aa3.patch_14.static.gpu_resources

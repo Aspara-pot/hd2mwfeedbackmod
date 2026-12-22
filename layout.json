@@ -1,0 +1,1824 @@
+{
+  "en": {
+    "filename": "MW2019-2023-Kill-Feedback-v0.4.170-en.zip",
+    "sha256": "cf9fec49f1444ac382e0125d5fda1aaae878f43b47b6bbe9c3d3abf238dd0e5f",
+    "members": {
+      "Appearance68/9ba626afa44a3aa3.patch_10": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          34
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "dc72b88f45817516bcff49251e4974439e46ebe02d3fbafeca67c93b3319d44d"
+      },
+      "Appearance68/9ba626afa44a3aa3.patch_10.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          34
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "269bcd4cb489293dcff1e5de60fd02bf64d142ca5d5442f1ddc6afa352ae2623"
+      },
+      "Appearance68/9ba626afa44a3aa3.patch_10.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          34
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ArmorIconImages63/9ba626afa44a3aa3.patch_9": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          34
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "210120cb4226ee41d69f35e7b2724f0edaf249fec347f677575d29743c02f446"
+      },
+      "ArmorIconImages63/9ba626afa44a3aa3.patch_9.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          34
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "410360905a56c29aa02f42178a7e689893f83dd99c2ad3839a0975689b28748a"
+      },
+      "ArmorIconImages63/9ba626afa44a3aa3.patch_9.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          34
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "COD20/9ba626afa44a3aa3.patch_0": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          34
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "0b6b088c96119c2a2ce5bdcd611d1ec33a9bcba138c959816cb6c473759e1213"
+      },
+      "COD20/9ba626afa44a3aa3.patch_0.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "975d79e50dbc75a55eb64c2050e96bcbb7f8e08ba70ffce3b7af3eef3338e513"
+      },
+      "COD20/9ba626afa44a3aa3.patch_0.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "COD20/9ba626afa44a3aa3.patch_1": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e93bcfc4e741d005f261ead9cc4de0c6fc3af978eaa43e7f8840f743436989b0"
+      },
+      "COD20/9ba626afa44a3aa3.patch_1.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "668946bab9868b28489bb906205ee1026045c8bcd3ca62a1bdf733c65491351b"
+      },
+      "COD20/9ba626afa44a3aa3.patch_1.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "FeedbackImages/9ba626afa44a3aa3.patch_3": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "5358c1796a38d54aad2313c91a5cd0e0b29398b5e8949807eafa137b26727cda"
+      },
+      "FeedbackImages/9ba626afa44a3aa3.patch_3.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "1f1196ab2eb6e9e54b24ed82e6fd3c94ebd5153f6b8913caaafa682fdbd310b5"
+      },
+      "FeedbackImages/9ba626afa44a3aa3.patch_3.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "FrameImages43/9ba626afa44a3aa3.patch_4": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "ff67f405b23b99148030d9ff4c113439e4fdeedbab6badf715602be366ca8051"
+      },
+      "FrameImages43/9ba626afa44a3aa3.patch_4.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "6053d1eb127fbbb393820b73aa8e52e4a96ec4a1b9132328257cb0a82eb2301f"
+      },
+      "FrameImages43/9ba626afa44a3aa3.patch_4.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "HideNativeCounter/9ba626afa44a3aa3.patch_2": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "a2536300b91d2b10354ef1306f2fac7e3e986cccea729d77a05054270e8b7342"
+      },
+      "HideNativeCounter/9ba626afa44a3aa3.patch_2.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "050b38993bbc948b1561f1315f4eeaea7c5cd8db9582900c3c77c75aba832424"
+      },
+      "HideNativeCounter/9ba626afa44a3aa3.patch_2.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ImageLayers57/9ba626afa44a3aa3.patch_6": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "6334289b69b640bf295f8b50409dd4b9e276f3661eaf0679287870d534d237d7"
+      },
+      "ImageLayers57/9ba626afa44a3aa3.patch_6.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "4f524166cd2943d91c299110e4902df2902c7675d979f7c4cff78d14751a78ca"
+      },
+      "ImageLayers57/9ba626afa44a3aa3.patch_6.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "LICENSE-HD2Runtime.txt": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "72e4e9521b0ba03ea7012aa09688285a2cbc57e2c1f706557c26bec3f8d10d8f"
+      },
+      "Original/9ba626afa44a3aa3.patch_0": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "7212b2c75a7b1d78b4be14ac6292d2e970ea6ad1dbf4a970f7cd8b26c0fb564c"
+      },
+      "Original/9ba626afa44a3aa3.patch_0.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "Original/9ba626afa44a3aa3.patch_0.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "README.txt": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          36
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "830c4208a1c155111482650996c9b30cf7763aaa7017d7787bab933dcc20ced6"
+      },
+      "SharedArt60/9ba626afa44a3aa3.patch_8": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          38
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "2617b487ed5b9a1ce13a4cfc8c31d8c35860bc799f8bae8ba49b89aaf773f007"
+      },
+      "SharedArt60/9ba626afa44a3aa3.patch_8.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          38
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "SharedArt60/9ba626afa44a3aa3.patch_8.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          38
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "THIRD-PARTY-HD2Runtime.md": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          38
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "a5601b433b878f5c95b60807ef89900c4831a3d4925e061b02e547db0e45afbf"
+      },
+      "manifest.json": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          52,
+          38
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "d4936297e77b9e7b8441f814174834d02430ca2e355d373f95d4100fbac26b91"
+      },
+      "KillChainsGlow/9ba626afa44a3aa3.patch_12": {
+        "date": [
+          2026,
+          12,
+          3,
+          21,
+          2,
+          30
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "7d7c5170cdff399cec4e5db5bf5142987993ef727c807b77f0ec291a51c1eed5"
+      },
+      "KillChainsGlow/9ba626afa44a3aa3.patch_12.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          3,
+          21,
+          2,
+          30
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "544efda14612b0c513d5165db58810f3b3d8bf093a16f42e59e92679f16d3bf0"
+      },
+      "KillChainsGlow/9ba626afa44a3aa3.patch_12.stream": {
+        "date": [
+          2026,
+          12,
+          3,
+          21,
+          2,
+          30
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "COD16Counter/9ba626afa44a3aa3.patch_13": {
+        "date": [
+          2026,
+          12,
+          3,
+          21,
+          2,
+          30
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "8e612a0861f94daa116cca81057f2da510601b9a5ad95bf1c282009fd71ab4ba"
+      },
+      "COD16Counter/9ba626afa44a3aa3.patch_13.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          3,
+          21,
+          2,
+          30
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "5ac75799214bc6d9c5a91db6130da73c79171d958dad8add90441f2d2458a67b"
+      },
+      "COD16Counter/9ba626afa44a3aa3.patch_13.stream": {
+        "date": [
+          2026,
+          12,
+          3,
+          21,
+          2,
+          30
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cover-r17.png": {
+        "date": [
+          2026,
+          12,
+          6,
+          8,
+          24,
+          56
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "bc56133ca699fb29a5c396900246496238dd987f3efcd2d1d13f4975926096be"
+      },
+      "Bitmap1080p/9ba626afa44a3aa3.patch_14": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          30
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "23ae2663df256034e25c70409d1df0b625947e5db326a538fb6dfca042832ef1"
+      },
+      "Bitmap1080p/9ba626afa44a3aa3.patch_14.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          30
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "0eb273563f09b522b745442fc1a3a86f63a22d81dd5fa64b42e100ea634e187b"
+      },
+      "Bitmap1080p/9ba626afa44a3aa3.patch_14.stream": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          30
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "Bitmap2K/9ba626afa44a3aa3.patch_14": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          30
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "507cb6cf88cf9d416405c66044d2217fdec7f47610847ac68379b46b05c11049"
+      },
+      "Bitmap2K/9ba626afa44a3aa3.patch_14.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          30
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "a7de332114d44f14de2291dbbaea4d2a1c1344bd09cd270dd717f8419bf9a607"
+      },
+      "Bitmap2K/9ba626afa44a3aa3.patch_14.stream": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          32
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "Bitmap4K/9ba626afa44a3aa3.patch_14": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          32
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "481552bdf7643d0d4bd6142bb750c66c36d50342d945ce4edd3538ff3723d254"
+      },
+      "Bitmap4K/9ba626afa44a3aa3.patch_14.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          32
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "1d7ce21413166682d52cdf0576a34583c67132d6533f2eea8475c5ce64652237"
+      },
+      "Bitmap4K/9ba626afa44a3aa3.patch_14.stream": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          32
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "AUDIO.txt": {
+        "date": [
+          2026,
+          12,
+          7,
+          23,
+          17,
+          6
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "bad8fd17e7da926ad3307f8de7f7f26c6dc6e881eda6e8fa43aaf5cee7be5c8c"
+      },
+      "BUILD.json": {
+        "date": [
+          2026,
+          12,
+          7,
+          23,
+          17,
+          6
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "5dbaa86be2753b921d4580629d890d7545d39d2f6d2a1143b560fbf6e3d4d96c"
+      },
+      "SharedData95/9ba626afa44a3aa3.patch_15": {
+        "date": [
+          2026,
+          12,
+          9,
+          12,
+          48,
+          10
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "eff454f9b41db0432466e3c6de24c8f37f67c5f3958f1b8f5f8da7ce9cfcd4b0"
+      },
+      "SharedData95/9ba626afa44a3aa3.patch_15.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          9,
+          12,
+          48,
+          12
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "ec2c60ac19d0543665d185a2c38398b97a59f74b4e0efa0af8eb1b7f3579d3d8"
+      },
+      "SharedData95/9ba626afa44a3aa3.patch_15.stream": {
+        "date": [
+          2026,
+          12,
+          9,
+          12,
+          48,
+          12
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "structure-star.png": {
+        "date": [
+          2026,
+          12,
+          20,
+          21,
+          0,
+          26
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "94d7f5f0db766afdd66cf00a37f599610b54261a525a423b319cbb5b83e0b295"
+      },
+      "StructureFlag/9ba626afa44a3aa3.patch_15": {
+        "date": [
+          2026,
+          12,
+          20,
+          21,
+          0,
+          26
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "d410de8263bf440a20e9d71ea004c8dbdbb36a14fbfb282e6f84a1aabd5f6caf"
+      },
+      "StructureFlag/9ba626afa44a3aa3.patch_15.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          20,
+          21,
+          0,
+          26
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "1e4d54610f6eb39382a2d130cc86b5e0ddae8088b4204f761f47d64bc60904b2"
+      },
+      "StructureFlag/9ba626afa44a3aa3.patch_15.stream": {
+        "date": [
+          2026,
+          12,
+          20,
+          21,
+          0,
+          26
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "structure-flag.png": {
+        "date": [
+          2026,
+          12,
+          20,
+          21,
+          0,
+          26
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "426b8f517151206548bc42f066de3cf3df0a3637419ebe2a1bdf5b90e3d7f95c"
+      }
+    },
+    "layers": {
+      "Appearance68/9ba626afa44a3aa3.patch_10": {
+        "lua": {
+          "bb09003d4467a34f": "src/modules/Appearance68/cod20_appearance_menu_v069.lua"
+        },
+        "assets": "assets/Appearance68/9ba626afa44a3aa3.patch_10.static",
+        "count": 283
+      },
+      "ArmorIconImages63/9ba626afa44a3aa3.patch_9": {
+        "lua": {},
+        "assets": "assets/ArmorIconImages63/9ba626afa44a3aa3.patch_9.static",
+        "count": 292
+      },
+      "COD20/9ba626afa44a3aa3.patch_0": {
+        "lua": {
+          "1baf983c6ab24024": "src/entry/en/COD20.lua"
+        },
+        "assets": "assets/COD20/9ba626afa44a3aa3.patch_0.static",
+        "count": 1123
+      },
+      "COD20/9ba626afa44a3aa3.patch_1": {
+        "lua": {},
+        "assets": "assets/COD20/9ba626afa44a3aa3.patch_1.static",
+        "count": 2
+      },
+      "FeedbackImages/9ba626afa44a3aa3.patch_3": {
+        "lua": {},
+        "assets": "assets/FeedbackImages/9ba626afa44a3aa3.patch_3.static",
+        "count": 14
+      },
+      "FrameImages43/9ba626afa44a3aa3.patch_4": {
+        "lua": {},
+        "assets": "assets/FrameImages43/9ba626afa44a3aa3.patch_4.static",
+        "count": 3426
+      },
+      "HideNativeCounter/9ba626afa44a3aa3.patch_2": {
+        "lua": {},
+        "assets": "assets/HideNativeCounter/9ba626afa44a3aa3.patch_2.static",
+        "count": 16
+      },
+      "ImageLayers57/9ba626afa44a3aa3.patch_6": {
+        "lua": {},
+        "assets": "assets/ImageLayers57/9ba626afa44a3aa3.patch_6.static",
+        "count": 262
+      },
+      "Original/9ba626afa44a3aa3.patch_0": {
+        "lua": {
+          "1baf983c6ab24024": "src/entry/en/Original.lua"
+        },
+        "assets": null,
+        "count": 1
+      },
+      "SharedArt60/9ba626afa44a3aa3.patch_8": {
+        "lua": {
+          "8ec826ae825308f9": "src/modules/SharedArt60/cod20_feedback_art_v060.lua"
+        },
+        "assets": null,
+        "count": 1
+      },
+      "KillChainsGlow/9ba626afa44a3aa3.patch_12": {
+        "lua": {
+          "d8e1c689bf5a6106": "src/modules/KillChainsGlow/mw_killchains_glow_v0479_data.lua"
+        },
+        "assets": "assets/KillChainsGlow/9ba626afa44a3aa3.patch_12.static",
+        "count": 339
+      },
+      "COD16Counter/9ba626afa44a3aa3.patch_13": {
+        "lua": {
+          "48d7a675edf2cec1": "src/modules/COD16Counter/mw_cod16_counter_v0479_data.lua"
+        },
+        "assets": "assets/COD16Counter/9ba626afa44a3aa3.patch_13.static",
+        "count": 59
+      },
+      "Bitmap1080p/9ba626afa44a3aa3.patch_14": {
+        "lua": {
+          "5b4b9ca40c9b29be": "src/modules/Bitmap1080p/mw_bitmap_profile_r20.lua",
+          "ef3f5e6a973bbde0": "src/modules/Bitmap1080p/mw_headshot_data_v0497_data.lua"
+        },
+        "assets": "assets/Bitmap1080p/9ba626afa44a3aa3.patch_14.static",
+        "count": 10728
+      },
+      "Bitmap2K/9ba626afa44a3aa3.patch_14": {
+        "lua": {
+          "5b4b9ca40c9b29be": "src/modules/Bitmap2K/mw_bitmap_profile_r20.lua",
+          "ef3f5e6a973bbde0": "src/modules/Bitmap2K/mw_headshot_data_v0497_data.lua"
+        },
+        "assets": "assets/Bitmap2K/9ba626afa44a3aa3.patch_14.static",
+        "count": 10510
+      },
+      "Bitmap4K/9ba626afa44a3aa3.patch_14": {
+        "lua": {
+          "5b4b9ca40c9b29be": "src/modules/Bitmap4K/mw_bitmap_profile_r20.lua",
+          "ef3f5e6a973bbde0": "src/modules/Bitmap4K/mw_headshot_data_v0497_data.lua"
+        },
+        "assets": "assets/Bitmap4K/9ba626afa44a3aa3.patch_14.static",
+        "count": 10330
+      },
+      "SharedData95/9ba626afa44a3aa3.patch_15": {
+        "lua": {
+          "0b03d750667610ed": "src/modules/SharedData95/mw_texture_aliases_v0495_data.lua",
+          "e267cd420c3cce8d": "src/modules/SharedData95/mw_static_data_v0495_data.lua"
+        },
+        "assets": "assets/SharedData95/9ba626afa44a3aa3.patch_15.static",
+        "count": 8
+      },
+      "StructureFlag/9ba626afa44a3aa3.patch_15": {
+        "lua": {
+          "0b03d750667610ed": "src/modules/StructureFlag/mw_texture_aliases_v0495_data.lua",
+          "e267cd420c3cce8d": "src/modules/StructureFlag/mw_static_data_v0495_data.lua"
+        },
+        "assets": "assets/StructureFlag/9ba626afa44a3aa3.patch_15.static",
+        "count": 8
+      }
+    },
+    "docs": {
+      "LICENSE-HD2Runtime.txt": "package/LICENSE-HD2Runtime.txt",
+      "README.txt": "package/README.txt",
+      "THIRD-PARTY-HD2Runtime.md": "package/THIRD-PARTY-HD2Runtime.md",
+      "manifest.json": "package/manifest.json",
+      "cover-r17.png": "package/cover-r17.png",
+      "AUDIO.txt": "package/AUDIO.txt",
+      "BUILD.json": "package/BUILD.json",
+      "structure-star.png": "package/structure-star.png",
+      "structure-flag.png": "package/structure-flag.png"
+    }
+  },
+  "zh-CN": {
+    "filename": "MW2019-2023-Kill-Feedback-v0.4.170-zh-CN.zip",
+    "sha256": "78a67912b84f589f4d01dc84cd8b97b79b538870b9e19e683ffe09d502ec3781",
+    "members": {
+      "Appearance68/9ba626afa44a3aa3.patch_10": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "dc72b88f45817516bcff49251e4974439e46ebe02d3fbafeca67c93b3319d44d"
+      },
+      "Appearance68/9ba626afa44a3aa3.patch_10.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "269bcd4cb489293dcff1e5de60fd02bf64d142ca5d5442f1ddc6afa352ae2623"
+      },
+      "Appearance68/9ba626afa44a3aa3.patch_10.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ArmorIconImages63/9ba626afa44a3aa3.patch_9": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "210120cb4226ee41d69f35e7b2724f0edaf249fec347f677575d29743c02f446"
+      },
+      "ArmorIconImages63/9ba626afa44a3aa3.patch_9.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "410360905a56c29aa02f42178a7e689893f83dd99c2ad3839a0975689b28748a"
+      },
+      "ArmorIconImages63/9ba626afa44a3aa3.patch_9.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "COD20/9ba626afa44a3aa3.patch_0": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "fe4eb318fa5a4bde14b728e3df90882fc24284ddd365d1ec666a7fe190f7511d"
+      },
+      "COD20/9ba626afa44a3aa3.patch_0.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "975d79e50dbc75a55eb64c2050e96bcbb7f8e08ba70ffce3b7af3eef3338e513"
+      },
+      "COD20/9ba626afa44a3aa3.patch_0.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "COD20/9ba626afa44a3aa3.patch_1": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e93bcfc4e741d005f261ead9cc4de0c6fc3af978eaa43e7f8840f743436989b0"
+      },
+      "COD20/9ba626afa44a3aa3.patch_1.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "668946bab9868b28489bb906205ee1026045c8bcd3ca62a1bdf733c65491351b"
+      },
+      "COD20/9ba626afa44a3aa3.patch_1.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "FeedbackImages/9ba626afa44a3aa3.patch_3": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "5358c1796a38d54aad2313c91a5cd0e0b29398b5e8949807eafa137b26727cda"
+      },
+      "FeedbackImages/9ba626afa44a3aa3.patch_3.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "1f1196ab2eb6e9e54b24ed82e6fd3c94ebd5153f6b8913caaafa682fdbd310b5"
+      },
+      "FeedbackImages/9ba626afa44a3aa3.patch_3.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "FrameImages43/9ba626afa44a3aa3.patch_4": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "ff67f405b23b99148030d9ff4c113439e4fdeedbab6badf715602be366ca8051"
+      },
+      "FrameImages43/9ba626afa44a3aa3.patch_4.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "6053d1eb127fbbb393820b73aa8e52e4a96ec4a1b9132328257cb0a82eb2301f"
+      },
+      "FrameImages43/9ba626afa44a3aa3.patch_4.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "HideNativeCounter/9ba626afa44a3aa3.patch_2": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "a2536300b91d2b10354ef1306f2fac7e3e986cccea729d77a05054270e8b7342"
+      },
+      "HideNativeCounter/9ba626afa44a3aa3.patch_2.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "050b38993bbc948b1561f1315f4eeaea7c5cd8db9582900c3c77c75aba832424"
+      },
+      "HideNativeCounter/9ba626afa44a3aa3.patch_2.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ImageLayers57/9ba626afa44a3aa3.patch_6": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "6334289b69b640bf295f8b50409dd4b9e276f3661eaf0679287870d534d237d7"
+      },
+      "ImageLayers57/9ba626afa44a3aa3.patch_6.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "4f524166cd2943d91c299110e4902df2902c7675d979f7c4cff78d14751a78ca"
+      },
+      "ImageLayers57/9ba626afa44a3aa3.patch_6.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "LICENSE-HD2Runtime.txt": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "72e4e9521b0ba03ea7012aa09688285a2cbc57e2c1f706557c26bec3f8d10d8f"
+      },
+      "Original/9ba626afa44a3aa3.patch_0": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "f400b4c2491c53ef8810f0ad923610e7c0ed39a68d0b5bb0235571ebf5615adf"
+      },
+      "Original/9ba626afa44a3aa3.patch_0.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "Original/9ba626afa44a3aa3.patch_0.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "README.txt": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "2dca347cf9dc522e4605ec35b561afdcb0c1cb1779fd6e695ed9030abab5f9a8"
+      },
+      "SharedArt60/9ba626afa44a3aa3.patch_8": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "2617b487ed5b9a1ce13a4cfc8c31d8c35860bc799f8bae8ba49b89aaf773f007"
+      },
+      "SharedArt60/9ba626afa44a3aa3.patch_8.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "SharedArt60/9ba626afa44a3aa3.patch_8.stream": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "THIRD-PARTY-HD2Runtime.md": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "a5601b433b878f5c95b60807ef89900c4831a3d4925e061b02e547db0e45afbf"
+      },
+      "manifest.json": {
+        "date": [
+          2026,
+          12,
+          2,
+          6,
+          51,
+          54
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "c7a36ed6996abc1ef53757b4dd9704031ee1baca4ed2dd76105cc2155993e230"
+      },
+      "KillChainsGlow/9ba626afa44a3aa3.patch_12": {
+        "date": [
+          2026,
+          12,
+          3,
+          21,
+          1,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "7d7c5170cdff399cec4e5db5bf5142987993ef727c807b77f0ec291a51c1eed5"
+      },
+      "KillChainsGlow/9ba626afa44a3aa3.patch_12.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          3,
+          21,
+          1,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "544efda14612b0c513d5165db58810f3b3d8bf093a16f42e59e92679f16d3bf0"
+      },
+      "KillChainsGlow/9ba626afa44a3aa3.patch_12.stream": {
+        "date": [
+          2026,
+          12,
+          3,
+          21,
+          1,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "COD16Counter/9ba626afa44a3aa3.patch_13": {
+        "date": [
+          2026,
+          12,
+          3,
+          21,
+          1,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "8e612a0861f94daa116cca81057f2da510601b9a5ad95bf1c282009fd71ab4ba"
+      },
+      "COD16Counter/9ba626afa44a3aa3.patch_13.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          3,
+          21,
+          1,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "5ac75799214bc6d9c5a91db6130da73c79171d958dad8add90441f2d2458a67b"
+      },
+      "COD16Counter/9ba626afa44a3aa3.patch_13.stream": {
+        "date": [
+          2026,
+          12,
+          3,
+          21,
+          1,
+          52
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cover-r17.png": {
+        "date": [
+          2026,
+          12,
+          6,
+          8,
+          24,
+          46
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "bc56133ca699fb29a5c396900246496238dd987f3efcd2d1d13f4975926096be"
+      },
+      "Bitmap1080p/9ba626afa44a3aa3.patch_14": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          6
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "23ae2663df256034e25c70409d1df0b625947e5db326a538fb6dfca042832ef1"
+      },
+      "Bitmap1080p/9ba626afa44a3aa3.patch_14.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          6
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "0eb273563f09b522b745442fc1a3a86f63a22d81dd5fa64b42e100ea634e187b"
+      },
+      "Bitmap1080p/9ba626afa44a3aa3.patch_14.stream": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          6
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "Bitmap2K/9ba626afa44a3aa3.patch_14": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          6
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "507cb6cf88cf9d416405c66044d2217fdec7f47610847ac68379b46b05c11049"
+      },
+      "Bitmap2K/9ba626afa44a3aa3.patch_14.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          6
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "a7de332114d44f14de2291dbbaea4d2a1c1344bd09cd270dd717f8419bf9a607"
+      },
+      "Bitmap2K/9ba626afa44a3aa3.patch_14.stream": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          6
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "Bitmap4K/9ba626afa44a3aa3.patch_14": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          6
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "481552bdf7643d0d4bd6142bb750c66c36d50342d945ce4edd3538ff3723d254"
+      },
+      "Bitmap4K/9ba626afa44a3aa3.patch_14.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          6
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "1d7ce21413166682d52cdf0576a34583c67132d6533f2eea8475c5ce64652237"
+      },
+      "Bitmap4K/9ba626afa44a3aa3.patch_14.stream": {
+        "date": [
+          2026,
+          12,
+          6,
+          11,
+          30,
+          8
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "AUDIO.txt": {
+        "date": [
+          2026,
+          12,
+          7,
+          23,
+          16,
+          58
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "eaf906cde16b0847bb6e77ba8a136ee59011a036057605b43bb8760fd0e8827f"
+      },
+      "BUILD.json": {
+        "date": [
+          2026,
+          12,
+          7,
+          23,
+          16,
+          58
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e1ffb522f88dc856f954fb9da269cdb711c00f54308cdcac3383372b00fe934c"
+      },
+      "SharedData95/9ba626afa44a3aa3.patch_15": {
+        "date": [
+          2026,
+          12,
+          9,
+          12,
+          47,
+          0
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "eff454f9b41db0432466e3c6de24c8f37f67c5f3958f1b8f5f8da7ce9cfcd4b0"
+      },
+      "SharedData95/9ba626afa44a3aa3.patch_15.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          9,
+          12,
+          47,
+          0
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "ec2c60ac19d0543665d185a2c38398b97a59f74b4e0efa0af8eb1b7f3579d3d8"
+      },
+      "SharedData95/9ba626afa44a3aa3.patch_15.stream": {
+        "date": [
+          2026,
+          12,
+          9,
+          12,
+          47,
+          0
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "structure-star.png": {
+        "date": [
+          2026,
+          12,
+          20,
+          21,
+          0,
+          10
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "94d7f5f0db766afdd66cf00a37f599610b54261a525a423b319cbb5b83e0b295"
+      },
+      "StructureFlag/9ba626afa44a3aa3.patch_15": {
+        "date": [
+          2026,
+          12,
+          20,
+          21,
+          0,
+          10
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "d410de8263bf440a20e9d71ea004c8dbdbb36a14fbfb282e6f84a1aabd5f6caf"
+      },
+      "StructureFlag/9ba626afa44a3aa3.patch_15.gpu_resources": {
+        "date": [
+          2026,
+          12,
+          20,
+          21,
+          0,
+          10
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "1e4d54610f6eb39382a2d130cc86b5e0ddae8088b4204f761f47d64bc60904b2"
+      },
+      "StructureFlag/9ba626afa44a3aa3.patch_15.stream": {
+        "date": [
+          2026,
+          12,
+          20,
+          21,
+          0,
+          10
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "structure-flag.png": {
+        "date": [
+          2026,
+          12,
+          20,
+          21,
+          0,
+          10
+        ],
+        "system": 0,
+        "attr": 25165824,
+        "sha256": "426b8f517151206548bc42f066de3cf3df0a3637419ebe2a1bdf5b90e3d7f95c"
+      }
+    },
+    "layers": {
+      "Appearance68/9ba626afa44a3aa3.patch_10": {
+        "lua": {
+          "bb09003d4467a34f": "src/modules/Appearance68/cod20_appearance_menu_v069.lua"
+        },
+        "assets": "assets/Appearance68/9ba626afa44a3aa3.patch_10.static",
+        "count": 283
+      },
+      "ArmorIconImages63/9ba626afa44a3aa3.patch_9": {
+        "lua": {},
+        "assets": "assets/ArmorIconImages63/9ba626afa44a3aa3.patch_9.static",
+        "count": 292
+      },
+      "COD20/9ba626afa44a3aa3.patch_0": {
+        "lua": {
+          "1baf983c6ab24024": "src/entry/zh-CN/COD20.lua"
+        },
+        "assets": "assets/COD20/9ba626afa44a3aa3.patch_0.static",
+        "count": 1123
+      },
+      "COD20/9ba626afa44a3aa3.patch_1": {
+        "lua": {},
+        "assets": "assets/COD20/9ba626afa44a3aa3.patch_1.static",
+        "count": 2
+      },
+      "FeedbackImages/9ba626afa44a3aa3.patch_3": {
+        "lua": {},
+        "assets": "assets/FeedbackImages/9ba626afa44a3aa3.patch_3.static",
+        "count": 14
+      },
+      "FrameImages43/9ba626afa44a3aa3.patch_4": {
+        "lua": {},
+        "assets": "assets/FrameImages43/9ba626afa44a3aa3.patch_4.static",
+        "count": 3426
+      },
+      "HideNativeCounter/9ba626afa44a3aa3.patch_2": {
+        "lua": {},
+        "assets": "assets/HideNativeCounter/9ba626afa44a3aa3.patch_2.static",
+        "count": 16
+      },
+      "ImageLayers57/9ba626afa44a3aa3.patch_6": {
+        "lua": {},
+        "assets": "assets/ImageLayers57/9ba626afa44a3aa3.patch_6.static",
+        "count": 262
+      },
+      "Original/9ba626afa44a3aa3.patch_0": {
+        "lua": {
+          "1baf983c6ab24024": "src/entry/zh-CN/Original.lua"
+        },
+        "assets": null,
+        "count": 1
+      },
+      "SharedArt60/9ba626afa44a3aa3.patch_8": {
+        "lua": {
+          "8ec826ae825308f9": "src/modules/SharedArt60/cod20_feedback_art_v060.lua"
+        },
+        "assets": null,
+        "count": 1
+      },
+      "KillChainsGlow/9ba626afa44a3aa3.patch_12": {
+        "lua": {
+          "d8e1c689bf5a6106": "src/modules/KillChainsGlow/mw_killchains_glow_v0479_data.lua"
+        },
+        "assets": "assets/KillChainsGlow/9ba626afa44a3aa3.patch_12.static",
+        "count": 339
+      },
+      "COD16Counter/9ba626afa44a3aa3.patch_13": {
+        "lua": {
+          "48d7a675edf2cec1": "src/modules/COD16Counter/mw_cod16_counter_v0479_data.lua"
+        },
+        "assets": "assets/COD16Counter/9ba626afa44a3aa3.patch_13.static",
+        "count": 59
+      },
+      "Bitmap1080p/9ba626afa44a3aa3.patch_14": {
+        "lua": {
+          "5b4b9ca40c9b29be": "src/modules/Bitmap1080p/mw_bitmap_profile_r20.lua",
+          "ef3f5e6a973bbde0": "src/modules/Bitmap1080p/mw_headshot_data_v0497_data.lua"
+        },
+        "assets": "assets/Bitmap1080p/9ba626afa44a3aa3.patch_14.static",
+        "count": 10728
+      },
+      "Bitmap2K/9ba626afa44a3aa3.patch_14": {
+        "lua": {
+          "5b4b9ca40c9b29be": "src/modules/Bitmap2K/mw_bitmap_profile_r20.lua",
+          "ef3f5e6a973bbde0": "src/modules/Bitmap2K/mw_headshot_data_v0497_data.lua"
+        },
+        "assets": "assets/Bitmap2K/9ba626afa44a3aa3.patch_14.static",
+        "count": 10510
+      },
+      "Bitmap4K/9ba626afa44a3aa3.patch_14": {
+        "lua": {
+          "5b4b9ca40c9b29be": "src/modules/Bitmap4K/mw_bitmap_profile_r20.lua",
+          "ef3f5e6a973bbde0": "src/modules/Bitmap4K/mw_headshot_data_v0497_data.lua"
+        },
+        "assets": "assets/Bitmap4K/9ba626afa44a3aa3.patch_14.static",
+        "count": 10330
+      },
+      "SharedData95/9ba626afa44a3aa3.patch_15": {
+        "lua": {
+          "0b03d750667610ed": "src/modules/SharedData95/mw_texture_aliases_v0495_data.lua",
+          "e267cd420c3cce8d": "src/modules/SharedData95/mw_static_data_v0495_data.lua"
+        },
+        "assets": "assets/SharedData95/9ba626afa44a3aa3.patch_15.static",
+        "count": 8
+      },
+      "StructureFlag/9ba626afa44a3aa3.patch_15": {
+        "lua": {
+          "0b03d750667610ed": "src/modules/StructureFlag/mw_texture_aliases_v0495_data.lua",
+          "e267cd420c3cce8d": "src/modules/StructureFlag/mw_static_data_v0495_data.lua"
+        },
+        "assets": "assets/StructureFlag/9ba626afa44a3aa3.patch_15.static",
+        "count": 8
+      }
+    },
+    "docs": {
+      "LICENSE-HD2Runtime.txt": "package/LICENSE-HD2Runtime.txt",
+      "README.txt": "zh-CN/package/README.txt",
+      "THIRD-PARTY-HD2Runtime.md": "package/THIRD-PARTY-HD2Runtime.md",
+      "manifest.json": "zh-CN/package/manifest.json",
+      "cover-r17.png": "package/cover-r17.png",
+      "AUDIO.txt": "zh-CN/package/AUDIO.txt",
+      "BUILD.json": "zh-CN/package/BUILD.json",
+      "structure-star.png": "package/structure-star.png",
+      "structure-flag.png": "package/structure-flag.png"
+    }
+  }
+}

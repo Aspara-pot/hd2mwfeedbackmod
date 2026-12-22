@@ -1,0 +1,16 @@
+* -text
+/assets/Appearance68/9ba626afa44a3aa3.patch_10.static.gpu_resources filter=lfs diff=lfs merge=lfs -text
+/assets/Bitmap1080p/9ba626afa44a3aa3.patch_14.static.gpu_resources filter=lfs diff=lfs merge=lfs -text
+/assets/Bitmap2K/9ba626afa44a3aa3.patch_14.static.gpu_resources filter=lfs diff=lfs merge=lfs -text
+/assets/Bitmap4K/9ba626afa44a3aa3.patch_14.static.gpu_resources.zlib filter=lfs diff=lfs merge=lfs -text
+/assets/FeedbackImages/9ba626afa44a3aa3.patch_3.static.gpu_resources filter=lfs diff=lfs merge=lfs -text
+/assets/FrameImages43/9ba626afa44a3aa3.patch_4.static.gpu_resources filter=lfs diff=lfs merge=lfs -text
+/assets/ImageLayers57/9ba626afa44a3aa3.patch_6.static.gpu_resources filter=lfs diff=lfs merge=lfs -text
+/assets/KillChainsGlow/9ba626afa44a3aa3.patch_12.static.gpu_resources filter=lfs diff=lfs merge=lfs -text
+/reference/resources.csv filter=lfs diff=lfs merge=lfs -text
+/src/modules/Bitmap1080p/mw_headshot_data_v0497_data.lua filter=lfs diff=lfs merge=lfs -text
+/src/modules/Bitmap2K/mw_headshot_data_v0497_data.lua filter=lfs diff=lfs merge=lfs -text
+/src/modules/Bitmap4K/mw_headshot_data_v0497_data.lua filter=lfs diff=lfs merge=lfs -text
+/src/modules/SharedArt60/cod20_feedback_art_v060.lua filter=lfs diff=lfs merge=lfs -text
+/src/modules/SharedData95/mw_static_data_v0495_data.lua filter=lfs diff=lfs merge=lfs -text
+/src/modules/StructureFlag/mw_static_data_v0495_data.lua filter=lfs diff=lfs merge=lfs -text

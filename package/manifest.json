@@ -1,0 +1,118 @@
+{
+  "Version": 1,
+  "Guid": "a8b0ea1b-cc74-5b19-83a1-fb9c0df404d5",
+  "Name": "MW2019 & 2023 Kill Feedback v0.4.170",
+  "Description": "You can switch between MW2019 and MW2023 feedback and sound effects in the MDL menu. Before launching the game, remember to select the matching resolution in Options.",
+  "Options": [
+    {
+      "Name": "Crosshair style",
+      "Description": "COD crosshair feedback by default. Caption style is selected only in MDL.",
+      "SubOptions": [
+        {
+          "Name": "COD crosshair feedback (default)",
+          "Description": "Use custom hitmarker feedback.",
+          "Include": [
+            "COD20",
+            "FeedbackImages",
+            "FrameImages43",
+            "ImageLayers57",
+            "SharedArt60",
+            "ArmorIconImages63",
+            "Appearance68",
+            "KillChainsGlow"
+          ]
+        },
+        {
+          "Name": "Original crosshair",
+          "Description": "Use the original crosshair without custom hitmarkers.",
+          "Include": [
+            "Original",
+            "FeedbackImages",
+            "ImageLayers57",
+            "SharedArt60",
+            "Appearance68",
+            "KillChainsGlow"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Kill counter",
+      "Description": "COD16 shares the caption XP timeout.",
+      "SubOptions": [
+        {
+          "Name": "COD16 counter (default)",
+          "Description": "Centered near bottom; hides native counter.",
+          "Include": [
+            "COD16Counter",
+            "HideNativeCounter"
+          ]
+        },
+        {
+          "Name": "Native counter",
+          "Description": "Show native counter only.",
+          "Include": [
+            "FeedbackImages"
+          ]
+        },
+        {
+          "Name": "Off",
+          "Description": "Hide both counters.",
+          "Include": [
+            "HideNativeCounter"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "XP and caption bitmap quality",
+      "Description": "Shared by COD16 and COD20. Select ONE resource pool before launching. Changing this option requires reapplying the mod and restarting the game. FPS stays in MDL.",
+      "SubOptions": [
+        {
+          "Name": "1080p (default, lower memory)",
+          "Description": "Prebaked text bitmaps; other quality pools are excluded.",
+          "Include": [
+            "Bitmap1080p"
+          ]
+        },
+        {
+          "Name": "2K (2560x1440)",
+          "Description": "Prebaked text bitmaps; other quality pools are excluded.",
+          "Include": [
+            "Bitmap2K"
+          ]
+        },
+        {
+          "Name": "4K (3840x2160)",
+          "Description": "Prebaked text bitmaps; other quality pools are excluded.",
+          "Include": [
+            "Bitmap4K"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Structure destruction icon",
+      "Description": "White previews show the shape. Custom colors take priority.",
+      "SubOptions": [
+        {
+          "Name": "Starburst (default)",
+          "Description": "Original orange starburst.",
+          "Image": "structure-star.png",
+          "Include": [
+            "SharedData95"
+          ]
+        },
+        {
+          "Name": "Flag",
+          "Description": "Light blue flag without the shield.",
+          "Image": "structure-flag.png",
+          "Include": [
+            "StructureFlag"
+          ]
+        }
+      ]
+    }
+  ],
+  "IconPath": "cover-r17.png"
+}

@@ -1,0 +1,118 @@
+{
+  "Version": 1,
+  "Guid": "a8b0ea1b-cc74-5b19-83a1-fb9c0df404d5",
+  "Name": "MW2019 & 2023 击杀反馈 v0.4.170",
+  "Description": "可在MDL菜单中更换MW2019和2023的反馈和音效，启动游戏前记得在选项中勾选对应的分辨率",
+  "Options": [
+    {
+      "Name": "准星风格",
+      "Description": "默认COD风格准星反馈；字幕风格仅在MDL设置中切换。",
+      "SubOptions": [
+        {
+          "Name": "COD风格准星反馈（默认开启）",
+          "Description": "启用模组准星反馈。",
+          "Include": [
+            "COD20",
+            "FeedbackImages",
+            "FrameImages43",
+            "ImageLayers57",
+            "SharedArt60",
+            "ArmorIconImages63",
+            "Appearance68",
+            "KillChainsGlow"
+          ]
+        },
+        {
+          "Name": "原版准星",
+          "Description": "使用游戏原版准星，关闭自定义十字。",
+          "Include": [
+            "Original",
+            "FeedbackImages",
+            "ImageLayers57",
+            "SharedArt60",
+            "Appearance68",
+            "KillChainsGlow"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "击杀计数显示",
+      "Description": "COD16计数与字幕XP统计共用超时窗口。",
+      "SubOptions": [
+        {
+          "Name": "COD16连杀计数（默认）",
+          "Description": "底部居中；隐藏原版计数。",
+          "Include": [
+            "COD16Counter",
+            "HideNativeCounter"
+          ]
+        },
+        {
+          "Name": "游戏原版计数",
+          "Description": "仅显示游戏原版计数。",
+          "Include": [
+            "FeedbackImages"
+          ]
+        },
+        {
+          "Name": "关闭计数",
+          "Description": "隐藏两种计数。",
+          "Include": [
+            "HideNativeCounter"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "字幕与 XP 位图清晰度",
+      "Description": "同时应用于 COD16、COD20。仅加载所选的一套位图；更改后重新应用 MOD 并重启游戏。帧率仍在 MDL 中调整。",
+      "SubOptions": [
+        {
+          "Name": "1080p（默认，低显存）",
+          "Description": "预烘焙文字位图；另外两档资源不进入加载范围。",
+          "Include": [
+            "Bitmap1080p"
+          ]
+        },
+        {
+          "Name": "2K (2560x1440)",
+          "Description": "预烘焙文字位图；另外两档资源不进入加载范围。",
+          "Include": [
+            "Bitmap2K"
+          ]
+        },
+        {
+          "Name": "4K (3840x2160)",
+          "Description": "预烘焙文字位图；另外两档资源不进入加载范围。",
+          "Include": [
+            "Bitmap4K"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "构筑破坏图标",
+      "Description": "白色预览仅展示形状，已保存的自定义颜色优先。",
+      "SubOptions": [
+        {
+          "Name": "星芒（默认）",
+          "Description": "原版橙色星芒。",
+          "Image": "structure-star.png",
+          "Include": [
+            "SharedData95"
+          ]
+        },
+        {
+          "Name": "旗帜",
+          "Description": "浅蓝色旗帜，无底板和外框。",
+          "Image": "structure-flag.png",
+          "Include": [
+            "StructureFlag"
+          ]
+        }
+      ]
+    }
+  ],
+  "IconPath": "cover-r17.png"
+}
