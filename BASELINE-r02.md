@@ -4,7 +4,7 @@
 
 ## 构建与验证
 
-在本目录使用 Windows PowerShell。已核查的环境为 64 位 CPython 3.12.10 和 Lupa 2.8，使用标准库 zipfile 及随 Python 提供的 zlib。-I 禁用用户级包和 PYTHONPATH，-B 禁止字节码缓存。不要使用 -O。构建过程无需网络、游戏目录、BSL、旧 Runtime 或其他项目的 ZIP。工程路径按项目安全规则固定在 [workspace]\work\mw-mdl-main 的 r 开头修订目录。迁往其他项目需先适配 guard.py。
+在本目录使用 Windows PowerShell。已核查的环境为 64 位 CPython 3.12.10 和 Lupa 2.8，使用标准库 zipfile 及随 Python 提供的 zlib。-I 禁用用户级包和 PYTHONPATH，-B 禁止字节码缓存。不要使用 -O。构建过程无需网络、游戏目录、BSL、旧 Runtime 或其他项目的 ZIP。工程路径按项目安全规则固定在 D:\ChatGPT\HD2_modtest\work\mw-mdl-main 的 r 开头修订目录。迁往其他项目需先适配 guard.py。
 
 ```powershell
 python -I -B main.py all --id local001

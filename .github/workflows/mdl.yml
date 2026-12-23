@@ -35,8 +35,31 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: github.ref_type == 'tag'
         with:
-          name: private-rehearsal
+          name: verified-bilingual-release
           path: .mw/releases/*/*/*
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
+
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.repository == 'Aspara-pot/hd2mwfeedbackmod'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Verify and stage the bilingual release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n verified-bilingual-release -D output
+          cd output
+          sha256sum -c SHA256SUMS.txt
+          jq -e --arg tag "$TAG" --arg head "$GITHUB_SHA" '.tag == $tag and .commit == $head and .tests == 96' release.json
+          printf '%s\n' "MW2019 & MW2023 Kill Feedback for Helldivers 2. Requires MDL." "Choose one ZIP (en or zh-CN). Verified offline only." "Uses code / research from HD2Runtime by SkyeShade https://github.com/SkyeShade/HD2Runtime" > ../notes.txt
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --draft --verify-tag --title "HD2 MW Feedback Mod $TAG" --notes-file ../notes.txt "MW2019-2023-Kill-Feedback-$TAG-en.zip" "MW2019-2023-Kill-Feedback-$TAG-zh-CN.zip" SHA256SUMS.txt release.json

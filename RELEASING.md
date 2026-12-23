@@ -21,4 +21,4 @@ python -I -B pipeline.py release --id rel001
 
 发布命令要求 HEAD 与 release.json 的 v 标签匹配，构建前后检查工作区，使用新的严格构建与回放。通过后在 .mw/releases/v版本号/构建编号 生成两个原始 ZIP、SHA256SUMS.txt 和 release.json。最后以 PASS local release 为准。失败保留原目录，下次换编号。动作只在本地暂存。
 
-GitHub Actions 对 PR 运行 dev，在 main 上运行 ci，标签要求 release 并保留 14 天供复核。人工核对标签、提交、双语包哈希、依赖与已知限制后才发布。回退按上一稳定标签新建检出，校验双语包哈希，保留问题版本的证据。
+GitHub Actions 对 PR 运行 dev，在 main 上运行 ci，标签要求 release 并保留 7 天供复核，独立作业将校验过的附件写入草稿。人工核对标签、提交、双语包哈希、依赖与已知限制后才发布。回退按上一稳定标签新建检出，校验双语包哈希，保留问题版本的证据。

@@ -1,13 +1,10 @@
-4K GPU 数据通过 zlib 无损传输，使用 pipeline.py 进行构建时自动校验及还原。请勿直接提交解压副本。
-
-# Private CI · 0.4.170
-
-Uses code / research from HD2Runtime by SkyeShade
-https://github.com/SkyeShade/HD2Runtime
-
-此独立私有快照仅供云端演练。BUILD.json 的父包路径已缩短，交付哈希与本地正式版本不同。不得作为原版重新分发。仅以 v0.4.170-private.1 标签进行演练。当前只使用 MDL。
-
 # MW 击杀反馈 · MDL
+
+[下载正式版 / Releases](https://github.com/Aspara-pot/hd2mwfeedbackmod/releases/latest) · [构建状态](https://github.com/Aspara-pot/hd2mwfeedbackmod/actions)
+
+MW2019 和 MW2023 双风格击杀反馈。下载时选择 en 或 zh-CN 中的一份 ZIP。开发者请用 Git LFS 克隆，运行 pipeline.py 时自动解压并校验 4K 素材。
+
+Uses code / research from HD2Runtime by SkyeShade https://github.com/SkyeShade/HD2Runtime · [许可](package/LICENSE-HD2Runtime.txt)
 
 维护基线为 **v0.4.170**。使用 Windows x64、CPython 3.12.10、Lupa 2.8、Git 和 Git LFS。运行时只用 MDL，HD2Data 提供事件。旧 BSL 和 Runtime 不接入新工程。保留授权文件和历史来源记录。
 
@@ -38,6 +35,6 @@ doctor 检查锁定版本、构建输入和 LFS 内容。ci 从源码重建两�
 
 每包 60 项、17 个资源层、37,402 个资源、16 个 Lua 载荷。2 语言 × 2 准星 × 2 VM × 2 风格，每组模拟正常、队友、重复、统计提前、迟到、缺失。逐项看击杀、XP、音频请求、Killchains 与字幕。另验命中、位移动效和位图。Hub 0.7.0 为离线夹具，不能证明游戏加载、真实归属、实际听感或 FPS。
 
-## GitHub
+## 发布
 
-先建空的私有仓库，复查素材权利、构建元数据内历史绝对路径、LFS 额度和 Actions 权限。首次推送前在本地完成 git lfs fsck 和全新检出回归。只推本仓库及确认的标签。工作流只读仓库，标签产物需人工检查才可作为 GitHub Release 附件。不要推送上级仓库、.mw、游戏文件或冷库。
+正式版本标签通过验证后，由独立作业生成发布草稿。人工复核哈希后发布。0.4.170 保留旧文档中的历史路径以复现原始 ZIP，无须该路径。第三方素材及代码遵循各自授权。

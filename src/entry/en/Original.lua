@@ -9974,7 +9974,7 @@ MDL标题：MW2019 & 2023 击杀反馈 / MW2019 &2023 KILL FEEDBACK。管理器�
 需要MDL3与公开HD2 Data Hub API1。离线检查dev43的GUI/audio2和旧audio1/缺GUI能力回退，不能保证所有历史或未来二进制版本；后续版本须保留公开接口。美术、原字体、原普通命中白色/击杀红色、COD16橙色DOT/蓝色构筑源素材、声音PCM和既有GPU档案均保留，只添加原COD20破甲图标缓存。
 
 探针每10秒追加：
-[local]/runtime/probe.jsonl
+C:/Users/cui13/Documents/ChatGPT/HD2_modtest/work/cod20-modern-feedback-20261102/r48/runtime/probe.jsonl
 并输出MDL控制台。meta.lifetime及subtitle_active/subtitle_queued、kill_audio_queued、hit_audio_queued、construction_core_pending、installation_watches等计数可区分活跃对象、待处理工作和有界历史。vm_heap_kib是共享Lua VM堆，不是本模组独占内存；os.clock回退约1ms精度，统计的是Lua调用耗时，不能直接换算整机CPU/GPU占用。音频dropped是拒绝/忙碌提交次数，包含重试；MDL拥有固定声道，audio_reclaimed占位为0不表示未回收。
 
 English: v0.4.64 adds shared caption and XP offsets with a persistent position preview. The existing performance changes are included. Cache the original COD20 armor icon's37 whole frames and midframes, with exact original RGBA/blue tint and screen transforms. Reuse existing font images behind the unchanged scan edge/glow; entry filtering may change slightly, stable captions remain unchanged. Skip empty work, reduce redundant menu reads and probe allocations, and add bounded lifecycle gauges.0.4.62 construction latency fixes and50ms eggs remain. No forced global GC. Four mutually exclusive same-GUID packages; offline verified, game validation pending.

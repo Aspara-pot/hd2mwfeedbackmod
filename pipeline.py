@@ -54,7 +54,7 @@ def main():
     args=cli.parse_args()
     dev=args.action=='dev'
     r=preflight(dev)
-    tag='v'+r['version']+'-private.1'
+    tag='v'+r['version']
     if args.action=='doctor':
         print('PASS',tag,'MDL',platform.python_version(),'Lupa',lupa.__version__)
         return
