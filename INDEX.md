@@ -16,4 +16,4 @@
 
 在工程根目录运行 `python -I -B tools/context.py 爆头 M15`。默认检查 GitHub main，按同一提交读取状态与匹配资料。关键词按任一命中，支持编号。离线用 `--offline` 读本地 HEAD。历史 r02 的路径与行号仅用于定位，本地证据按 [来源表](docs/history/sources.csv) 追溯，原始报告和冷库未上传。
 
-要改代码时先看 git status，干净且仅落后时可用 git pull --ff-only，再检查 Git LFS。更新交接页并按文件提交，复核 git show 后运行 `python -I -B tools/context.py --push`。仅在已授权时推送干净的 main，需本机 GitHub 写权限。分叉时先人工合并。同步不会发布新版。
+开发时按[自动化说明](AUTOMATION.md)执行。新结论见[开发经验](docs/lessons.md)。

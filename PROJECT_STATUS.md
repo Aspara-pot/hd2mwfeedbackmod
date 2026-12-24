@@ -1,5 +1,15 @@
 # MW 开发交接
 
+## 开发记录 #1
+
+[任务 #1](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/1) · 接入任务登记、经验记录、验证后推送和云端结果回写
+
+后续与验证边界　本轮只调整开发流程。未进行实机测试，正式发布须单独确认。
+
+构建结果见任务页。
+
+<!-- end 开发记录 #1 -->
+
 当前正式版 [0.4.170](https://github.com/Aspara-pot/hd2mwfeedbackmod/releases/tag/v0.4.170) · MDL · 双语 ZIP 的 SHA-256 见 [release.json](release.json)。main 可含后续资料更新，复现正式包以标签为准。
 
 已完成源码、素材、历史知识与同步入口整理。[发布构建](https://github.com/Aspara-pot/hd2mwfeedbackmod/actions/runs/51251315680) 已通过，96 组离线事件回放使用 Hub 0.7.0 夹具。未验证实机音频、联网归属和 FPS。未改玩法。

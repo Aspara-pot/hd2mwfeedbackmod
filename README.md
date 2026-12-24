@@ -28,10 +28,7 @@ doctor 检查锁定版本、构建输入和 LFS 内容。ci 从源码重建两�
 
 ## 一次更新
 
-1. 从 main 建立 codex/mw-问题简述 分支，按 Issue 记录版本、MDL 和 Hub、触发顺序与预期。先固定复现用例。公共逻辑涉及 src/entry 下中英两套 COD20 和 Original 入口。
-2. 修改后执行 `python -I -B pipeline.py dev --id dev001`。开发模式仍验证结构、双 VM、36 种安装组合及回放，产物沿用当前版本，仅限内部测试。检查 .mw/builds/dev001/all-*.json 和最终 PASS。已构建编号也可用 `python -I -B main.py test --id dev001 --development` 重测。
-3. PR 写明反例、修复、预期不变项及未实测场景。对照 [发布流程](RELEASING.md) 更新版本锁，严格验证通过再合并。分析包内 BUILD.json 的历史路径仅用于来源追溯，工程不读取这些路径。
-4. 变更日志见 [CHANGELOG](CHANGELOG.md)。旧工程结构说明见 [r02 快照](BASELINE-r02.md)，其中旧目录和构建命令仅供历史参考。
+按[日常开发](AUTOMATION.md)创建任务、测试并同步。公共逻辑要核对中英文 COD20 和 Original 四入口。日常提交不发布正式版。正式发布见 [发布流程](RELEASING.md)。[更新记录](CHANGELOG.md) · [历史结构](BASELINE-r02.md)
 
 ## 测试边界
 

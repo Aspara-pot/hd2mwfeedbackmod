@@ -70,3 +70,7 @@ if args.terms:
             line = " | ".join(map(str, fields))
             if any(term.casefold() in line.casefold() for term in args.terms):
                 print(line)
+
+    for entry in read("docs/lessons.md").split("\n## ")[1:]:
+        if any(term.casefold() in entry.casefold() for term in args.terms):
+            print(entry.strip())
