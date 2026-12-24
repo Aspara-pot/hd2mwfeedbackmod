@@ -54,7 +54,9 @@ def load_inputs(source_override=None, zip_path=None):
     with ZipFile(io.BytesIO(raw_zip)) as z:
         cod = read_layer(z, "COD20/9ba626afa44a3aa3.patch_0")
         source = lua_payload(cod, ENTRY)
-        art = lua_payload(read_layer(z, "SharedArt60/9ba626afa44a3aa3.patch_8"))
+        shared = read_layer(z, "SharedArt60/9ba626afa44a3aa3.patch_8")
+        art = lua_payload(shared, ART)
+        feed = "mods/codex/mw_personal_feed"
         appearance = lua_payload(read_layer(z, "Appearance68/9ba626afa44a3aa3.patch_10"), APPEARANCE)
         counter = lua_payload(read_layer(z, "COD16Counter/9ba626afa44a3aa3.patch_13"), COUNTER)
         glow = lua_payload(read_layer(z, "KillChainsGlow/9ba626afa44a3aa3.patch_12"), GLOW)
@@ -71,7 +73,7 @@ def load_inputs(source_override=None, zip_path=None):
         "script": script.encode(),
         "options": (HERE / "mdl_options_dev21.lua").open('rb').read(),
         "source": source,
-        "modules": {ART: art, APPEARANCE: appearance, COUNTER: counter, GLOW: glow},
+        "modules": {feed: lua_payload(shared, feed), ART: art, APPEARANCE: appearance, COUNTER: counter, GLOW: glow},
     }
 
 

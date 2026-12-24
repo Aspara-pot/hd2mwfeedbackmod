@@ -91,6 +91,24 @@ local canvas_visible = 0
 local canvas_status = {}
 MDL3.audio.api = 2
 MDL3.gui = {api = 1, canvas = function(spec)
+    if spec.layer == 46 then
+        local next_frame = {}
+        return {
+            screen = function() return {w=1920,h=1080} end,
+            begin = function() next_frame = {} end,
+            measure = function(_,text,size) return #text*size*.45 end,
+            text = function(_,text,x,y,opts)
+                next_frame[#next_frame+1]={text=text,x=x,y=y,size=opts.size,color=opts.color}
+            end,
+            image = function(_,name,x,y,w,h,opts)
+                assert(python_material(name),name)
+                next_frame[#next_frame+1]={icon=name,w=w,h=h,x=x,y=y}
+            end,
+            finish = function() fixture_feed_frame=next_frame end,
+            clear = function() fixture_feed_frame={} end,
+            destroy = function() fixture_feed_frame={} end,
+        }
+    end
     assert(spec.units == 'pixels' and spec.layer == 99)
     count('canvas_create', 'hit', false)
     local pending = 0

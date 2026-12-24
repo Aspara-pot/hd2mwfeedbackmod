@@ -1,9 +1,9 @@
 {
-  "version": "0.4.171",
+  "version": "0.4.172",
   "parent": {
-    "path": "MW2019-2023-Kill-Feedback-v0.4.170-en.zip",
-    "sha256": "2266110d4909fa38cec58b7dd77d9d9fcccc8eff580c24ddf2f8b55508fb3755",
-    "size": 73721851
+    "path": "MW2019-2023-Kill-Feedback-v0.4.171-en.zip",
+    "sha256": "956b4959ff1df8a26848693508e04e0fbc1f879e0bf26c45521c46cce6004ea7",
+    "size": 73730159
   },
   "game_verified": false,
   "installed": false

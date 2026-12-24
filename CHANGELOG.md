@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #3
+
+[任务 #3](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/3) · 0.4.172 增加原生字体个人击杀列表、合并动画及局外滚动预览
+
+<!-- end 开发记录 #3 -->
+
 ## 开发记录 #2
 
 [任务 #2](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/2) · 0.4.171 修复断头击杀结算、COD16 坏和壞的阴影，补全音效关闭选项

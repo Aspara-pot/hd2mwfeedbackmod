@@ -1,3 +1,4 @@
+0.4.172 Personal kill feed uses the MDL native menu font. Adjust position and size or disable inferred weapon and explosion icons. Unknown icons stay blank. Anonymous credits are omitted.
 0.4.171 Count a lethal face break once with tier and headshot awards. Restore COD16 glyph shadows. Added Off for light/medium headshots, heavy headshots and construction breaks.
 0.4.170 Based on 0.4.169. Soft shadows for COD20 captions and settled XP.
 0.4.169 Based on 0.4.168. Add the MW2019 Z bitmap for NEUTRALIZED.

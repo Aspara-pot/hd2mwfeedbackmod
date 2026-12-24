@@ -894,12 +894,12 @@ return function(options)
      else q={private_kill=true,event=name,data_provider='HD2Data',local_killer=true,enemy=true,
              mission=nil,time=nil,frame=nil,entity_id=nil,semantic_id=nil,type=nil,cod16_headshot=nil,
              distance=nil,confirm_key=nil,score_identity=nil,bf4_headshot=nil,decapitated_headshot=nil} end
-     q.mission=namespace(e.mission);q.time=e.time;q.frame=e.frame;q.entity_id=e.entity_id
+     q.mission=namespace(e.mission);q.hub_mission=e.mission;q.feed_source=e.killer_type;q.time=e.time;q.frame=e.frame;q.entity_id=e.entity_id
      q.semantic_id=e.semantic_id;q.type=e.type;q.cod16_headshot=e.headshot==true or e.is_headshot==true
      else
       q={event=name,data_provider='HD2Data',mission=namespace(e.mission),hub_mission=e.mission,
       time=e.time,frame=e.frame,semantic_id=e.semantic_id,type=e.type,entity_id=e.entity_id,
-      unit_id=e.unit_id,network_id=e.network_id,killer_peer=e.killer_peer,local_killer=true,enemy=true,
+      feed_source=e.killer_type,unit_id=e.unit_id,network_id=e.network_id,killer_peer=e.killer_peer,local_killer=true,enemy=true,
       avatar=e.avatar,name=e.name,display_name=e.display_name,faction=e.faction,kind=e.kind,observed=e.observed,
       local_avatar_id=p.entity,cod16_headshot=e.headshot==true or e.is_headshot==true}
      end
@@ -919,7 +919,7 @@ return function(options)
     local_attacker=local_proof(e,D,'local_attacker','attacker_peer'),local_killer=local_proof(e,D,'local_killer','killer_peer'),damage=e.damage,health=e.health,
     max_health=e.max_health,hits=e.hits,local_player=e.local_player,snapshot_proof=true,
     kind=e.kind,faction=e.faction,name=e.name,display_name=e.display_name,observed=e.observed,
-    time=e.time,frame=e.frame,corpse_id=e.corpse_id,killer_peer=e.killer_peer}
+    time=e.time,frame=e.frame,corpse_id=e.corpse_id,killer_peer=e.killer_peer,feed_source=e.killer_type or e.attacker_type}
      identify(q)
     if q.confirm_body then mark_body(q,e,D,m)end
     if (name=='entity_damaged'or name=='entity_zone_damaged')and type(e.zones)=='table'then
@@ -1205,7 +1205,7 @@ return function(options)
       entity_id='credit:'..synthetic_id,local_killer=true,enemy=true,credit_only=true})
    end
   end
-  return D,m
+  return D,m,ok and type(p)=="table" and p or nil
  end
  function B.events.status()
   local out={};local D=current()
@@ -12439,7 +12439,7 @@ local KEY='__COD20_KILL_FEEDBACK_R01'
 if rawget(_G,KEY)then return rawget(_G,KEY)end
 local sr=rawget(_G,'stingray');local loader=rawget(_G,'CowboyBingusModLoader')or{};local previous=update;local previous_shutdown=shutdown
 if type(previous)~='function'then previous=function()end end
-local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.171',bitmap_preset=BitmapProfile.label,dev_revision='0.4.171',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
+local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.172',bitmap_preset=BitmapProfile.label,dev_revision='0.4.172',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
 if type(sr)~='table'then
  -- Dependencies are not ready yet. Never commit a permanently inactive singleton:
  -- a later load, once the loader and update chain exist, initializes normally.
@@ -12529,7 +12529,7 @@ local function detect_display_mode()
 end
 local detected_mode,detected_source=detect_display_mode()
 M.detected_display_mode=detected_mode==2 and'HDR'or'SDR';M.display_detection_source=detected_source
-local C={caption_duration=2.5,low_latency_audio=true,killchains_glow=true,cod20_hitmarker_gap=100,cod20_hitmarker_thickness=100,cod16_hitmarker_gap=100,cod16_hitmarker_thickness=100,caption_position_preview=false,caption_offset_x=0,caption_offset_y=0,image_rendering=true,caption_style=2,max_per_wave=8,hit_sound_style=1,hit_effect=PACKAGE_HIT_EFFECT,hitmarker_style=2,hitmarker_fps=120,hitmarker_scale=115,armor_icon_scale=85,enabled=true,killchains=true,killchains_timeout=5,killchains_detail=2,killchains_scale=175,killchains_spacing=140,killchains_count=10,killchains_x=50,killchains_y=68.75,construction_sound=true,construction_sound_choice=1,construction_volume=60,kill_effect=true,hit_sound=true,kill_sound=true,hit_volume=60,dot_volume=50,kill_volume=50,scroll_speed=1,chain_timeout=5,render_fps=60,render_min_fps=60,brightness=100,mask_clarity=75,interval_ms=50,wave_ms=80,x=58.8235294,y=43.4782609,gap=8,scale=80,language=1,entry_bloom=true,exit_interference=true,font_style=2,warzone_pack=2,armor_sound_pack=2,armor_break_volume=50,hit_sound_choice=4,normal_sound_pack=2,heavy_sound_pack=2,headshot_sound_pack=3,heavy_headshot_sound_pack=2,friendly_sound_pack=2}
+local C={personal_feed=true,feed_inferred=true,feed_scale=100,feed_x=2,feed_y=50,caption_duration=2.5,low_latency_audio=true,killchains_glow=true,cod20_hitmarker_gap=100,cod20_hitmarker_thickness=100,cod16_hitmarker_gap=100,cod16_hitmarker_thickness=100,caption_position_preview=false,caption_offset_x=0,caption_offset_y=0,image_rendering=true,caption_style=2,max_per_wave=8,hit_sound_style=1,hit_effect=PACKAGE_HIT_EFFECT,hitmarker_style=2,hitmarker_fps=120,hitmarker_scale=115,armor_icon_scale=85,enabled=true,killchains=true,killchains_timeout=5,killchains_detail=2,killchains_scale=175,killchains_spacing=140,killchains_count=10,killchains_x=50,killchains_y=68.75,construction_sound=true,construction_sound_choice=1,construction_volume=60,kill_effect=true,hit_sound=true,kill_sound=true,hit_volume=60,dot_volume=50,kill_volume=50,scroll_speed=1,chain_timeout=5,render_fps=60,render_min_fps=60,brightness=100,mask_clarity=75,interval_ms=50,wave_ms=80,x=58.8235294,y=43.4782609,gap=8,scale=80,language=1,entry_bloom=true,exit_interference=true,font_style=2,warzone_pack=2,armor_sound_pack=2,armor_break_volume=50,hit_sound_choice=4,normal_sound_pack=2,heavy_sound_pack=2,headshot_sound_pack=3,heavy_headshot_sound_pack=2,friendly_sound_pack=2}
 
 local chain_preset
 C.font_preset,chain_preset=FontTheme.load(sr,chain_report)
@@ -12603,11 +12603,17 @@ local defs={
  {key='friendly_sound_pack',type='choice',label=menu_text('Teammate kill sound','队友击杀音效','隊友擊殺音效'),default=2,choices={menu_text('Off','关闭','關閉'),menu_text('Warzone 1 teammate down (011)','战区1队友倒地（011）','戰區1隊友倒地（011）'),menu_text('Warzone 2 teammate down (012)','战区2队友倒地（012）','戰區2隊友倒地（012）')}},
  {key='low_latency_audio',type='toggle',label=menu_text('Low-latency audio','低延迟音效','低延遲音效'),default=true,description=menu_text('Enabled by default. Removes extra hit delay and prewarms selected sounds. Kill sounds always follow the MDL interval and per-wave limit.','默认开启。移除命中额外等待并预热所选音效；击杀音效始终按MDL设定的间隔和每波上限播放。','預設開啟。移除命中額外等待並預熱所選音效；擊殺音效始終按MDL設定的間隔和每波上限播放。')},
  {key='interval_ms',type='slider',label=menu_text('Kill interval (ms)','击杀音效间隔','擊殺音效間隔'),default=50,min=50,max=250,step=10,description=menu_text('Spacing between accepted kill sounds, including low-latency mode. The first ready sound starts without an extra hold.','击杀音效的起播间隔，低延迟模式下同样生效；首条就绪音效不增加额外等待。','擊殺音效的起播間隔，低延遲模式下同樣生效；首條就緒音效不增加額外等待。')},
+ {key='personal_feed',type='toggle',label=menu_text('Personal kill feed','个人击杀列表','個人擊殺列表'),default=true},
+ {key='feed_inferred',type='toggle',label=menu_text('Allow estimated source icons','允许推断来源图标','允許推斷來源圖示'),default=true,description=menu_text('Uses Hub held weapon and explosion estimates. Switching weapons or nearby explosions may affect accuracy.','采用 Hub 的手持武器和爆炸推断。换枪或附近爆炸时可能有误。','採用 Hub 的手持武器和爆炸推斷。換槍或附近爆炸時可能有誤。')},
+ {key='feed_scale',type='slider',label=menu_text('Feed size (%)','击杀列表大小 (%)','擊殺列表大小 (%)'),default=100,min=60,max=150,step=5,integer=true},
+ {key='feed_x',type='slider',label=menu_text('Feed left edge (%)','击杀列表左边距 (%)','擊殺列表左邊距 (%)'),default=2,min=0,max=45,step=1,integer=true},
+ {key='feed_y',type='slider',label=menu_text('Feed vertical center (%)','击杀列表垂直中心 (%)','擊殺列表垂直中心 (%)'),default=50,min=15,max=85,step=1,integer=true},
  {key='max_per_wave',type='slider',label=menu_text('Sounds per 80ms wave','80ms内最大音效数','80ms內最大音效數'),default=8,min=8,max=30,step=1,integer=true,description=menu_text('At most8-30 kill sounds from one80ms event wave; default8. Remaining kills still earn full score and visuals. Accepted sounds play sequentially.','每80ms事件波最多保留8-30个击杀音效，默认8；超出仍保留完整计分与特效。保留音效顺序播放。','每80ms事件波最多保留8-30個擊殺音效，預設8；超出仍保留完整計分與特效。保留音效順序播放。')},
 }
 local tests={
  {key='markers',label=menu_text('PREVIEW: Full hit/kill sequence','预览完整命中与击杀流程','預覽完整命中與擊殺流程')},
  {key='hit',label=menu_text('PREVIEW: Hit','预览命中音效','預覽命中音效')},
+ {key='feed',label=menu_text('Personal kill feed preview','预览个人击杀列表','預覽個人擊殺列表')},
  {key='standard',label=menu_text('Light kill preview','轻型击杀预览','輕型擊殺預覽')},
  {key='medium',label=menu_text('Medium kill preview','中型击杀预览','中型擊殺預覽')},
  {key='heavy',label=menu_text('PREVIEW: Heavy','预览重型击杀','預覽重型擊殺')},
@@ -13326,7 +13332,7 @@ local menu_sections={
  hit=menu_text('Hit audio','命中音效','命中音效'),
  kill=menu_text('Kill audio','击杀音效','擊殺音效'),
  preview=menu_text('Preview tests','预览测试','預覽測試')}
-local menu_section_of={['low_latency_audio']='kill',['killchains_glow']='killchains',['armor_hit_gain_db']='hit',['killchains_entry_mode']='killchains',['cod16_hitmarker_thickness']='feedback',['cod16_hitmarker_gap']='feedback',['cod20_hitmarker_thickness']='feedback',['cod20_hitmarker_gap']='feedback',['image_rendering']='main',['construction_sound']='construction',['construction_sound_choice']='construction',['construction_volume']='construction',['killchains_scale']='killchains',['killchains_spacing']='killchains',['killchains_count']='killchains',['killchains_x']='killchains',['killchains_y']='killchains',['caption_style']='display',['caption_position_preview']='display',['caption_offset_x']='display',['caption_offset_y']='display',['language']='main',['kill_effect']='display',['killchains']='killchains',['scale']='display',['brightness']='display',['mask_clarity']='display',['caption_duration']='display',['chain_timeout']='display',['killchains_timeout']='killchains',['hitmarker_style']='feedback',['hitmarker_fps']='feedback',['render_min_fps']='feedback',['hitmarker_scale']='feedback',['armor_icon_scale']='feedback',['hit_sound']='hit',['hit_sound_choice']='hit',['hit_volume']='hit',['dot_volume']='hit',['kill_sound']='kill',['kill_volume']='kill',['headshot_sound_pack']='kill',['heavy_headshot_sound_pack']='kill',['normal_sound_pack']='kill',['heavy_sound_pack']='kill',['armor_break_volume']='kill',['armor_sound_pack']='kill',['friendly_sound_pack']='kill',['interval_ms']='kill',['max_per_wave']='kill'}
+local menu_section_of={personal_feed='kill',feed_inferred='kill',feed_x='kill',feed_y='kill',feed_scale='kill',['low_latency_audio']='kill',['killchains_glow']='killchains',['armor_hit_gain_db']='hit',['killchains_entry_mode']='killchains',['cod16_hitmarker_thickness']='feedback',['cod16_hitmarker_gap']='feedback',['cod20_hitmarker_thickness']='feedback',['cod20_hitmarker_gap']='feedback',['image_rendering']='main',['construction_sound']='construction',['construction_sound_choice']='construction',['construction_volume']='construction',['killchains_scale']='killchains',['killchains_spacing']='killchains',['killchains_count']='killchains',['killchains_x']='killchains',['killchains_y']='killchains',['caption_style']='display',['caption_position_preview']='display',['caption_offset_x']='display',['caption_offset_y']='display',['language']='main',['kill_effect']='display',['killchains']='killchains',['scale']='display',['brightness']='display',['mask_clarity']='display',['caption_duration']='display',['chain_timeout']='display',['killchains_timeout']='killchains',['hitmarker_style']='feedback',['hitmarker_fps']='feedback',['render_min_fps']='feedback',['hitmarker_scale']='feedback',['armor_icon_scale']='feedback',['hit_sound']='hit',['hit_sound_choice']='hit',['hit_volume']='hit',['dot_volume']='hit',['kill_sound']='kill',['kill_volume']='kill',['headshot_sound_pack']='kill',['heavy_headshot_sound_pack']='kill',['normal_sound_pack']='kill',['heavy_sound_pack']='kill',['armor_break_volume']='kill',['armor_sound_pack']='kill',['friendly_sound_pack']='kill',['interval_ms']='kill',['max_per_wave']='kill'}
 local function option_group(api,section)
  if api.provider=='MDL'then if not menu_sections[section]then section='main'end;return menu_sections[section],'cod20_feedback.'..section end
  return menu_text('MW2019 &2023 KILL FEEDBACK','MW2019 & 2023 击杀反馈','MW2019 & 2023 擊殺回饋'),nil
@@ -13434,6 +13440,7 @@ embedded.has_head=function(key)
 end
 embedded.decapitation_proof=function(e)return HitValidation.decapitation_proof(V,e,S.now)end
 local killed
+M.feed=require('mods/codex/mw_personal_feed')()
 local function damaged(e)
  if M.stopped then return end
  if type(e)=='table'and e.local_attacker==true then
@@ -13442,7 +13449,7 @@ local function damaged(e)
    embedded.reserve_decapitation(e)
    killed({mission=e.mission,entity_id=e.entity_id,type=e.type,semantic_id=e.semantic_id,
     kind=e.kind,faction=e.faction,data_provider=e.data_provider,snapshot_proof=true,
-    local_killer=true,enemy=true,distance=e.distance,frame=e.frame,time=e.time,local_decap=true})
+    local_killer=true,enemy=true,distance=e.distance,frame=e.frame,time=e.time,local_decap=true,hub_mission=e.hub_mission,feed_source=e.feed_source})
   end
   if e.decapitation then return end
   local legs=HitValidation.leg_break(V,e,C)
@@ -13500,6 +13507,7 @@ killed=function(e)
  end
  if not ok and why=='unmapped_type'then M.last_unmapped_type=e.type end
  if ok or why=='unmapped_type'then HitStyle.kill(style,e,ok and why or nil,c)end
+ if ok and c.personal_feed then pcall(M.feed.kill,e,why,c)end
  if ok and c.killchains and not previewing then
   chains.burst_count=(chains.burst_count or 0)+1
    local kind=chain_kind_cache[why]
@@ -13541,7 +13549,7 @@ local function lifecycle(reason,e)
  HitValidation.reset(V)
  installations.reset()
  Core.reset(S,reason,reason=='mission_change');audio.stop();previewing=false;timeline=nil;Core.reset(P,reason,true);HitStyle.reset_all();marker_timeline=nil
- chains.reset(reason);counter.reset(reason)
+ chains.reset(reason);counter.reset(reason);M.feed.reset()
 end
 local callbacks={
  entity_killed=killed,player_hit=hit,entity_damaged=damaged,entity_zone_damaged=damaged,
@@ -13613,11 +13621,13 @@ local function runtime_status()
 end
 local function preview_kill(s,h,e,c)
  local rule=Core.classify(e);if not Core.kill(s,e,c,rule or false,e.distance)then return end;counter.on_kill(s);HitStyle.factory[HitStyle.normalize(c)].kill(h,e,rule,c)
+ if c.personal_feed then M.feed.preview_kill(e.type,rule)end
  if c.killchains then local kind=chains.category(e,rule,nil);if kind then chains.push(kind,e,e.bf4_headshot==true)end end
 end
 local function preview(key,c)
  local style=HitStyle.normalize(c);local PF,PS=HitStyle.preview_state(style)
- if key=='stop'then end_preview('preview_stop');return end
+ if key=='feed'then M.feed.preview();return end
+ if key=='stop'then if M.feed.demo then M.feed.reset()end;end_preview('preview_stop');return end
  if not previewing then
   counter.reset('preview_start');P=Core.new();M.preview=P;PF.reset(PS);audio.stop();chains.reset('preview_start')
  end
@@ -13705,6 +13715,7 @@ function M.stop()
  if M.stopped then return end
  M.stopped=true
  pcall(disconnect)
+ pcall(M.feed.stop)
  cleanup()
 end
 M.on_disable=function()return M.stop()end
@@ -13730,10 +13741,14 @@ function M.tick(dt)
    if type(fn)=='function'then pcall(fn,sub)end
   end
  end
- local hub_now,mission_now
- do local t=Diag.on and Diag.start('events');hub_now,mission_now=embedded.tick(dt,c.enabled);if t then Diag.stop('events',t)end end
+ local hub_now,mission_now,feed_player
+ do local t=Diag.on and Diag.start('events');hub_now,mission_now,feed_player=embedded.tick(dt,c.enabled);if t then Diag.stop('events',t)end end
  do local t=Diag.on and Diag.start('installations');installations.tick(dt,c.enabled,hub_now,mission_now);if t then Diag.stop('installations',t)end end
  if not embedded.connected then M.live_kills_available=false;M.live_hits_available=false;M.recovery_capabilities.live_events=false;M.status=embedded.status end
+ do
+  local ok,err=pcall(M.feed.tick,dt,c,hub_now,mission_now,feed_player)
+  if not ok then M.feed.error=tostring(err);pcall(M.feed.stop)end
+ end
  if native_counter then native_counter.tick(dt,c.enabled)end;if S.now>=next_status then runtime_status()end
  audio.construction_config(c.enabled and c.construction_sound and c.construction_sound_choice~=3,c.construction_volume,c.construction_sound_choice)
  audio.warm(c.hit_sound and c.hit_volume or 0,c.kill_sound and c.kill_volume or 0,c.hit_sound and c.dot_volume or 0,c);do local t=Diag.on and Diag.start('audio');audio.tick(dt);if t then Diag.stop('audio',t)end end
