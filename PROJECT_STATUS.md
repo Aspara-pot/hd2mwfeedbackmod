@@ -1,5 +1,15 @@
 # MW 开发交接
 
+## 开发记录 #4
+
+[任务 #4](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/4) · 0.4.173 修复击杀列表计数字符和间距
+
+后续与验证边界　离线验证绘制参数，待实机核对原生字体显示。未复测性能，未正式发布。
+
+构建结果见任务页。
+
+<!-- end 开发记录 #4 -->
+
 ## 开发记录 #3
 
 [任务 #3](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/3) · 0.4.172 增加原生字体个人击杀列表、合并动画及局外滚动预览

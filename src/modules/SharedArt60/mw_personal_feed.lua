@@ -575,13 +575,15 @@ local function key(epoch,id,h)
  if epoch and id and h then return tostring(epoch)..'/'..tostring(id)..'/'..h end
 end
 local function trim(panel,text,width,size)
- if panel:measure(text,size)<=width then return text end
+ local measured=panel:measure(text,size)
+ if measured<=width then return text,measured end
  local result=''
  for part in text:gmatch('[%z\1-\127\194-\244][\128-\191]*') do
   if panel:measure(result..part..'…',size)>width then break end
   result=result..part
  end
- return result..'…'
+ local shown=result..'…'
+ return shown,panel:measure(shown,size)
 end
 local function rgba(r,g,b,a)
  return {math.floor(r+.5),math.floor(g+.5),math.floor(b+.5),math.floor(255*a+.5)}
@@ -728,8 +730,8 @@ return function()
    local b=r.bump and math.min(now-r.bump,.07+age) or 1
    local pulse=math.max(0,math.min(b/.07,(.18-b)/.11))
    if t<1 or a<1 or b<.18 then animate=true end
-   local function label(text,dx,dy,size,col,align)
-    panel:text(text,x+dx*s,y+dy*s,{size=size*s,color=col,valign='middle',align=align or 'left'})
+   local function label(text,dx,dy,size,col)
+    panel:text(text,x+dx*s,y+dy*s,{size=size*s,color=col,valign='middle',align='left'})
    end
    label(F.short,0,0,19,rgba(74,239,242,a))
    local icon=icons[r.source]
@@ -738,17 +740,19 @@ return function()
     panel:image('mods/codex/mw_feed/'..icon[1],x+(161-w/2)*s,y-h*s/2,w*s,h*s,{color=rgba(255,255,255,a)})
    end
    local color=tiers[r.tier] or tiers.heavy
+   local nameX=202
    local name=c.language==1 and r.en or chinese[r.h] or r.en
    if r.name~=name or r.scale~=s then
-    r.name=name;r.scale=s;r.short=trim(panel,name,205*s,19*s)
+    r.name=name;r.scale=s;r.short,r.width=trim(panel,name,205*s,19*s)
    end
-   label(r.short,202,0,19,rgba(color[1],color[2],color[3],a))
+   label(r.short,nameX,0,19,rgba(color[1],color[2],color[3],a))
    if r.n>1 then
     local k=math.min(1,(r.n-2)/22)
     local size=21+6*pulse
-    local number='×'..r.n
-    if pulse>0 then label(number,445,0,size+3,rgba(255,239,170,.24*pulse*a),'center') end
-    label(number,445,0,size,rgba(255,222-87*k+(30+87*k)*pulse,106-82*k+(125+82*k)*pulse,a),'center')
+    local number='x'..r.n
+    local countX=nameX+r.width/s+8
+    if pulse>0 then label(number,countX,0,size+3,rgba(255,239,170,.24*pulse*a)) end
+    label(number,countX,0,size,rgba(255,222-87*k+(30+87*k)*pulse,106-82*k+(125+82*k)*pulse,a))
    end
   end
   panel:finish()

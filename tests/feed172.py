@@ -26,6 +26,25 @@ def check(n, rt, a, lang):
         assert 'error' not in frame, frame
         return n.seq(frame['rows']), n.seq(frame['drawing'])
 
+    def check_gap(draw, expected):
+        # Match the native measure stub in replay.lua, including truncated labels.
+        counts = []
+        names = {}
+        for v in draw:
+            text = v.get('text', '')
+            if not text:
+                continue
+            assert not text.startswith(('×', '?')), text
+            if text.startswith('x') and text[1:].isdigit():
+                name = names[v['y']]
+                width = len(name['text'].encode()) * name['size'] * .45
+                gap = v['x'] - name['x'] - width
+                assert abs(gap - 8 * name['size'] / 19) < .001 and v['align'] == 'left', v
+                counts.append(text)
+            else:
+                names[v['y']] = v
+        assert counts == expected, counts
+
     def attr(i, h, source, confidence='held', local=True):
         kind = 'weapon' if confidence == 'held' else confidence
         n.fire(rt, a, 'kill_attributed', dict(local_killer=local, enemy=True,
@@ -46,7 +65,7 @@ def check(n, rt, a, lang):
     assert len(rows) == 1 and rows[0]['n'] == 1 and rows[0]['source'] == rifle, rows
     assert any(v.get('icon', '').endswith('/w088') for v in draw)
     assert any(v.get('text') == ('Alpha Commander' if lang == 'en' else '阿尔法指挥官') for v in draw)
-    assert all('×' not in v.get('text', '') for v in draw)
+    assert not any(v.get('text', '').startswith(('x1', '×', '?')) for v in draw)
     n.stat(a, 1, 2)
     n.dead(rt, a, alpha, 101, False)
     attr(101, alpha, rifle)
@@ -54,9 +73,11 @@ def check(n, rt, a, lang):
     step(8)
     rows, draw = snapshot()
     assert len(rows) == 1 and rows[0]['n'] == 2
-    assert any(v.get('text') == '×2' and v['size'] > 24 for v in draw), draw
+    check_gap(draw, ['x2', 'x2'])
+    assert any(v.get('text') == 'x2' and v['size'] > 24 for v in draw), draw
     step(22)
-    assert [v['size'] for v in snapshot()[1] if v.get('text') == '×2'] == [21]
+    check_gap(snapshot()[1], ['x2'])
+    assert [v['size'] for v in snapshot()[1] if v.get('text') == 'x2'] == [21]
     attr(102, alpha, eagle, 'explosion')
     n.stat(a, 1, 3)
     n.dead(rt, a, alpha, 102, False)
@@ -100,6 +121,10 @@ def check(n, rt, a, lang):
     rows, draw = snapshot()
     assert [v['n'] for v in rows] == [24, 8, 3, 2, 1, 1]
     assert len([v for v in draw if 'icon' in v]) == 6
+    for scale in (100, 60, 150, 100):
+        option('feed_scale', scale)
+        check_gap(snapshot()[1], ['x24', 'x8', 'x3', 'x2'])
+        assert abs(snapshot()[1][0]['size'] - 19 * scale / 100) < .001
     assert len({v['color'][2] for v in draw if 'text' in v and v['size']==19}) >= 3
     t.call(a, 'preview', b'stop')
     step(3)

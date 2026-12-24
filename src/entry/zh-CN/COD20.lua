@@ -12439,7 +12439,7 @@ local KEY='__COD20_KILL_FEEDBACK_R01'
 if rawget(_G,KEY)then return rawget(_G,KEY)end
 local sr=rawget(_G,'stingray');local loader=rawget(_G,'CowboyBingusModLoader')or{};local previous=update;local previous_shutdown=shutdown
 if type(previous)~='function'then previous=function()end end
-local M={name="MW2019 & 2023 击杀反馈",version='0.4.172',bitmap_preset=BitmapProfile.label,dev_revision='0.4.172',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
+local M={name="MW2019 & 2023 击杀反馈",version='0.4.173',bitmap_preset=BitmapProfile.label,dev_revision='0.4.173',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
 if type(sr)~='table'then
  -- Dependencies are not ready yet. Never commit a permanently inactive singleton:
  -- a later load, once the loader and update chain exist, initializes normally.

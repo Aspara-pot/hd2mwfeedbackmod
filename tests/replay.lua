@@ -98,7 +98,7 @@ MDL3.gui = {api = 1, canvas = function(spec)
             begin = function() next_frame = {} end,
             measure = function(_,text,size) return #text*size*.45 end,
             text = function(_,text,x,y,opts)
-                next_frame[#next_frame+1]={text=text,x=x,y=y,size=opts.size,color=opts.color}
+                next_frame[#next_frame+1]={text=text,x=x,y=y,size=opts.size,color=opts.color,align=opts.align}
             end,
             image = function(_,name,x,y,w,h,opts)
                 assert(python_material(name),name)
