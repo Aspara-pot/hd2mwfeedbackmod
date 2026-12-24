@@ -8,6 +8,8 @@ Uses code / research from HD2Runtime by SkyeShade https://github.com/SkyeShade/H
 
 维护基线为 **v0.4.170**。使用 Windows x64、CPython 3.12.10、Lupa 2.8、Git 和 Git LFS。运行时只用 MDL，HD2Data 提供事件。旧 BSL 和 Runtime 不接入新工程。保留授权文件和历史来源记录。
 
+[开发导航](INDEX.md) · [当前进度](PROJECT_STATUS.md) · [故障知识库](docs/history/README.md)
+
 ## 第一次构建
 
 用 Git LFS 检出完整仓库。在工作目录中执行以下 PowerShell 命令。游戏目录、下载原件和历史归档不能作为检出或输出位置。
