@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #2
+
+[任务 #2](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/2) · 0.4.171 修复断头击杀结算、COD16 坏和壞的阴影，补全音效关闭选项
+
+<!-- end 开发记录 #2 -->
+
 ## 开发记录 #1
 
 [任务 #1](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/1) · 接入任务登记、经验记录、验证后推送和云端结果回写

@@ -3387,8 +3387,11 @@ return function(R)
  local sound_keys={[7]='normal_sound_pack',[8]='heavy_sound_pack',[9]='armor_sound_pack',[10]='friendly_sound_pack'}
  function M.sound_enabled(number,c)
   if number==9 and(c.armor_break_volume or 50)<=0 then return false end
-  if number==107 or number==108 then return c.enabled and c.kill_sound and c.kill_volume>0 end
-  if number==24 then return c.enabled and c.construction_sound~=false and(c.construction_volume or c.kill_volume or 50)>0 end
+  if number==107 or number==108 then
+   if number==107 and c.headshot_sound_pack==7 or number==108 and c.heavy_headshot_sound_pack==4 then return false end
+   return c.enabled and c.kill_sound and c.kill_volume>0
+  end
+  if number==24 then return c.enabled and c.construction_sound~=false and c.construction_sound_choice~=3 and(c.construction_volume or c.kill_volume or 50)>0 end
   return c.enabled and c.kill_sound and c.kill_volume>0 and c[sound_keys[number]]~=1
  end
  local function queue_sound(s,number,c)
@@ -3535,13 +3538,6 @@ return function(R)
   M.award_parts(s,{50*n});enqueue(s,'ASSIST',label_wave(s,c),n)
   s.metrics.treatments=(s.metrics.treatments or 0)+n
   return true
- end
- function M.headshot(s,c)
-  if not c.enabled then return false end
-  if s.last_kill and s.now-s.last_kill>=M.chain_timeout(c)then M.reset(s,'timeout')end
-  M.award_parts(s,{25});enqueue(s,'HEADSHOT',label_wave(s,c))
-  s.metrics.decapitations=(s.metrics.decapitations or 0)+1
-  queue_sound(s,107,c);return true
  end
  function M.low_blow(s,c,n)
   if not c.enabled then return false end
@@ -3946,7 +3942,7 @@ return function(assets)
    if kill>0 then
     if(c.normal_sound_pack or 1)>1 then add(9+c.normal_sound_pack)end
     if(c.heavy_sound_pack or 1)>1 then add(12+c.heavy_sound_pack)end
-    add(light_medium_head_assets[c.headshot_sound_pack or 3]);add(13+(c.heavy_headshot_sound_pack or 2))
+    add(light_medium_head_assets[c.headshot_sound_pack or 3]);if c.heavy_headshot_sound_pack~=4 then add(13+(c.heavy_headshot_sound_pack or 2))end
     if(c.armor_sound_pack or 1)>1 then add(15+c.armor_sound_pack)end
     if(c.friendly_sound_pack or 1)>1 then add(c.friendly_sound_pack==2 and 21 or 22)end
    end
@@ -6774,8 +6770,11 @@ return function(R)
  local sound_keys={[7]='normal_sound_pack',[8]='heavy_sound_pack',[9]='armor_sound_pack',[10]='friendly_sound_pack'}
  function M.sound_enabled(number,c)
   if number==9 and(c.armor_break_volume or 50)<=0 then return false end
-  if number==107 or number==108 then return c.enabled and c.kill_sound and c.kill_volume>0 end
-  if number==24 then return c.enabled and c.construction_sound~=false and(c.construction_volume or c.kill_volume or 50)>0 end
+  if number==107 or number==108 then
+   if number==107 and c.headshot_sound_pack==7 or number==108 and c.heavy_headshot_sound_pack==4 then return false end
+   return c.enabled and c.kill_sound and c.kill_volume>0
+  end
+  if number==24 then return c.enabled and c.construction_sound~=false and c.construction_sound_choice~=3 and(c.construction_volume or c.kill_volume or 50)>0 end
   return c.enabled and c.kill_sound and c.kill_volume>0 and c[sound_keys[number]]~=1
  end
  local function queue_sound(s,number,c)
@@ -6939,13 +6938,6 @@ return function(R)
   M.award_parts(s,{50*n});enqueue(s,'ASSIST',n)
   s.metrics.treatments=(s.metrics.treatments or 0)+n
   return true
- end
- function M.headshot(s,c)
-  if not c.enabled then return false end
-  if s.last_kill and s.now-s.last_kill>=M.chain_timeout(c)then M.reset(s,'timeout')end
-  M.award_parts(s,{25});enqueue(s,'HEADSHOT')
-  s.metrics.decapitations=(s.metrics.decapitations or 0)+1
-  queue_sound(s,107,c);return true
  end
  function M.low_blow(s,c,n)
   if not c.enabled then return false end
@@ -12447,7 +12439,7 @@ local KEY='__COD20_KILL_FEEDBACK_R01'
 if rawget(_G,KEY)then return rawget(_G,KEY)end
 local sr=rawget(_G,'stingray');local loader=rawget(_G,'CowboyBingusModLoader')or{};local previous=update;local previous_shutdown=shutdown
 if type(previous)~='function'then previous=function()end end
-local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.170',bitmap_preset=BitmapProfile.label,dev_revision='0.4.170',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
+local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.171',bitmap_preset=BitmapProfile.label,dev_revision='0.4.171',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
 if type(sr)~='table'then
  -- Dependencies are not ready yet. Never commit a permanently inactive singleton:
  -- a later load, once the loader and update chain exist, initializes normally.
@@ -12599,13 +12591,13 @@ local defs={
  {key='dot_volume',type='slider',label=menu_text('DOT Damage Volume','DOT伤害音量','DOT傷害音量'),default=50,min=0,max=100,step=5,integer=true,description=menu_text('Independent volume for COD16 Classic DOT damage hits. 0 mutes DOT sound only; the Hit sound toggle mutes all hit sounds.','独立调节COD16经典DOT伤害命中音效；0只静音DOT音效，命中音效总开关控制所有命中音效。','獨立調節COD16經典DOT傷害命中音效；0只靜音DOT音效，命中音效總開關控制所有命中音效。')},
  {key='kill_sound',type='toggle',label=menu_text('Kill sound','击杀音效','擊殺音效'),default=true},
  {key='construction_sound',type='toggle',label=menu_text('Construction-break sound','构筑破坏音效','構築破壞音效'),default=true},
- {key='construction_sound_choice',type='choice',label=menu_text('Construction-break sound selection','构筑破坏音效选择','構築破壞音效選擇'),default=1,choices={menu_text('WZ2 Kill','战区2击杀','戰區2擊殺'),menu_text('WZ1 Optic Unlock','战区1瞄具解锁','戰區1瞄具解鎖')}},
+ {key='construction_sound_choice',type='choice',label=menu_text('Construction-break sound selection','构筑破坏音效选择','構築破壞音效選擇'),default=1,choices={menu_text('WZ2 Kill','战区2击杀','戰區2擊殺'),menu_text('WZ1 Optic Unlock','战区1瞄具解锁','戰區1瞄具解鎖'),menu_text('Off','关闭','關閉')}},
  {key='construction_volume',type='slider',label=menu_text('Construction-break volume','构筑破坏音量','構築破壞音量'),default=60,min=0,max=100,step=5,integer=true,description=menu_text('Independent from ordinary kill audio;0 mutes construction only.','独立于普通击杀音效，0只静音构筑破坏。','獨立於普通擊殺音效，0只靜音構築破壞。')},
  {key='kill_volume',type='slider',label=menu_text('Kill volume','击杀音量','擊殺音量'),default=50,min=0,max=100,step=5},
  {key='normal_sound_pack',type='choice',label=menu_text('Normal kill sound','普通击杀音效','普通擊殺音效'),default=2,choices={menu_text('Off','关闭','關閉'),menu_text('Warzone 1','战区1','戰區1'),menu_text('Warzone 2','战区2','戰區2'),menu_text('Warzone 3','战区3','戰區3')}},
  {key='heavy_sound_pack',type='choice',label=menu_text('Heavy kill sound','重型击杀音效','重型擊殺音效'),default=2,choices={menu_text('Off','关闭','關閉'),menu_text('Warzone 1 headshot','战区1爆头','戰區1爆頭'),menu_text('Warzone 2 headshot','战区2爆头','戰區2爆頭'),menu_text('Warzone 3 headshot','战区3爆头','戰區3爆頭')}},
- {key='headshot_sound_pack',type='choice',label=menu_text('Light/medium headshot sound','轻中型单位爆头音效','輕中型單位爆頭音效'),default=3,choices={menu_text('WZ1 Headshot','战区1爆头','戰區1爆頭'),menu_text('WZ2 Headshot','战区2爆头','戰區2爆頭'),menu_text('WZ3 Headshot','战区3爆头','戰區3爆頭'),menu_text('Warzone 1 Kill','战区1击杀','戰區1擊殺'),menu_text('Warzone 2 Kill','战区2击杀','戰區2擊殺'),menu_text('Warzone 3 Kill','战区3击杀','戰區3擊殺')}},
- {key='heavy_headshot_sound_pack',type='choice',label=menu_text('Heavy headshot sound','重型单位爆头音效','重型單位爆頭音效'),default=2,choices={menu_text('WZ1 Headshot','战区1爆头','戰區1爆頭'),menu_text('WZ2 Headshot','战区2爆头','戰區2爆頭'),menu_text('WZ3 Headshot','战区3爆头','戰區3爆頭')}},
+ {key='headshot_sound_pack',type='choice',label=menu_text('Light/medium headshot sound','轻中型单位爆头音效','輕中型單位爆頭音效'),default=3,choices={menu_text('WZ1 Headshot','战区1爆头','戰區1爆頭'),menu_text('WZ2 Headshot','战区2爆头','戰區2爆頭'),menu_text('WZ3 Headshot','战区3爆头','戰區3爆頭'),menu_text('Warzone 1 Kill','战区1击杀','戰區1擊殺'),menu_text('Warzone 2 Kill','战区2击杀','戰區2擊殺'),menu_text('Warzone 3 Kill','战区3击杀','戰區3擊殺'),menu_text('Off','关闭','關閉')}},
+ {key='heavy_headshot_sound_pack',type='choice',label=menu_text('Heavy headshot sound','重型单位爆头音效','重型單位爆頭音效'),default=2,choices={menu_text('WZ1 Headshot','战区1爆头','戰區1爆頭'),menu_text('WZ2 Headshot','战区2爆头','戰區2爆頭'),menu_text('WZ3 Headshot','战区3爆头','戰區3爆頭'),menu_text('Off','关闭','關閉')}},
  {key='armor_sound_pack',type='choice',label=menu_text('Armor-break sound','破甲音效','破甲音效'),default=2,choices={menu_text('Off','关闭','關閉'),menu_text('Warzone 1','战区1','戰區1'),menu_text('Warzone 2','战区2','戰區2')},description=menu_text('Independent armor-break sound for special targets and turrets. The supplied source contains no WZ3 armor-break clip.','独立选择指定目标及炮台的碎甲音效；原素材没有战区3碎甲音效。','獨立選擇指定目標及砲台的碎甲音效；原素材沒有戰區3碎甲音效。')},
  {key='armor_break_volume',type='slider',label=menu_text('Armor-break volume','碎甲音效音量','碎甲音效音量'),default=50,min=0,max=100,step=5,integer=true,description=menu_text('Adjust only armor-break sounds.0 mutes armor only; the existing Kill sound master mute still applies.','单独调节碎甲音效。0仅静音碎甲；仍遵循原击杀音效总静音。','單獨調節碎甲音效。0僅靜音碎甲；仍遵循原擊殺音效總靜音。')},
  {key='friendly_sound_pack',type='choice',label=menu_text('Teammate kill sound','队友击杀音效','隊友擊殺音效'),default=2,choices={menu_text('Off','关闭','關閉'),menu_text('Warzone 1 teammate down (011)','战区1队友倒地（011）','戰區1隊友倒地（011）'),menu_text('Warzone 2 teammate down (012)','战区2队友倒地（012）','戰區2隊友倒地（012）')}},
@@ -13257,7 +13249,7 @@ local function copy(t)local q={};for k,v in pairs(t)do q[k]=v end;return q end
 local function normalize(def,v)
  if def.type=='toggle'then if type(v)=='boolean'then return v end;return nil end
  if type(v)~='number'or v~=v or math.abs(v)==math.huge then return nil end
- if def.key=='construction_sound_choice' and v~=1 and v~=2 then return 1 end
+ if def.key=='construction_sound_choice' and v~=1 and v~=2 and v~=3 then return 1 end
  local min,max=def.type=='choice' and 1 or def.min,def.type=='choice' and #def.choices or def.max
  v=math.max(min,math.min(max,v));if def.type=='choice'then v=math.floor(v)end
  if def.key=='caption_duration'then v=math.floor(v*2+.5)*.5 end
@@ -13441,11 +13433,16 @@ embedded.has_head=function(key)
  return V.head_marks[key] or V.decap_marks[key]
 end
 embedded.decapitation_proof=function(e)return HitValidation.decapitation_proof(V,e,S.now)end
+local killed
 local function damaged(e)
  if M.stopped then return end
  if type(e)=='table'and e.local_attacker==true then
   if HitValidation.decapitation(V,e,S.now,C)then
-   end_preview('live_decapitation');embedded.reserve_decapitation(e);Core.headshot(S,C)
+   -- The local lethal face delta is sufficient. Keep the mark for later death mirrors.
+   embedded.reserve_decapitation(e)
+   killed({mission=e.mission,entity_id=e.entity_id,type=e.type,semantic_id=e.semantic_id,
+    kind=e.kind,faction=e.faction,data_provider=e.data_provider,snapshot_proof=true,
+    local_killer=true,enemy=true,distance=e.distance,frame=e.frame,time=e.time,local_decap=true})
   end
   if e.decapitation then return end
   local legs=HitValidation.leg_break(V,e,C)
@@ -13463,7 +13460,7 @@ local function installation_destroyed(e)
 end
 installations.on_destroy=installation_destroyed
 local chain_kind_cache={}
-local function killed(e)
+killed=function(e)
  if M.stopped then return end
  HitValidation.invalidate(V,e)
  if type(e)~='table'or e.local_killer~=true then return end
@@ -13490,13 +13487,17 @@ local function killed(e)
   return
  end
  local headshot,decapitated=false,false
- if rule then headshot,decapitated=HitValidation.take_headshot(V,e,S.now);headshot=headshot or e.resolved_head==true
+ if e.local_decap then headshot=true
+ elseif rule then headshot,decapitated=HitValidation.take_headshot(V,e,S.now);headshot=headshot or e.resolved_head==true
  end
  if decapitated then return end
  e.bf4_headshot=headshot;e.decapitated_headshot=decapitated
  if e.bf4_headshot then e.headshot=true;e.cod16_headshot=true end
  local ok,why=Core.kill(S,e,c,rule or false,(e.private_kill and e.distance)or event_distance);if ok then counter.on_kill(S)end
- if ok then end_preview('live_kill')end
+ if ok then
+  if e.local_decap then S.metrics.decapitations=(S.metrics.decapitations or 0)+1 end
+  end_preview('live_kill')
+ end
  if not ok and why=='unmapped_type'then M.last_unmapped_type=e.type end
  if ok or why=='unmapped_type'then HitStyle.kill(style,e,ok and why or nil,c)end
  if ok and c.killchains and not previewing then
@@ -13657,7 +13658,7 @@ local function preview(key,c)
   add('sequence_medium_head',light_medium_head_assets[c.headshot_sound_pack],kill_on)
   add('sequence_heavy',heavy,kill_on)
   add('sequence_armor',(c.armor_sound_pack or 1)>1 and 15+c.armor_sound_pack,kill_on and(c.armor_break_volume or 0)>0)
-  add('sequence_heavy_head',13+c.heavy_headshot_sound_pack,kill_on)
+  add('sequence_heavy_head',13+c.heavy_headshot_sound_pack,kill_on and c.heavy_headshot_sound_pack~=4)
   add('sequence_turret',nil,false);at=at+.45;add('sequence_construction',nil,false)
  elseif key=='hit'then Core.hit(P,{local_player=true,hits=1},c);PF.hit(PS,{local_player=true,hits=1},c)
  elseif key=='armor'then q.type='843D18D4B5512B63';Core.destroy(P,q,c);PF.destroy(PS,q,Core.part(q),c);if c.killchains then local kind=chains.category(q,nil,Core.part(q));if kind then chains.push(kind,q)end end
@@ -13675,7 +13676,7 @@ local function preview(key,c)
 end
 local function play(number,gain,kind,voices,heavy,compact)
  local c=config()
- if number==24 then if c.enabled==false or c.construction_sound==false or c.construction_volume<=0 then return true end;return audio.play(24,c.construction_volume,'construction')end
+ if number==24 then if c.enabled==false or c.construction_sound==false or c.construction_sound_choice==3 or c.construction_volume<=0 then return true end;return audio.play(24,c.construction_volume,'construction')end
  if kind=='kill'then
   if not Core.sound_enabled(number,c)then return true end
   if number==9 then gain=c.armor_break_volume end
@@ -13734,7 +13735,7 @@ function M.tick(dt)
  do local t=Diag.on and Diag.start('installations');installations.tick(dt,c.enabled,hub_now,mission_now);if t then Diag.stop('installations',t)end end
  if not embedded.connected then M.live_kills_available=false;M.live_hits_available=false;M.recovery_capabilities.live_events=false;M.status=embedded.status end
  if native_counter then native_counter.tick(dt,c.enabled)end;if S.now>=next_status then runtime_status()end
- audio.construction_config(c.enabled and c.construction_sound,c.construction_volume,c.construction_sound_choice)
+ audio.construction_config(c.enabled and c.construction_sound and c.construction_sound_choice~=3,c.construction_volume,c.construction_sound_choice)
  audio.warm(c.hit_sound and c.hit_volume or 0,c.kill_sound and c.kill_volume or 0,c.hit_sound and c.dot_volume or 0,c);do local t=Diag.on and Diag.start('audio');audio.tick(dt);if t then Diag.stop('audio',t)end end
  if not c.hit_sound or (c.hit_sound_choice==1)or c.hit_volume==0 then audio.stop('hit')end
  if not c.hit_sound or c.dot_volume==0 then audio.stop('dot')end

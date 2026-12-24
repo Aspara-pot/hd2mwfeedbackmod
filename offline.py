@@ -8,6 +8,7 @@ def run(root,package):
     sys.path.insert(0,str(tests))
     import support,events as n,capture
     support.package=package
+    import decap171
     t=n.t
     result={'hub':'0.7.0 offline fixture','events':[]}
     for lang,profile,vm,style in itertools.product(('en','zh-CN'),('COD20','Original'),('luajit','lua51'),(1,2)):
@@ -34,6 +35,7 @@ def run(root,package):
         assert len(n.sounds(a))==1
         if profile=='COD20':assert t.obj(t.call(a,'state106'))['hit']['hits']==hits+1
         n.checked(rt)
+        result.setdefault('decap171', []).append([lang,profile,vm,style,decap171.check(n,rt,a)])
         print('event matrix',lang,profile,vm,style,flush=True)
         del rt,a
         gc.collect()

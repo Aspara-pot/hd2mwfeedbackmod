@@ -81,6 +81,18 @@ def inputs(layer):
         rr=inspect_archive(a,g,b'',True)
         assert all(k[0]!=ar.LUA_TYPE for k in rr)
         files=[dict(info(local(n),v),role=r)for n,v,r in [(name,a,'TOC'),(name+'.gpu_resources',g,'GPU')]]
+    if layer.get('overlay'):
+        # Two COD16 caption textures. Keep original material bindings and resource count.
+        overlay=layer['overlay']
+        toc=content(overlay)
+        gpu=content(overlay+'.gpu_resources')
+        glyphs=inspect_archive(toc,gpu,b'',True)
+        expected={(ar.TEXTURE_TYPE,ar.resource_hash('mods/codex/mw_caption_v04153/classic_'+ch+'/tex'))
+                  for ch in ('574f','58de')}
+        assert set(glyphs)==expected and expected<=rr.keys()
+        rr.update(glyphs)
+        files.extend([dict(info(local(overlay),toc),role='caption TOC'),
+                      dict(info(local(overlay+'.gpu_resources'),gpu),role='caption GPU')])
     for key,path in layer['lua'].items():
         v=content(path);rr[ar.LUA_TYPE,int(key,16)]=ar.lua_resource(v),b''
     assert len(rr)==layer['count']
@@ -135,6 +147,10 @@ def rebuild(lang):
                 for k,(main,gpu) in rr.items():
                     lua=k[0]==ar.LUA_TYPE
                     src=layer['lua']['%016x'%k[1]] if lua else layer['assets']
+                    if layer.get('overlay') and k[0]==ar.TEXTURE_TYPE and any(
+                            k[1]==ar.resource_hash('mods/codex/mw_caption_v04153/classic_'+ch+'/tex')
+                            for ch in ('574f','58de')):
+                        src=layer['overlay']
                     tag='::%016x/%016x'%k
                     origin=info(P/src,main[8:]) if lua else meta(str(P/src)+tag,main,gpu)
                     changes.append(dict(change_id=uuid.uuid4().hex,operation='repack',resource=res(k),source=dict(original_path=str(P/src),source_bundle=[dict(origin,role='Lua source')] if lua else files,logical_package_id='9ba626afa44a3aa3'),before=origin,after=meta(str(target)+'::'+m+tag,main,gpu),changes=['Restore Lua header' if lua else 'Preserve main and GPU segments']))

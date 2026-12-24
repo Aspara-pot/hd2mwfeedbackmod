@@ -1,11 +1,10 @@
 {
-  "version": "0.4.170",
+  "version": "0.4.171",
   "parent": {
-    "path": "D:\\ChatGPT\\HD2_modtest\\outputs\\mw-04120-perf-exec\\0.4.169\\MW2019-2023-Kill-Feedback-v0.4.169-zh-CN.zip",
-    "sha256": "33ef354c1484b4f7a7e0d359d8a5c57a9b71fc7debd75ae9aff75764799a8713",
-    "size": 72287899
+    "path": "MW2019-2023-Kill-Feedback-v0.4.170-zh-CN.zip",
+    "sha256": "7203a55b1fbddb5ae2916140b307a0ca9f526f326d479e16c7e9649a2bfe5191",
+    "size": 73722345
   },
-  "source_validation_sha256": "2bea857a3d34f4351fc92b39143ec2cf2262f6662f0f099adcba673d918e86c9",
   "game_verified": false,
   "installed": false
 }
