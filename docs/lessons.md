@@ -1,5 +1,11 @@
 # MW 开发经验
 
+## 开发记录 #5
+
+[任务 #5](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/5) · 六次同帧击杀在旧版分六次发声。新版逐帧择一，仅接受后开启冷却并压低命中，使用模拟句柄核验替换与恢复，同时保留六次计分。
+
+<!-- end 开发记录 #5 -->
+
 ## 开发记录 #4
 
 [任务 #4](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/4) · 原生菜单字体可能无法显示数学乘号。用 ASCII 小写 x，按实际显示名称宽度加 8 个基准像素，发亮层和数字共用左锚点。检查中英文、60% 到 150% 缩放和动画落定。

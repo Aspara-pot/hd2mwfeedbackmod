@@ -1,3 +1,4 @@
+0.4.173 Audio edition based on 0.4.171 without the kill feed. Direct hits 45 ms. Kills and headshots share 120 ms with armor breaks, which can interrupt normal kills. No delayed replay. Hit ducking -15 dB (5/100/150 ms). Frame-based ramps require MDL audio API 2.
 v0.4.106: Preserve RADIO SILENCE when VOX fatal damage and local kill credit precede delayed death; reject duplicate death confirmations. Aircraft engines, handheld parts and scout rocket kills checked.
 v0.4.105: Fix missing COD20 caption glyphs during custom-font initialization; preserve native glyph bounds on fallback. Verify both subtitle styles.
 v0.4.104: Keep the native COD16 blue armor-break icon square at its existing center, without stretching. COD20 unchanged.

@@ -894,12 +894,12 @@ return function(options)
      else q={private_kill=true,event=name,data_provider='HD2Data',local_killer=true,enemy=true,
              mission=nil,time=nil,frame=nil,entity_id=nil,semantic_id=nil,type=nil,cod16_headshot=nil,
              distance=nil,confirm_key=nil,score_identity=nil,bf4_headshot=nil,decapitated_headshot=nil} end
-     q.mission=namespace(e.mission);q.hub_mission=e.mission;q.feed_source=e.killer_type;q.time=e.time;q.frame=e.frame;q.entity_id=e.entity_id
+     q.mission=namespace(e.mission);q.time=e.time;q.frame=e.frame;q.entity_id=e.entity_id
      q.semantic_id=e.semantic_id;q.type=e.type;q.cod16_headshot=e.headshot==true or e.is_headshot==true
      else
       q={event=name,data_provider='HD2Data',mission=namespace(e.mission),hub_mission=e.mission,
       time=e.time,frame=e.frame,semantic_id=e.semantic_id,type=e.type,entity_id=e.entity_id,
-      feed_source=e.killer_type,unit_id=e.unit_id,network_id=e.network_id,killer_peer=e.killer_peer,local_killer=true,enemy=true,
+      unit_id=e.unit_id,network_id=e.network_id,killer_peer=e.killer_peer,local_killer=true,enemy=true,
       avatar=e.avatar,name=e.name,display_name=e.display_name,faction=e.faction,kind=e.kind,observed=e.observed,
       local_avatar_id=p.entity,cod16_headshot=e.headshot==true or e.is_headshot==true}
      end
@@ -919,7 +919,7 @@ return function(options)
     local_attacker=local_proof(e,D,'local_attacker','attacker_peer'),local_killer=local_proof(e,D,'local_killer','killer_peer'),damage=e.damage,health=e.health,
     max_health=e.max_health,hits=e.hits,local_player=e.local_player,snapshot_proof=true,
     kind=e.kind,faction=e.faction,name=e.name,display_name=e.display_name,observed=e.observed,
-    time=e.time,frame=e.frame,corpse_id=e.corpse_id,killer_peer=e.killer_peer,feed_source=e.killer_type or e.attacker_type}
+    time=e.time,frame=e.frame,corpse_id=e.corpse_id,killer_peer=e.killer_peer}
      identify(q)
     if q.confirm_body then mark_body(q,e,D,m)end
     if (name=='entity_damaged'or name=='entity_zone_damaged')and type(e.zones)=='table'then
@@ -1205,7 +1205,7 @@ return function(options)
       entity_id='credit:'..synthetic_id,local_killer=true,enemy=true,credit_only=true})
    end
   end
-  return D,m,ok and type(p)=="table" and p or nil
+  return D,m
  end
  function B.events.status()
   local out={};local D=current()
@@ -1244,7 +1244,7 @@ local R=(function()
 local R=(function()
 local R=(function()
 local rules=(function()
-return {["units"]={["8FF0A839830A7692"]={["id"]="8FF0A839830A7692",["name"]="Scavenger",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["51EEA86BF6997E4E"]={["id"]="51EEA86BF6997E4E",["name"]="Scavenger MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["DFBACBD977A948DC"]={["id"]="DFBACBD977A948DC",["name"]="Scavenger MK2 (Captive)",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["9A8A3AAE287B230C"]={["id"]="9A8A3AAE287B230C",["name"]="Scavenger MK3",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["72A83E49CED6DB3D"]={["id"]="72A83E49CED6DB3D",["name"]="Bile Spitter",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["AAB438596F5E8FD9"]={["id"]="AAB438596F5E8FD9",["name"]="Pouncer",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["D9511E9F6BD62E3F"]={["id"]="D9511E9F6BD62E3F",["name"]="Hunter",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["3D0E03E2D574E1CA"]={["id"]="3D0E03E2D574E1CA",["name"]="Hunter MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["5CA832447445C0BA"]={["id"]="5CA832447445C0BA",["name"]="Hunter MK3",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["EACEE39FA017B495"]={["id"]="EACEE39FA017B495",["name"]="Warrior",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["BE39E313A1E46BB9"]={["id"]="BE39E313A1E46BB9",["name"]="Warrior MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["4E97FB073BDC7A4B"]={["id"]="4E97FB073BDC7A4B",["name"]="Warrior MK2 (Captive)",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["32541FC4EC7C9CDC"]={["id"]="32541FC4EC7C9CDC",["name"]="Warrior MK3",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["10081ACEF6163EF6"]={["id"]="10081ACEF6163EF6",["name"]="Bile Warrior",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["B2A6FA1E4284C7E6"]={["id"]="B2A6FA1E4284C7E6",["name"]="Warrior (Spawned)",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["A1F37BF2A40FBDE4"]={["id"]="A1F37BF2A40FBDE4",["name"]="Hive Guard",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["36AA99CCE5E60146"]={["id"]="36AA99CCE5E60146",["name"]="Bile Spewer",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["CCAE5264ACD591B7"]={["id"]="CCAE5264ACD591B7",["name"]="Bile Spewer MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["6021E22338333D88"]={["id"]="6021E22338333D88",["name"]="Nursing Spewer",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["CC7022FDD172089B"]={["id"]="CC7022FDD172089B",["name"]="Nursing Spewer MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["D522FD4748D443A5"]={["id"]="D522FD4748D443A5",["name"]="Brood Commander",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["F79CD8BB654397DF"]={["id"]="F79CD8BB654397DF",["name"]="Alpha Commander",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["F540CA9D9D4A422E"]={["id"]="F540CA9D9D4A422E",["name"]="Stalker",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["64090088502435DD"]={["id"]="64090088502435DD",["name"]="Shrieker",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"HUNTER"}},["1A7FCDFF98C664B0"]={["id"]="1A7FCDFF98C664B0",["name"]="Charger",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["6B202392F4AB605E"]={["id"]="6B202392F4AB605E",["name"]="Spore Charger",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["3AFF5FD7D5450B99"]={["id"]="3AFF5FD7D5450B99",["name"]="Charger Behemoth",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["A05BD1EC67B3AC4C"]={["id"]="A05BD1EC67B3AC4C",["name"]="Charger Behemoth MK2",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["DCF8E74212FBEE3B"]={["id"]="DCF8E74212FBEE3B",["name"]="Impaler",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["9E2E17F2CCCCAFDD"]={["id"]="9E2E17F2CCCCAFDD",["name"]="Bile Titan",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["960B48A421A3FAAA"]={["id"]="960B48A421A3FAAA",["name"]="Dragonroach",["tier"]="flying",["score"]=50,["sound"]=8,["tags"]={"MAYDAY","BUNKER BUSTER"},["label_bonus"]=100},["D465D9C7F77A07CB"]={["id"]="D465D9C7F77A07CB",["name"]="Hivelord",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BOSS FIGHT","BUNKER BUSTER"},["bonus"]=1000,["label_bonus"]=0},["D1E990BAF22D5A52"]={["id"]="D1E990BAF22D5A52",["name"]="Predator Stalker",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["883401AF2A98A5F6"]={["id"]="883401AF2A98A5F6",["name"]="Predator Hunter",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["A35207C6F2150806"]={["id"]="A35207C6F2150806",["name"]="Rupture Warrior",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["A381A11C07D3EB94"]={["id"]="A381A11C07D3EB94",["name"]="Rupture Spewer",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["0AB7B92B131C228C"]={["id"]="0AB7B92B131C228C",["name"]="Rupture Charger",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["DB964631BE1CF501"]={["id"]="DB964631BE1CF501",["name"]="Spore Burst Scavenger",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["1F0A91729C0004E0"]={["id"]="1F0A91729C0004E0",["name"]="Spore Burst Hunter",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["728421351D440EBC"]={["id"]="728421351D440EBC",["name"]="Spore Burst Warrior",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["EF04CB84D097A497"]={["id"]="EF04CB84D097A497",["name"]="Spore Burst Bile Titan",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["FB9937035D652C43"]={["id"]="FB9937035D652C43",["name"]="Trooper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["7B48CACDBACB3881"]={["id"]="7B48CACDBACB3881",["name"]="Trooper MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["AE57FCDB49F74E98"]={["id"]="AE57FCDB49F74E98",["name"]="Trooper MK2 MG",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["4019623142351CB6"]={["id"]="4019623142351CB6",["name"]="Trooper MK3",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["7ECE5304F868F6B3"]={["id"]="7ECE5304F868F6B3",["name"]="Trooper (No Package)",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["D8CBC4A807A6D035"]={["id"]="D8CBC4A807A6D035",["name"]="Brawler",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["A71AAFD82C6EBC92"]={["id"]="A71AAFD82C6EBC92",["name"]="Commissar",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["64BA5F030B114EC1"]={["id"]="64BA5F030B114EC1",["name"]="Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["0002BA767DF856F3"]={["id"]="0002BA767DF856F3",["name"]="Marauder",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["30CF04B2EC8C9BD4"]={["id"]="30CF04B2EC8C9BD4",["name"]="Scout Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["2A12104F2853AE16"]={["id"]="2A12104F2853AE16",["name"]="Rocket Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["B4ED319B39F5457B"]={["id"]="B4ED319B39F5457B",["name"]="MG Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["A6A68D8AF177F3A1"]={["id"]="A6A68D8AF177F3A1",["name"]="Berserker",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["54E107DACF6929CB"]={["id"]="54E107DACF6929CB",["name"]="Berserker MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["C626D2BB495A202D"]={["id"]="C626D2BB495A202D",["name"]="Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["FC8DEC78BE8AB47D"]={["id"]="FC8DEC78BE8AB47D",["name"]="Devastator MK2 Spawn",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["AE63E525853D7044"]={["id"]="AE63E525853D7044",["name"]="Devastator MK3",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["9647B00CC3A9D36F"]={["id"]="9647B00CC3A9D36F",["name"]="Rocket Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["F66D0BAD8693779A"]={["id"]="F66D0BAD8693779A",["name"]="Rocket Devastator MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["F8B5A81A86D5D4EB"]={["id"]="F8B5A81A86D5D4EB",["name"]="Heavy Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["B92435FBF60F0748"]={["id"]="B92435FBF60F0748",["name"]="Heavy Devastator MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["91EBD77931110AFC"]={["id"]="91EBD77931110AFC",["name"]="Heavy Devastator MK3",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["F8131632AA867107"]={["id"]="F8131632AA867107",["name"]="Scout Strider",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["9076EEED17FCEE35"]={["id"]="9076EEED17FCEE35",["name"]="Reinforced Scout Strider",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["EF570293245A17C2"]={["id"]="EF570293245A17C2",["name"]="War Strider",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["1E66EE1F6F7FD00E"]={["id"]="1E66EE1F6F7FD00E",["name"]="Hulk Obliterator",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["3E0537D606438FEA"]={["id"]="3E0537D606438FEA",["name"]="Hulk Scorcher",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["96BA14C9EBB49CE1"]={["id"]="96BA14C9EBB49CE1",["name"]="Hulk",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["53D8919D7B8ABD67"]={["id"]="53D8919D7B8ABD67",["name"]="Annihilator Tank",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["31BAE74D2F064D8D"]={["id"]="31BAE74D2F064D8D",["name"]="Annihilator Tank MK2",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["C6449FFD9EA3779C"]={["id"]="C6449FFD9EA3779C",["name"]="Shredder Tank",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["63DF3D07B7424588"]={["id"]="63DF3D07B7424588",["name"]="Barrager Tank",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["282EB766C1FFA6A1"]={["id"]="282EB766C1FFA6A1",["name"]="Gunship",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"MAYDAY"}},["D37E8D120D2836E3"]={["id"]="D37E8D120D2836E3",["name"]="Factory Strider",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["30F2DEE2333F227A"]={["id"]="30F2DEE2333F227A",["name"]="Jammer Factory Strider",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["98152772A72F7838"]={["id"]="98152772A72F7838",["name"]="Dropship",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"MAYDAY"}},["9F57782F00E6ED20"]={["id"]="9F57782F00E6ED20",["name"]="Incendiary Trooper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["09DFB04B2E578BC3"]={["id"]="09DFB04B2E578BC3",["name"]="Incendiary Rocket Trooper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["82A87AD8D595B2BA"]={["id"]="82A87AD8D595B2BA",["name"]="Pyro Trooper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["089833D2880D9E06"]={["id"]="089833D2880D9E06",["name"]="Incendiary MG Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["E683D2CA5618D74A"]={["id"]="E683D2CA5618D74A",["name"]="Incendiary Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["1B5B9AC4F96B36E5"]={["id"]="1B5B9AC4F96B36E5",["name"]="Incendiary Commissar",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["B5DBC0C240C921AD"]={["id"]="B5DBC0C240C921AD",["name"]="Incendiary Berserker",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["C9BCCCB0A54A82A4"]={["id"]="C9BCCCB0A54A82A4",["name"]="Incendiary Rocket Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["57EED0EAC346CD9D"]={["id"]="57EED0EAC346CD9D",["name"]="Incendiary Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["58B2B86C11369241"]={["id"]="58B2B86C11369241",["name"]="Incendiary MG Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["E0353177F1329573"]={["id"]="E0353177F1329573",["name"]="Conflagration Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["1897BDD32105D2DC"]={["id"]="1897BDD32105D2DC",["name"]="Hulk Scorcher MK2",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["6DAB2EADF5D8B692"]={["id"]="6DAB2EADF5D8B692",["name"]="Hulk Firebomber",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["AF0F9B3A163787A5"]={["id"]="AF0F9B3A163787A5",["name"]="Jet Brigade Trooper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["856E9710E45E760F"]={["id"]="856E9710E45E760F",["name"]="Jet Brigade Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["215CE160A17BE4CD"]={["id"]="215CE160A17BE4CD",["name"]="Jet Brigade Commissar",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["A4552F97033392F4"]={["id"]="A4552F97033392F4",["name"]="Jet Brigade MG Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["D5792F6856B06BA4"]={["id"]="D5792F6856B06BA4",["name"]="Jet Brigade Berserker",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["BE743B2FAA3A6E26"]={["id"]="BE743B2FAA3A6E26",["name"]="Jet Brigade Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["E44EC9F9B3FE1D2A"]={["id"]="E44EC9F9B3FE1D2A",["name"]="Jet Brigade Hulk Scorcher",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["32CDEADA234FB8DF"]={["id"]="32CDEADA234FB8DF",["name"]="Jet Brigade Hulk Bruiser",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["78E1497571012C47"]={["id"]="78E1497571012C47",["name"]="Voteless Light",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["0ADC9F9173AD8E1D"]={["id"]="0ADC9F9173AD8E1D",["name"]="Voteless Medium",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["44458A2C52B002FB"]={["id"]="44458A2C52B002FB",["name"]="Voteless Heavy",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["67DC32DCA4F02D33"]={["id"]="67DC32DCA4F02D33",["name"]="Fleshmob",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["AC60E78435098C9D"]={["id"]="AC60E78435098C9D",["name"]="Watcher",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["DA40BB347C7447F2"]={["id"]="DA40BB347C7447F2",["name"]="Overseer",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["08E6FFC2474287BD"]={["id"]="08E6FFC2474287BD",["name"]="Overseer MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["604A794EC45BB820"]={["id"]="604A794EC45BB820",["name"]="Elevated Overseer",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["E8F19A0AA958E46D"]={["id"]="E8F19A0AA958E46D",["name"]="Crescent Overseer",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["965EAE5A51ACDD4A"]={["id"]="965EAE5A51ACDD4A",["name"]="Harvester",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["D63FCBFF0851B7AF"]={["id"]="D63FCBFF0851B7AF",["name"]="Harvester MK2",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["19E18B46EC55D94A"]={["id"]="19E18B46EC55D94A",["name"]="Stingray",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"MAYDAY"}},["F22D027B37BEF107"]={["id"]="F22D027B37BEF107",["name"]="Leviathan",["tier"]="flying",["score"]=50,["sound"]=8,["tags"]={"BOSS FIGHT","BUNKER BUSTER"},["bonus"]=1000,["label_bonus"]=100},["74E2285C01DA4F71"]={["id"]="74E2285C01DA4F71",["name"]="Warp Ship",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"}},["34DFD23365472E9E"]={["id"]="34DFD23365472E9E",["name"]="Obtruder",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["20B9C7734DAEAD65"]={["id"]="20B9C7734DAEAD65",["name"]="Veracitor",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["453FE22C634EB30F"]={["id"]="453FE22C634EB30F",["name"]="Gatekeeper",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["CC188F0C80505C6C"]={["id"]="CC188F0C80505C6C",["name"]="Wretch",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["905809A4C28D8A45"]={["id"]="905809A4C28D8A45",["name"]="Crusher",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["F0B26FA925812D00"]={["id"]="F0B26FA925812D00",["name"]="Shrieker（gloom）",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"HUNTER"}},["FD5247653C897724"]={["id"]="FD5247653C897724",["name"]="巨兽级强袭虫（897803）",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["B056F8FC74AB9D94"]={["id"]="B056F8FC74AB9D94",["name"]="Rocket troper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["282EB766C1FFA600"]={["id"]="282EB766C1FFA600",["name"]="Gun Ship MK2",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={}},["137988CEA16458F7"]={["id"]="137988CEA16458F7",["name"]="Hulk Bruiser",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["137988CEA16458E2"]={["id"]="137988CEA16458E2",["name"]="Hulk Bruiser MK2",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["257D805CAA7E0FC4"]={["id"]="257D805CAA7E0FC4",["name"]="Shotgun Trooper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["F22D027B37BEEBAA"]={["id"]="F22D027B37BEEBAA",["name"]="Leviathan MK2",["tier"]="flying",["score"]=50,["sound"]=8,["tags"]={"BOSS FIGHT","BUNKER BUSTER"},["bonus"]=1000,["label_bonus"]=100},["34DFD23365472DD8"]={["id"]="34DFD23365472DD8",["name"]="Obtruder MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["19E18B46EC55D988"]={["id"]="19E18B46EC55D988",["name"]="Stingray MK2",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"MAYDAY"}},["AC60E784350990BE"]={["id"]="AC60E784350990BE",["name"]="Watcher MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["74E2285C01DA58AC"]={["id"]="74E2285C01DA58AC",["name"]="Warp Ship MK2",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"}},["DB90077E76FA48AC"]={["id"]="DB90077E76FA48AC",["name"]="Dropship MK2",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"MAYDAY"}},["746A7F3BEDA32699"]={["id"]="746A7F3BEDA32699",["name"]="Male Radical",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["746A7F3BEDA32B98"]={["id"]="746A7F3BEDA32B98",["name"]="Male Radical MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["CBB1BA3366009C3A"]={["id"]="CBB1BA3366009C3A",["name"]="Female Radical",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["CBB1BA336600A118"]={["id"]="CBB1BA336600A118",["name"]="Female Radical MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["09FE0BE51A23396C"]={["id"]="09FE0BE51A23396C",["name"]="Female Agiator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["09FE0BE51A2339F8"]={["id"]="09FE0BE51A2339F8",["name"]="Female Agiator MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["9D8827FED763650E"]={["id"]="9D8827FED763650E",["name"]="Male Agitator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["9D8827FED7636904"]={["id"]="9D8827FED7636904",["name"]="Male Agitator MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["BC242702FB46B7E7"]={["id"]="BC242702FB46B7E7",["name"]="Vox Engine",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["BC242702FB46BD78"]={["id"]="BC242702FB46BD78",["name"]="Vox Engine MK2",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["AA28CAF964D05500"]={["id"]="AA28CAF964D05500",["name"]="Spore Spewer",["tier"]="building",["score"]=50,["sound"]=8,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["4232EE48E2CFD24E"]={["id"]="4232EE48E2CFD24E",["name"]="Bulk Fabricator",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["F0B98FB953B13960"]={["id"]="F0B98FB953B13960",["name"]="Fabricator MK3",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["B3C9CDB79DC17937"]={["id"]="B3C9CDB79DC17937",["name"]="Warp Ship Landed",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["ABDB2E2A0479D8CA"]={["id"]="ABDB2E2A0479D8CA",["name"]="Cannon Turret MK2",["tier"]="fixed_turret",["score"]=50,["sound"]=8,["tags"]={"COUNTER"},["evidence"]="RawData HealthComponentData; rules r08"},["9926876B2375A1BB"]={["id"]="9926876B2375A1BB",["name"]="Bunker Turret",["tier"]="fixed_turret",["score"]=50,["sound"]=8,["tags"]={"COUNTER"},["evidence"]="RawData HealthComponentData; rules r08",["mapping_status"]="candidate fortress small turret; not confirmed in game"},["2AD2E055DAD21F6E"]={["id"]="2AD2E055DAD21F6E",["name"]="Warp Ship Invasion",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["E02E6BD34B606A85"]={["id"]="E02E6BD34B606A85",["name"]="Spore Spewer MK2",["tier"]="building",["score"]=50,["sound"]=8,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["15031543894C3F3C"]={["id"]="15031543894C3F3C",["name"]="Spore Spewer TCS",["tier"]="building",["score"]=50,["sound"]=8,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["095686275A113614"]={["id"]="095686275A113614",["name"]="Shrieker Nest",["tier"]="building",["score"]=50,["sound"]=8,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["5158E582FBEB26BD"]={["id"]="5158E582FBEB26BD",["name"]="Fabricator",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["22CC0ED4CEB9CB68"]={["id"]="22CC0ED4CEB9CB68",["name"]="Fabricator MK2",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["A1A7B76B29088843"]={["id"]="A1A7B76B29088843",["name"]="Fabricator MK5",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["4FB8EB356AC8553E"]={["id"]="4FB8EB356AC8553E",["name"]="Fabricator MK4",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["2CF3488C4845F8BD"]={["id"]="2CF3488C4845F8BD",["name"]="Cannon Turret",["tier"]="fixed_turret",["score"]=50,["sound"]=8,["tags"]={"COUNTER"},["evidence"]="RawData HealthComponentData; rules r08"}},["labels"]={["POINT BLANK"]="零距離",["LONGSHOT"]="遠射",["KINGSLAYER"]="弒君者",["BUNKER BUSTER"]="破甲擊破",["MAYDAY"]="墜機",["HUNTER"]="獵手",["BOSS FIGHT"]="頭目戰",["ATTACKER"]="進攻者",["COUNTER"]="反制",["DOUBLE KILL"]="雙殺",["TRIPLE KILL"]="三殺",["QUAD KILL"]="四殺",["NUCLEAR"]="世界核平",["UNSTOPPABLE"]="狂殺",["MISSION COMPLETE"]="任務完成",["FURY KILL"]="怒殺",["WORLD DESTRUCTION"]="毀滅世界",["GODSLAYER"]="弒神"},["position"]={["xp_x_percent"]=53.3,["label_x_percent"]=61.3,["top_percent"]=44.5},["unresolved_live_sources"]={"Bug Hole destruction has no proved health event source","Mission success has no proved result event in local Runtime source"},["audio_interval_ms"]=60,["audio_policy"]="FIFO every valid kill without per-wave suppression; 80ms groups duplicate labels only. Busy voice retries preserve order.",["max_sounds_per_wave"]=nil,["wave_window_ms"]=80,["rewards"]={["longshot"]=30,["multi_kill"]=30,["multi_milestones"]={2,3,4,5,10,15,20,25,30},["after_30_every"]=10,["xp_step_interval_seconds"]=0.35,["xp_max_steps"]=3,["order"]={"ordinary_kill_or_base","tier_remainder","stacked_label_bonus","boss_bonus","longshot","multi_kill"},["overflow_policy"]="Combine fourth and later components into third animation step; all points preserved",["ordinary_kill"]=50,["tier_split"]={["medium"]={50,50},["heavy"]={50,100},["other"]="base unchanged as one component"},["animation"]={["intermediate"]="smooth85percent->130percent gentle overshoot->100percent settle110ms,hold25ms,then fade180ms at fixed baseline",["final"]="full maximum3.00->normal1 drop continuously interpolated over115ms;118ms glow peak with extended glyph afterglow through230ms",["dense_wave_refresh_floor_fps"]=30,["brightness_slider"]="400-2000 relative preset proportionally scales XP peak, normal gold text and background wash in HDR and SDR while preserving their hierarchy",["highlight_default"]="Detect hdr_enabled from the game user_settings.config on first load; fallback STANDARD / SDR; preserve saved manual menu choice",["visual_toggle"]="kill_effect hides XP and scrolling labels while event processing, scoring, hit sound and kill sound continue",["step_seconds"]=0.35,["initial_opaque_seconds"]=0.135,["fade_seconds"]=0.18,["motion"]="intermediate85percent->100percent pop, final continuous maximum->normal drop; anchors interpolate with scale",["next_step"]="350ms after previous stage begins",["incoming_kills"]="retain previous complete lifecycle; earn all points immediately and queue visible additions",["late_frames"]="coalesce due score only after prior lifecycle ends, preserve all score",["travel_fraction"]=0,["transparent_pause_seconds"]=0.035,["fade_keyframes"]={{["progress"]=0,["alpha"]=1},{["progress"]=0.125,["alpha"]=0.8625},{["progress"]=0.25,["alpha"]=0.725},{["progress"]=0.375,["alpha"]=0.5875},{["progress"]=0.5,["alpha"]=0.45},{["progress"]=0.625,["alpha"]=0.3375},{["progress"]=0.75,["alpha"]=0.225},{["progress"]=0.875,["alpha"]=0.1125},{["progress"]=1,["alpha"]=0}},["drop_keyframes"]={{["seconds"]=0,["scale"]=3.0},{["seconds"]=0.019,["scale"]=2.92},{["seconds"]=0.038,["scale"]=2.8},{["seconds"]=0.058,["scale"]=2.3},{["seconds"]=0.077,["scale"]=1.78},{["seconds"]=0.096,["scale"]=1.34},{["seconds"]=0.115,["scale"]=1}},["timeout_fade_seconds"]=0.42,["intermediate_initial_scale"]=0.85,["intermediate_max_scale"]=1.3,["intermediate_growth_seconds"]=0.11,["interpolation"]="continuous piecewise linear at native game-frame time; never hold scale tiers",["pop_keyframes"]={{["seconds"]=0,["scale"]=0.85},{["seconds"]=0.018,["scale"]=0.97},{["seconds"]=0.036,["scale"]=1.13},{["seconds"]=0.055,["scale"]=1.26},{["seconds"]=0.067,["scale"]=1.3},{["seconds"]=0.085,["scale"]=1.14},{["seconds"]=0.103,["scale"]=1.02},{["seconds"]=0.11,["scale"]=1}},["hold_seconds"]=0.025,["pop_interpolation"]="shape-preserving cubic Hermite; zero slope at overshoot and endpoints"},["stacked_label_policy"]={["nonboss_heavy"]={["additional"]=50,["total"]=200,["tags"]={"BUNKER BUSTER","KINGSLAYER"}},["boss"]={["total"]=1150,["tags"]={"BOSS FIGHT","BUNKER BUSTER"},["no_kingslayer"]=true},["dragonroach"]={["additional"]=100,["total"]=150,["tags"]={"MAYDAY","BUNKER BUSTER"}}},["milestone_labels"]={["10"]={"10X MULTI-KILL","FURY KILL"},["20"]={"20X MULTI-KILL","FURY KILL"},["30"]={"30X MULTI-KILL","FURY KILL","NUCLEAR"},["40_plus_each_10"]={"nX MULTI-KILL","UNSTOPPABLE"},["60"]={"60X MULTI-KILL","UNSTOPPABLE","WORLD DESTRUCTION"}},["milestone_each_label_xp"]=30,["max_multi_kill"]=300,["after_300"]="Continue kill count/base/category/distance awards; no new multi-kill labels or milestone XP"},["labels_simplified"]={["POINT BLANK"]="零距离",["LONGSHOT"]="远射",["KINGSLAYER"]="弑君者",["BUNKER BUSTER"]="破甲击破",["MAYDAY"]="坠机",["HUNTER"]="猎手",["BOSS FIGHT"]="头目战",["ATTACKER"]="进攻者",["COUNTER"]="反制",["DOUBLE KILL"]="双杀",["TRIPLE KILL"]="三杀",["QUAD KILL"]="四杀",["NUCLEAR"]="世界核平",["UNSTOPPABLE"]="狂杀",["MISSION COMPLETE"]="任务完成",["FURY KILL"]="怒杀",["WORLD DESTRUCTION"]="毁灭世界",["GODSLAYER"]="弑神"},["language_choices"]={["1"]="English",["2"]="Traditional Chinese",["3"]="Simplified Chinese"},["chinese_font"]={["family"]="Microsoft YaHei Regular",["size"]=29,["weight_adjustment"]="blend32percent of1px stroke over regular glyph before existing0.35blur",["scripts"]={"zh-Hant","zh-Hans"}},["experimental_variant"]="small intermediate pop, unchanged final",["kill_chain_timeout"]={["default_seconds"]=5,["min_seconds"]=3,["max_seconds"]=10,["step_seconds"]=1,["integer_only"]=true,["menu_key"]="cod20_feedback.chain_timeout",["refresh"]="every valid unique local kill or mapped destruction",["reset"]={"streak","current_chain_xp"},["shared_by"]={"live_state","MOM_preview_state"}},["product"]="COD20 Kill Feedback",["display_aliases"]={["DOUBLE KILL"]="DOUBLEKILL",["TRIPLE KILL"]="WARRIOR",["QUAD KILL"]="BLOODTHIRSTY",["5X MULTI-KILL"]="GOD OF WAR",["LONGSHOT"]="LONG RANGE KILL"}}
+return {["units"]={["8FF0A839830A7692"]={["id"]="8FF0A839830A7692",["name"]="Scavenger",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["51EEA86BF6997E4E"]={["id"]="51EEA86BF6997E4E",["name"]="Scavenger MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["DFBACBD977A948DC"]={["id"]="DFBACBD977A948DC",["name"]="Scavenger MK2 (Captive)",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["9A8A3AAE287B230C"]={["id"]="9A8A3AAE287B230C",["name"]="Scavenger MK3",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["72A83E49CED6DB3D"]={["id"]="72A83E49CED6DB3D",["name"]="Bile Spitter",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["AAB438596F5E8FD9"]={["id"]="AAB438596F5E8FD9",["name"]="Pouncer",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["D9511E9F6BD62E3F"]={["id"]="D9511E9F6BD62E3F",["name"]="Hunter",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["3D0E03E2D574E1CA"]={["id"]="3D0E03E2D574E1CA",["name"]="Hunter MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["5CA832447445C0BA"]={["id"]="5CA832447445C0BA",["name"]="Hunter MK3",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["EACEE39FA017B495"]={["id"]="EACEE39FA017B495",["name"]="Warrior",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["BE39E313A1E46BB9"]={["id"]="BE39E313A1E46BB9",["name"]="Warrior MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["4E97FB073BDC7A4B"]={["id"]="4E97FB073BDC7A4B",["name"]="Warrior MK2 (Captive)",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["32541FC4EC7C9CDC"]={["id"]="32541FC4EC7C9CDC",["name"]="Warrior MK3",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["10081ACEF6163EF6"]={["id"]="10081ACEF6163EF6",["name"]="Bile Warrior",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["B2A6FA1E4284C7E6"]={["id"]="B2A6FA1E4284C7E6",["name"]="Warrior (Spawned)",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["A1F37BF2A40FBDE4"]={["id"]="A1F37BF2A40FBDE4",["name"]="Hive Guard",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["36AA99CCE5E60146"]={["id"]="36AA99CCE5E60146",["name"]="Bile Spewer",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["CCAE5264ACD591B7"]={["id"]="CCAE5264ACD591B7",["name"]="Bile Spewer MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["6021E22338333D88"]={["id"]="6021E22338333D88",["name"]="Nursing Spewer",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["CC7022FDD172089B"]={["id"]="CC7022FDD172089B",["name"]="Nursing Spewer MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["D522FD4748D443A5"]={["id"]="D522FD4748D443A5",["name"]="Brood Commander",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["F79CD8BB654397DF"]={["id"]="F79CD8BB654397DF",["name"]="Alpha Commander",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["F540CA9D9D4A422E"]={["id"]="F540CA9D9D4A422E",["name"]="Stalker",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["64090088502435DD"]={["id"]="64090088502435DD",["name"]="Shrieker",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"HUNTER"}},["1A7FCDFF98C664B0"]={["id"]="1A7FCDFF98C664B0",["name"]="Charger",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["6B202392F4AB605E"]={["id"]="6B202392F4AB605E",["name"]="Spore Charger",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["3AFF5FD7D5450B99"]={["id"]="3AFF5FD7D5450B99",["name"]="Charger Behemoth",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["A05BD1EC67B3AC4C"]={["id"]="A05BD1EC67B3AC4C",["name"]="Charger Behemoth MK2",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["DCF8E74212FBEE3B"]={["id"]="DCF8E74212FBEE3B",["name"]="Impaler",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["9E2E17F2CCCCAFDD"]={["id"]="9E2E17F2CCCCAFDD",["name"]="Bile Titan",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["960B48A421A3FAAA"]={["id"]="960B48A421A3FAAA",["name"]="Dragonroach",["tier"]="flying",["score"]=50,["sound"]=8,["tags"]={"MAYDAY","BUNKER BUSTER"},["label_bonus"]=100},["D465D9C7F77A07CB"]={["id"]="D465D9C7F77A07CB",["name"]="Hivelord",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BOSS FIGHT","BUNKER BUSTER"},["bonus"]=1000,["label_bonus"]=0},["D1E990BAF22D5A52"]={["id"]="D1E990BAF22D5A52",["name"]="Predator Stalker",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["883401AF2A98A5F6"]={["id"]="883401AF2A98A5F6",["name"]="Predator Hunter",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["A35207C6F2150806"]={["id"]="A35207C6F2150806",["name"]="Rupture Warrior",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["A381A11C07D3EB94"]={["id"]="A381A11C07D3EB94",["name"]="Rupture Spewer",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["0AB7B92B131C228C"]={["id"]="0AB7B92B131C228C",["name"]="Rupture Charger",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["DB964631BE1CF501"]={["id"]="DB964631BE1CF501",["name"]="Spore Burst Scavenger",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["1F0A91729C0004E0"]={["id"]="1F0A91729C0004E0",["name"]="Spore Burst Hunter",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["728421351D440EBC"]={["id"]="728421351D440EBC",["name"]="Spore Burst Warrior",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["EF04CB84D097A497"]={["id"]="EF04CB84D097A497",["name"]="Spore Burst Bile Titan",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["FB9937035D652C43"]={["id"]="FB9937035D652C43",["name"]="Trooper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["7B48CACDBACB3881"]={["id"]="7B48CACDBACB3881",["name"]="Trooper MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["AE57FCDB49F74E98"]={["id"]="AE57FCDB49F74E98",["name"]="Trooper MK2 MG",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["4019623142351CB6"]={["id"]="4019623142351CB6",["name"]="Trooper MK3",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["7ECE5304F868F6B3"]={["id"]="7ECE5304F868F6B3",["name"]="Trooper (No Package)",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["D8CBC4A807A6D035"]={["id"]="D8CBC4A807A6D035",["name"]="Brawler",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["A71AAFD82C6EBC92"]={["id"]="A71AAFD82C6EBC92",["name"]="Commissar",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["64BA5F030B114EC1"]={["id"]="64BA5F030B114EC1",["name"]="Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["0002BA767DF856F3"]={["id"]="0002BA767DF856F3",["name"]="Marauder",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["30CF04B2EC8C9BD4"]={["id"]="30CF04B2EC8C9BD4",["name"]="Scout Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["2A12104F2853AE16"]={["id"]="2A12104F2853AE16",["name"]="Rocket Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["B4ED319B39F5457B"]={["id"]="B4ED319B39F5457B",["name"]="MG Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["A6A68D8AF177F3A1"]={["id"]="A6A68D8AF177F3A1",["name"]="Berserker",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["54E107DACF6929CB"]={["id"]="54E107DACF6929CB",["name"]="Berserker MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["C626D2BB495A202D"]={["id"]="C626D2BB495A202D",["name"]="Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["FC8DEC78BE8AB47D"]={["id"]="FC8DEC78BE8AB47D",["name"]="Devastator MK2 Spawn",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["AE63E525853D7044"]={["id"]="AE63E525853D7044",["name"]="Devastator MK3",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["9647B00CC3A9D36F"]={["id"]="9647B00CC3A9D36F",["name"]="Rocket Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["F66D0BAD8693779A"]={["id"]="F66D0BAD8693779A",["name"]="Rocket Devastator MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["F8B5A81A86D5D4EB"]={["id"]="F8B5A81A86D5D4EB",["name"]="Heavy Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["B92435FBF60F0748"]={["id"]="B92435FBF60F0748",["name"]="Heavy Devastator MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["91EBD77931110AFC"]={["id"]="91EBD77931110AFC",["name"]="Heavy Devastator MK3",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["F8131632AA867107"]={["id"]="F8131632AA867107",["name"]="Scout Strider",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["9076EEED17FCEE35"]={["id"]="9076EEED17FCEE35",["name"]="Reinforced Scout Strider",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["EF570293245A17C2"]={["id"]="EF570293245A17C2",["name"]="War Strider",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["1E66EE1F6F7FD00E"]={["id"]="1E66EE1F6F7FD00E",["name"]="Hulk Obliterator",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["3E0537D606438FEA"]={["id"]="3E0537D606438FEA",["name"]="Hulk Scorcher",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["96BA14C9EBB49CE1"]={["id"]="96BA14C9EBB49CE1",["name"]="Hulk",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["53D8919D7B8ABD67"]={["id"]="53D8919D7B8ABD67",["name"]="Annihilator Tank",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["31BAE74D2F064D8D"]={["id"]="31BAE74D2F064D8D",["name"]="Annihilator Tank MK2",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["C6449FFD9EA3779C"]={["id"]="C6449FFD9EA3779C",["name"]="Shredder Tank",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["63DF3D07B7424588"]={["id"]="63DF3D07B7424588",["name"]="Barrager Tank",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["282EB766C1FFA6A1"]={["id"]="282EB766C1FFA6A1",["name"]="Gunship",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"MAYDAY"}},["D37E8D120D2836E3"]={["id"]="D37E8D120D2836E3",["name"]="Factory Strider",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["30F2DEE2333F227A"]={["id"]="30F2DEE2333F227A",["name"]="Jammer Factory Strider",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["98152772A72F7838"]={["id"]="98152772A72F7838",["name"]="Dropship",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"MAYDAY"}},["9F57782F00E6ED20"]={["id"]="9F57782F00E6ED20",["name"]="Incendiary Trooper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["09DFB04B2E578BC3"]={["id"]="09DFB04B2E578BC3",["name"]="Incendiary Rocket Trooper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["82A87AD8D595B2BA"]={["id"]="82A87AD8D595B2BA",["name"]="Pyro Trooper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["089833D2880D9E06"]={["id"]="089833D2880D9E06",["name"]="Incendiary MG Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["E683D2CA5618D74A"]={["id"]="E683D2CA5618D74A",["name"]="Incendiary Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["1B5B9AC4F96B36E5"]={["id"]="1B5B9AC4F96B36E5",["name"]="Incendiary Commissar",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["B5DBC0C240C921AD"]={["id"]="B5DBC0C240C921AD",["name"]="Incendiary Berserker",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["C9BCCCB0A54A82A4"]={["id"]="C9BCCCB0A54A82A4",["name"]="Incendiary Rocket Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["57EED0EAC346CD9D"]={["id"]="57EED0EAC346CD9D",["name"]="Incendiary Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["58B2B86C11369241"]={["id"]="58B2B86C11369241",["name"]="Incendiary MG Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["E0353177F1329573"]={["id"]="E0353177F1329573",["name"]="Conflagration Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["1897BDD32105D2DC"]={["id"]="1897BDD32105D2DC",["name"]="Hulk Scorcher MK2",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["6DAB2EADF5D8B692"]={["id"]="6DAB2EADF5D8B692",["name"]="Hulk Firebomber",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["AF0F9B3A163787A5"]={["id"]="AF0F9B3A163787A5",["name"]="Jet Brigade Trooper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["856E9710E45E760F"]={["id"]="856E9710E45E760F",["name"]="Jet Brigade Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["215CE160A17BE4CD"]={["id"]="215CE160A17BE4CD",["name"]="Jet Brigade Commissar",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["A4552F97033392F4"]={["id"]="A4552F97033392F4",["name"]="Jet Brigade MG Raider",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["D5792F6856B06BA4"]={["id"]="D5792F6856B06BA4",["name"]="Jet Brigade Berserker",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["BE743B2FAA3A6E26"]={["id"]="BE743B2FAA3A6E26",["name"]="Jet Brigade Devastator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["E44EC9F9B3FE1D2A"]={["id"]="E44EC9F9B3FE1D2A",["name"]="Jet Brigade Hulk Scorcher",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["32CDEADA234FB8DF"]={["id"]="32CDEADA234FB8DF",["name"]="Jet Brigade Hulk Bruiser",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["78E1497571012C47"]={["id"]="78E1497571012C47",["name"]="Voteless Light",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["0ADC9F9173AD8E1D"]={["id"]="0ADC9F9173AD8E1D",["name"]="Voteless Medium",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["44458A2C52B002FB"]={["id"]="44458A2C52B002FB",["name"]="Voteless Heavy",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["67DC32DCA4F02D33"]={["id"]="67DC32DCA4F02D33",["name"]="Fleshmob",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["AC60E78435098C9D"]={["id"]="AC60E78435098C9D",["name"]="Watcher",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["DA40BB347C7447F2"]={["id"]="DA40BB347C7447F2",["name"]="Overseer",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["08E6FFC2474287BD"]={["id"]="08E6FFC2474287BD",["name"]="Overseer MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["604A794EC45BB820"]={["id"]="604A794EC45BB820",["name"]="Elevated Overseer",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["E8F19A0AA958E46D"]={["id"]="E8F19A0AA958E46D",["name"]="Crescent Overseer",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["965EAE5A51ACDD4A"]={["id"]="965EAE5A51ACDD4A",["name"]="Harvester",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["D63FCBFF0851B7AF"]={["id"]="D63FCBFF0851B7AF",["name"]="Harvester MK2",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["19E18B46EC55D94A"]={["id"]="19E18B46EC55D94A",["name"]="Stingray",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"MAYDAY"}},["F22D027B37BEF107"]={["id"]="F22D027B37BEF107",["name"]="Leviathan",["tier"]="flying",["score"]=50,["sound"]=8,["tags"]={"BOSS FIGHT","BUNKER BUSTER"},["bonus"]=1000,["label_bonus"]=100},["74E2285C01DA4F71"]={["id"]="74E2285C01DA4F71",["name"]="Warp Ship",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"}},["34DFD23365472E9E"]={["id"]="34DFD23365472E9E",["name"]="Obtruder",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["20B9C7734DAEAD65"]={["id"]="20B9C7734DAEAD65",["name"]="Veracitor",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["453FE22C634EB30F"]={["id"]="453FE22C634EB30F",["name"]="Gatekeeper",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["CC188F0C80505C6C"]={["id"]="CC188F0C80505C6C",["name"]="Wretch",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["905809A4C28D8A45"]={["id"]="905809A4C28D8A45",["name"]="Crusher",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["F0B26FA925812D00"]={["id"]="F0B26FA925812D00",["name"]="Shrieker（gloom）",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"HUNTER"}},["FD5247653C897724"]={["id"]="FD5247653C897724",["name"]="巨兽级强袭虫（897803）",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["B056F8FC74AB9D94"]={["id"]="B056F8FC74AB9D94",["name"]="Rocket troper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["282EB766C1FFA600"]={["id"]="282EB766C1FFA600",["name"]="Gun Ship MK2",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={}},["137988CEA16458F7"]={["id"]="137988CEA16458F7",["name"]="Hulk Bruiser",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["137988CEA16458E2"]={["id"]="137988CEA16458E2",["name"]="Hulk Bruiser MK2",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["257D805CAA7E0FC4"]={["id"]="257D805CAA7E0FC4",["name"]="Shotgun Trooper",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["F22D027B37BEEBAA"]={["id"]="F22D027B37BEEBAA",["name"]="Leviathan MK2",["tier"]="flying",["score"]=50,["sound"]=8,["tags"]={"BOSS FIGHT","BUNKER BUSTER"},["bonus"]=1000,["label_bonus"]=100},["34DFD23365472DD8"]={["id"]="34DFD23365472DD8",["name"]="Obtruder MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["19E18B46EC55D988"]={["id"]="19E18B46EC55D988",["name"]="Stingray MK2",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"MAYDAY"}},["AC60E784350990BE"]={["id"]="AC60E784350990BE",["name"]="Watcher MK2",["tier"]="light",["score"]=50,["sound"]=7,["tags"]={}},["74E2285C01DA58AC"]={["id"]="74E2285C01DA58AC",["name"]="Warp Ship MK2",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"}},["DB90077E76FA48AC"]={["id"]="DB90077E76FA48AC",["name"]="Dropship MK2",["tier"]="flying",["score"]=50,["sound"]=7,["tags"]={"MAYDAY"}},["746A7F3BEDA32699"]={["id"]="746A7F3BEDA32699",["name"]="Male Radical",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["746A7F3BEDA32B98"]={["id"]="746A7F3BEDA32B98",["name"]="Male Radical MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["CBB1BA3366009C3A"]={["id"]="CBB1BA3366009C3A",["name"]="Female Radical",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["CBB1BA336600A118"]={["id"]="CBB1BA336600A118",["name"]="Female Radical MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["09FE0BE51A23396C"]={["id"]="09FE0BE51A23396C",["name"]="Female Agiator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["09FE0BE51A2339F8"]={["id"]="09FE0BE51A2339F8",["name"]="Female Agiator MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["9D8827FED763650E"]={["id"]="9D8827FED763650E",["name"]="Male Agitator",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["9D8827FED7636904"]={["id"]="9D8827FED7636904",["name"]="Male Agitator MK2",["tier"]="medium",["score"]=100,["sound"]=7,["tags"]={"KINGSLAYER"}},["BC242702FB46B7E7"]={["id"]="BC242702FB46B7E7",["name"]="Vox Engine",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["BC242702FB46BD78"]={["id"]="BC242702FB46BD78",["name"]="Vox Engine MK2",["tier"]="heavy",["score"]=150,["sound"]=8,["tags"]={"BUNKER BUSTER","KINGSLAYER"},["label_bonus"]=50},["AA28CAF964D05500"]={["id"]="AA28CAF964D05500",["name"]="Spore Spewer",["tier"]="building",["score"]=50,["sound"]=8,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["4232EE48E2CFD24E"]={["id"]="4232EE48E2CFD24E",["name"]="Bulk Fabricator",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["F0B98FB953B13960"]={["id"]="F0B98FB953B13960",["name"]="Fabricator MK3",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["B3C9CDB79DC17937"]={["id"]="B3C9CDB79DC17937",["name"]="Warp Ship Landed",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["ABDB2E2A0479D8CA"]={["id"]="ABDB2E2A0479D8CA",["name"]="Cannon Turret MK2",["tier"]="fixed_turret",["score"]=50,["sound"]=8,["tags"]={"COUNTER"},["evidence"]="RawData HealthComponentData; rules r08"},["9926876B2375A1BB"]={["id"]="9926876B2375A1BB",["name"]="Bunker Turret",["tier"]="fixed_turret",["score"]=50,["sound"]=8,["tags"]={"COUNTER"},["evidence"]="RawData HealthComponentData; rules r08",["mapping_status"]="candidate fortress small turret; not confirmed in game"},["2AD2E055DAD21F6E"]={["id"]="2AD2E055DAD21F6E",["name"]="Warp Ship Invasion",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["E02E6BD34B606A85"]={["id"]="E02E6BD34B606A85",["name"]="Spore Spewer MK2",["tier"]="building",["score"]=50,["sound"]=8,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["15031543894C3F3C"]={["id"]="15031543894C3F3C",["name"]="Spore Spewer TCS",["tier"]="building",["score"]=50,["sound"]=8,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["095686275A113614"]={["id"]="095686275A113614",["name"]="Shrieker Nest",["tier"]="building",["score"]=50,["sound"]=8,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["5158E582FBEB26BD"]={["id"]="5158E582FBEB26BD",["name"]="Fabricator",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["22CC0ED4CEB9CB68"]={["id"]="22CC0ED4CEB9CB68",["name"]="Fabricator MK2",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["A1A7B76B29088843"]={["id"]="A1A7B76B29088843",["name"]="Fabricator MK5",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["4FB8EB356AC8553E"]={["id"]="4FB8EB356AC8553E",["name"]="Fabricator MK4",["tier"]="building",["score"]=50,["sound"]=7,["tags"]={"ATTACKER"},["evidence"]="RawData HealthComponentData; rules r08"},["2CF3488C4845F8BD"]={["id"]="2CF3488C4845F8BD",["name"]="Cannon Turret",["tier"]="fixed_turret",["score"]=50,["sound"]=8,["tags"]={"COUNTER"},["evidence"]="RawData HealthComponentData; rules r08"}},["labels"]={["POINT BLANK"]="零距離",["LONGSHOT"]="遠射",["KINGSLAYER"]="弒君者",["BUNKER BUSTER"]="破甲擊破",["MAYDAY"]="墜機",["HUNTER"]="獵手",["BOSS FIGHT"]="頭目戰",["ATTACKER"]="進攻者",["COUNTER"]="反制",["DOUBLE KILL"]="雙殺",["TRIPLE KILL"]="三殺",["QUAD KILL"]="四殺",["NUCLEAR"]="世界核平",["UNSTOPPABLE"]="狂殺",["MISSION COMPLETE"]="任務完成",["FURY KILL"]="怒殺",["WORLD DESTRUCTION"]="毀滅世界",["GODSLAYER"]="弒神"},["position"]={["xp_x_percent"]=53.3,["label_x_percent"]=61.3,["top_percent"]=44.5},["unresolved_live_sources"]={"Bug Hole destruction has no proved health event source","Mission success has no proved result event in local Runtime source"},["audio_interval_ms"]=120,["audio_policy"]="Shared 120ms kill cooldown. No delayed replay.",["max_sounds_per_wave"]=nil,["wave_window_ms"]=80,["rewards"]={["longshot"]=30,["multi_kill"]=30,["multi_milestones"]={2,3,4,5,10,15,20,25,30},["after_30_every"]=10,["xp_step_interval_seconds"]=0.35,["xp_max_steps"]=3,["order"]={"ordinary_kill_or_base","tier_remainder","stacked_label_bonus","boss_bonus","longshot","multi_kill"},["overflow_policy"]="Combine fourth and later components into third animation step; all points preserved",["ordinary_kill"]=50,["tier_split"]={["medium"]={50,50},["heavy"]={50,100},["other"]="base unchanged as one component"},["animation"]={["intermediate"]="smooth85percent->130percent gentle overshoot->100percent settle110ms,hold25ms,then fade180ms at fixed baseline",["final"]="full maximum3.00->normal1 drop continuously interpolated over115ms;118ms glow peak with extended glyph afterglow through230ms",["dense_wave_refresh_floor_fps"]=30,["brightness_slider"]="400-2000 relative preset proportionally scales XP peak, normal gold text and background wash in HDR and SDR while preserving their hierarchy",["highlight_default"]="Detect hdr_enabled from the game user_settings.config on first load; fallback STANDARD / SDR; preserve saved manual menu choice",["visual_toggle"]="kill_effect hides XP and scrolling labels while event processing, scoring, hit sound and kill sound continue",["step_seconds"]=0.35,["initial_opaque_seconds"]=0.135,["fade_seconds"]=0.18,["motion"]="intermediate85percent->100percent pop, final continuous maximum->normal drop; anchors interpolate with scale",["next_step"]="350ms after previous stage begins",["incoming_kills"]="retain previous complete lifecycle; earn all points immediately and queue visible additions",["late_frames"]="coalesce due score only after prior lifecycle ends, preserve all score",["travel_fraction"]=0,["transparent_pause_seconds"]=0.035,["fade_keyframes"]={{["progress"]=0,["alpha"]=1},{["progress"]=0.125,["alpha"]=0.8625},{["progress"]=0.25,["alpha"]=0.725},{["progress"]=0.375,["alpha"]=0.5875},{["progress"]=0.5,["alpha"]=0.45},{["progress"]=0.625,["alpha"]=0.3375},{["progress"]=0.75,["alpha"]=0.225},{["progress"]=0.875,["alpha"]=0.1125},{["progress"]=1,["alpha"]=0}},["drop_keyframes"]={{["seconds"]=0,["scale"]=3.0},{["seconds"]=0.019,["scale"]=2.92},{["seconds"]=0.038,["scale"]=2.8},{["seconds"]=0.058,["scale"]=2.3},{["seconds"]=0.077,["scale"]=1.78},{["seconds"]=0.096,["scale"]=1.34},{["seconds"]=0.115,["scale"]=1}},["timeout_fade_seconds"]=0.42,["intermediate_initial_scale"]=0.85,["intermediate_max_scale"]=1.3,["intermediate_growth_seconds"]=0.11,["interpolation"]="continuous piecewise linear at native game-frame time; never hold scale tiers",["pop_keyframes"]={{["seconds"]=0,["scale"]=0.85},{["seconds"]=0.018,["scale"]=0.97},{["seconds"]=0.036,["scale"]=1.13},{["seconds"]=0.055,["scale"]=1.26},{["seconds"]=0.067,["scale"]=1.3},{["seconds"]=0.085,["scale"]=1.14},{["seconds"]=0.103,["scale"]=1.02},{["seconds"]=0.11,["scale"]=1}},["hold_seconds"]=0.025,["pop_interpolation"]="shape-preserving cubic Hermite; zero slope at overshoot and endpoints"},["stacked_label_policy"]={["nonboss_heavy"]={["additional"]=50,["total"]=200,["tags"]={"BUNKER BUSTER","KINGSLAYER"}},["boss"]={["total"]=1150,["tags"]={"BOSS FIGHT","BUNKER BUSTER"},["no_kingslayer"]=true},["dragonroach"]={["additional"]=100,["total"]=150,["tags"]={"MAYDAY","BUNKER BUSTER"}}},["milestone_labels"]={["10"]={"10X MULTI-KILL","FURY KILL"},["20"]={"20X MULTI-KILL","FURY KILL"},["30"]={"30X MULTI-KILL","FURY KILL","NUCLEAR"},["40_plus_each_10"]={"nX MULTI-KILL","UNSTOPPABLE"},["60"]={"60X MULTI-KILL","UNSTOPPABLE","WORLD DESTRUCTION"}},["milestone_each_label_xp"]=30,["max_multi_kill"]=300,["after_300"]="Continue kill count/base/category/distance awards; no new multi-kill labels or milestone XP"},["labels_simplified"]={["POINT BLANK"]="零距离",["LONGSHOT"]="远射",["KINGSLAYER"]="弑君者",["BUNKER BUSTER"]="破甲击破",["MAYDAY"]="坠机",["HUNTER"]="猎手",["BOSS FIGHT"]="头目战",["ATTACKER"]="进攻者",["COUNTER"]="反制",["DOUBLE KILL"]="双杀",["TRIPLE KILL"]="三杀",["QUAD KILL"]="四杀",["NUCLEAR"]="世界核平",["UNSTOPPABLE"]="狂杀",["MISSION COMPLETE"]="任务完成",["FURY KILL"]="怒杀",["WORLD DESTRUCTION"]="毁灭世界",["GODSLAYER"]="弑神"},["language_choices"]={["1"]="English",["2"]="Traditional Chinese",["3"]="Simplified Chinese"},["chinese_font"]={["family"]="Microsoft YaHei Regular",["size"]=29,["weight_adjustment"]="blend32percent of1px stroke over regular glyph before existing0.35blur",["scripts"]={"zh-Hant","zh-Hans"}},["experimental_variant"]="small intermediate pop, unchanged final",["kill_chain_timeout"]={["default_seconds"]=5,["min_seconds"]=3,["max_seconds"]=10,["step_seconds"]=1,["integer_only"]=true,["menu_key"]="cod20_feedback.chain_timeout",["refresh"]="every valid unique local kill or mapped destruction",["reset"]={"streak","current_chain_xp"},["shared_by"]={"live_state","MOM_preview_state"}},["product"]="COD20 Kill Feedback",["display_aliases"]={["DOUBLE KILL"]="DOUBLEKILL",["TRIPLE KILL"]="WARRIOR",["QUAD KILL"]="BLOODTHIRSTY",["5X MULTI-KILL"]="GOD OF WAR",["LONGSHOT"]="LONG RANGE KILL"}}
 
 end)()
 local special={["E02E6BD34B606A85"]=1,["095686275A113614"]=1,["ABDB2E2A0479D8CA"]=1,["15031543894C3F3C"]=1,["9926876B2375A1BB"]=1,["2CF3488C4845F8BD"]=1,["AA28CAF964D05500"]=1}
@@ -3280,12 +3280,12 @@ return function(R)
  function M.new()
   return {now=0,count=0,xp=0,display_xp=0,xp_pending={},last_kill=nil,pulse=-100,
    labels={},queue={},queued_rows={},head=1,next_label=0,label_wave=nil,seen={},seen_order={},seen_head=1,
-   xp_phase="settle",xp_phase_until=0,sound_queue={},sound_head=1,next_sound=0,sound_wave=nil,hit_queue={},hit_head=1,next_hit=0,pending_hit=nil,last_hit=-100,fade_at=nil,completed={},metrics={destroyed=0,kills=0,friendly=0,duplicates=0,unknown=0,labels=0,merged_labels=0,sounds=0,suppressed_sounds=0}}
+   xp_phase="settle",xp_phase_until=0,sound_queue={},sound_head=1,next_sound=0,last_sound=nil,hit_queue={},hit_head=1,next_hit=0,pending_hit=nil,last_hit=-100,fade_at=nil,completed={},metrics={destroyed=0,kills=0,friendly=0,duplicates=0,unknown=0,labels=0,merged_labels=0,sounds=0,suppressed_sounds=0}}
  end
  function M.reset(s,reason,clear_seen)
   if reason~='timeout'then s.treatment_mission=nil;s.treatment_total=nil end
   s.installation_label=nil;s.installation_priority=nil;s.installation_serial=0;s.count=0;s.xp=0;s.last_kill=nil;s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil;s.next_dot_sound=0;s.next_hit=s.now;s.label_wave=nil
-  if reason~='timeout'then s.construction_pending=0;s.sound_queue=clear(s.sound_queue);s.sound_head=1;s.next_sound=s.now;s.sound_wave=nil end
+  if reason~='timeout'then s.construction_pending=0;s.sound_queue=clear(s.sound_queue);s.sound_head=1;s.next_sound=s.now;s.last_sound=nil end
   s.xp_until=math.min(s.xp_until or s.now,s.now);s.xp_pending=clear(s.xp_pending);s.next_xp_due=nil;s.xp_phase="settle";s.xp_phase_until=s.now;s.fade_at=s.now;s.reset_reason=reason
   if reason~='timeout' then
    s.visual_steps=nil;s.visual_serial=0;
@@ -3401,13 +3401,12 @@ return function(R)
    if pending>=256 then s.metrics.construction_overflow=(s.metrics.construction_overflow or 0)+1;return false end
    s.construction_pending=pending+1;s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil;return true
   end
-  local wave=s.sound_wave
-  if not wave or s.now+1e-9>=wave.start+.08 then wave={start=s.now,count=0};s.sound_wave=wave end
-  if not wave.limit or wave.setting~=c.max_per_wave then wave.limit=M.sound_cap(c);wave.setting=c.max_per_wave end
-  if wave.count<wave.limit and #s.sound_queue-s.sound_head+1<64 then
-   s.sound_queue[#s.sound_queue+1]=number;wave.count=wave.count+1
-  else s.metrics.suppressed_sounds=s.metrics.suppressed_sounds+1 end
-  if s.pending_hit or #s.hit_queue>0 or s.dot_hit then s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil end
+  -- Only this frame competes. No suppressed sound is replayed later.
+  local prev=s.sound_queue[1]
+  if prev then s.metrics.suppressed_sounds=s.metrics.suppressed_sounds+1 end
+  if not prev or number==9 or (prev~=9 and (number==107 or number==108))then
+   s.sound_queue[1]=number
+  end
   return true
  end
  function M.destroy(s,e,c,resolved_part)
@@ -3521,11 +3520,6 @@ return function(R)
   queue_sound(s,e.decapitated_headshot and r.sound or(headshot and(head_bonus==100 and 108 or 107)or r.sound),c)
   return true,r
  end
- function M.sound_cap(c)
-  local n=c and c.max_per_wave
-  if not valid_number(n)then return 8 end
-  return clamp(math.floor(n+.5),8,30)
- end
  -- Treatment awards are independent of kill counts, streak refresh and every audio queue.
  function M.treatment(s,e,c)
   local n=e.treatment_hits
@@ -3550,10 +3544,8 @@ return function(R)
   if not c.enabled or not c.hit_sound or (dot and (c.dot_volume or 30)<=0)or (not dot and (c.hit_sound_choice==1 or c.hit_volume<=0))or e.local_player~=true or not valid_number(e.hits)or e.hits<=0 then return false end
   -- Latest DOT batch owns one bounded slot; never queues delayed ticks behind direct hits.
   if dot then s.dot_hit=s.dot_hit or {};s.dot_hit.expires=s.now+.10;return true end
-  -- One sound per proven Runtime notification, not one per aggregated bullet.
-  if #s.hit_queue-s.hit_head+1>=16 then return false end
   local choice=c.hit_sound_choice;local asset=choice==3 and 19 or choice==4 and 20 or (choice and 1 or c.hit_sound_style==2 and 2 or 1)
-  s.hit_queue[#s.hit_queue+1]={asset=dot and 23 or asset,kind=dot and 'dot'or nil,heavy=not dot and heavy_override==true,due=s.now+(c.low_latency_audio and 0 or(not dot and asset==20 and 0 or .025)),expires=s.now+.30}
+  s.hit_queue[1]={asset=asset,heavy=heavy_override==true}
   return true
  end
  function M.complete(s,e,c)
@@ -3576,15 +3568,7 @@ return function(R)
    s.next_sound=s.now
   end
   if not c.enabled or not c.hit_sound then s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil
-  elseif c.hit_sound_choice==1 or c.hit_volume<=0 or (c.dot_volume or 30)<=0 then
-   -- Per-category mute drops only that category, preserving FIFO order and DOT independence.
-   if c.hit_sound_choice==1 or c.hit_volume<=0 then s.pending_hit=nil end
-   local q=s.hit_queue;local n=0;local length=#q
-   for i=s.hit_head,length do local item=q[i]
-    if item and ((item.kind=='dot'and (c.dot_volume or 30)>0)or(item.kind~='dot'and c.hit_sound_choice~=1 and c.hit_volume>0))then n=n+1;q[n]=item end
-   end
-   for i=n+1,length do q[i]=nil end;s.hit_head=1
-  end
+  elseif c.hit_sound_choice==1 or c.hit_volume<=0 then s.pending_hit=nil;s.hit_queue[1]=nil end
   if s.last_kill and s.now-s.last_kill>=M.chain_timeout(c) then M.reset(s,'timeout') end
   if not M.sound_enabled(24,c)then s.construction_pending=0
   elseif(s.construction_pending or 0)>0 then
@@ -3592,39 +3576,22 @@ return function(R)
     s.construction_pending=s.construction_pending-1;s.metrics.sounds=s.metrics.sounds+1
    end
   end
-  -- A per-category mute removes waiting sounds in that category without blocking others.
-  while s.sound_head<=#s.sound_queue and not M.sound_enabled(s.sound_queue[s.sound_head],c)do s.sound_queue[s.sound_head]=false;s.sound_head=s.sound_head+1 end
-  if s.sound_head>#s.sound_queue then if #s.sound_queue>0 then for i=#s.sound_queue,1,-1 do s.sound_queue[i]=nil end end;s.sound_head=1 end
-  -- One launch per tick, never catch up by starting several sounds in one frame.
-  if s.sound_head<=#s.sound_queue and s.now>=s.next_sound then
-   local asset=s.sound_queue[s.sound_head]
-   local accepted=play(asset,c.kill_volume,'kill',1)
-   if accepted~=false then
-    s.sound_queue[s.sound_head]=false;s.sound_head=s.sound_head+1;s.metrics.sounds=s.metrics.sounds+1
-    s.next_sound=s.now+c.interval_ms/1000
-    if s.sound_head>#s.sound_queue then s.sound_queue=clear(s.sound_queue);s.sound_head=1
-    elseif s.sound_head>1024 and s.sound_head>#s.sound_queue/2 then
-     -- Amortized FIFO compaction bounds consumed storage without dropping queued audio.
-     local q=s.sound_queue;local remaining=#q-s.sound_head+1
-     for i=1,remaining do q[i]=q[s.sound_head+i-1]end
-     for i=remaining+1,#q do q[i]=nil end
-     s.sound_head=1
-    end
-   else
-    -- Cold PCM/occupied voice: retry without losing this unique kill sound.
-    s.next_sound=s.now+(c.low_latency_audio and 0 or .02)
+  local asset=s.sound_queue[1]
+  if asset then
+   s.sound_queue[1]=nil
+   local interrupt=asset==9 and (s.last_sound==7 or s.last_sound==8)
+   if M.sound_enabled(asset,c)and (interrupt or s.now+1e-9>=s.next_sound)
+     and play(asset,c.kill_volume,'kill',1)~=false then
+    s.next_sound=s.now+.120;s.last_sound=asset;s.metrics.sounds=s.metrics.sounds+1
+   else s.metrics.suppressed_sounds=s.metrics.suppressed_sounds+1 end
+  end
+  local hit=s.hit_queue[1]
+  if hit then
+   s.hit_queue[1]=nil
+   if s.now+1e-9>=s.next_hit and play(hit.asset,c.hit_volume,'hit',1,hit.heavy)~=false then
+    s.last_hit=s.now;s.next_hit=s.now+.045
    end
   end
-  -- Do not replace a waiting hit, or consume it when the audio device is temporarily busy.
-  while s.hit_head<=#s.hit_queue and s.now>s.hit_queue[s.hit_head].expires do s.hit_queue[s.hit_head]=false;s.hit_head=s.hit_head+1 end
-  local hit=s.hit_queue[s.hit_head]
-  if hit and s.now+1e-9>=hit.due and s.now+1e-9>=s.next_hit and c.enabled and c.hit_sound then
-   local kind=hit.kind or 'hit';local gain=kind=='dot'and (c.dot_volume or 30)or c.hit_volume
-   if play(hit.asset,gain,kind,1,hit.heavy==true)~=false then
-    s.last_hit=s.now;s.next_hit=s.now+(c.low_latency_audio and .010 or .035);s.hit_queue[s.hit_head]=false;s.hit_head=s.hit_head+1
-   end
-  end
-  if s.hit_head>#s.hit_queue then if #s.hit_queue>0 then for i=#s.hit_queue,1,-1 do s.hit_queue[i]=nil end end;s.hit_head=1 end
   local dot=s.dot_hit
   if dot then
    if not c.enabled or not c.hit_sound or(c.dot_volume or 30)<=0 or s.now>dot.expires then s.dot_hit=nil
@@ -3893,7 +3860,57 @@ return function(assets)
   for _,fn in ipairs{'define_format','pool','upload','ready','play','stop','release','state'}do if type(s[fn])~='function'then return nil end end
   return s
  end
+ -- One foreground voice per role. A replaced handle survives only for its ramp.
+ local live,tail={},{}
+ local duckAt,initial
+ local function attenuation()
+  if not duckAt then return 0 end
+  local t=clock-duckAt
+  if t<.005 then return initial+(15-initial)*t/.005 end
+  if t<.105 then return 15 end
+  if t>=.255 then duckAt=nil;return 0 end
+  return 15*math.log(1+9*(.255-t)/.150)/math.log(10)
+ end
+ local function level(v,gain)
+  if v.volume~=gain then
+   v.volume=gain
+   service.set(v.id,{volume=gain})
+  end
+ end
+ local function updateMix()
+  if live.hit and live.hit.id then
+   local h=live.hit
+   level(h,h.base*10^(-attenuation()/20))
+  end
+  for role,v in pairs(tail)do
+   local f=(v.untilTime-clock)/v.duration
+   if f<=0 then service.halt(v.id);tail[role]=nil
+   else level(v,v.start*f)end
+  end
+ end
+ local function clearMix(role)
+  if not role then live,tail={},{};duckAt=nil;return end
+  live[role]=nil;tail[role]=nil
+  if role=='kill'then duckAt=nil;updateMix()end
+ end
+ local function submit(n,role,base)
+  local old=live[role]
+  if old and not old.id then service.stop(NS,role);live[role]=nil end
+  local volume=role=='hit'and base*10^(-attenuation()/20)or base
+  local id=service.play(NS,tostring(n),{role=role,volume=volume})
+  if not id or (role~='kill'and role~='hit')then return id end
+  if old and old.id then
+   if tail[role]then service.halt(tail[role].id)end
+   old.start=old.volume;old.duration=role=='kill'and .025 or .008
+   old.untilTime=clock+old.duration;tail[role]=old
+  end
+  local handle=type(id)=='number'and service.set and service.halt and id
+  live[role]={id=handle,base=base,volume=volume}
+  if role=='kill'then initial=attenuation();duckAt=clock end
+  return true
+ end
  local function invalidate(rebuild)
+  if rebuild then clearMix()end
   check_index,check_at=1,nil
   preview_ready={};ready_keys={};ready_count=0;all_ready=false;poll=1;A.cache_invalidations=A.cache_invalidations+1
   if rebuild then initialized=false;next_upload=1;repair_at=clock+.10;repair_key=nil;deferred=nil end
@@ -3964,6 +3981,7 @@ return function(assets)
   end
  function A.tick(dt)
   clock=clock+dt;if stopped or not init()then return end
+  updateMix()
   -- Keep the normal upload order. An isolated refusal must not block later sounds.
   local n=keys[next_upload]
   if repair_key or (not n and deferred) then
@@ -4051,14 +4069,14 @@ return function(assets)
   -- One dedicated voice: a new observed tick replaces the old tail, never waits for it.
   if not service.stop(NS,'dot')then return false end
  end
- local ok=service.play(NS,tostring(n),{role=kind or'kill',volume=volume})
+ local ok=submit(n,kind or'kill',volume)
   if not ok then
    -- A.play checks readiness itself. Busy voices keep their valid cache.
    if preview_key then local ok,ready=pcall(service.ready,NS,tostring(n));if not ok or not ready then preview_ready[preview_key]=nil end elseif not probe(n)then all_ready=false end
    A.dropped=A.dropped+1;return false end
    A.played=A.played+1;A.submitted=A.submitted+1;return true
  end
- function A.stop(kind)if service then service.stop(NS,kind)end end
+ function A.stop(kind)if service then clearMix(kind);service.stop(NS,kind)end end
  function A.shutdown()if stopped then return end;stopped=true;if service then service.stop(NS);service.release(NS)end;service=nil;ready_keys={};ready_count=0;all_ready=false;A.status='stopped'end
  function A.reclaim()return 0 end
  return A
@@ -6586,13 +6604,13 @@ return function(R)
  function M.new()
   return {now=0,count=0,xp=0,display_xp=0,xp_pending={},last_kill=nil,pulse=-100,
    labels={},queue={},queued_rows={},head=1,next_label=0,label_wave=nil,seen={},seen_order={},seen_head=1,
-   xp_phase="settle",xp_phase_until=0,sound_queue={},sound_head=1,next_sound=0,sound_wave=nil,hit_queue={},hit_head=1,next_hit=0,pending_hit=nil,last_hit=-100,fade_at=nil,completed={},metrics={destroyed=0,kills=0,friendly=0,duplicates=0,unknown=0,labels=0,merged_labels=0,sounds=0,suppressed_sounds=0}}
+   xp_phase="settle",xp_phase_until=0,sound_queue={},sound_head=1,next_sound=0,last_sound=nil,hit_queue={},hit_head=1,next_hit=0,pending_hit=nil,last_hit=-100,fade_at=nil,completed={},metrics={destroyed=0,kills=0,friendly=0,duplicates=0,unknown=0,labels=0,merged_labels=0,sounds=0,suppressed_sounds=0}}
  end
  function M.reset(s,reason,clear_seen)
   s.cod16_jumps=0;s.xp_next=nil;s.cod16_award_at=nil;s.xp_head=1;s.xp_next=nil
   if reason~='timeout'then s.treatment_mission=nil;s.treatment_total=nil end
   s.installation_label=nil;s.installation_serial=0;s.count=0;s.xp=0;s.last_kill=nil;s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil;s.next_dot_sound=0;s.next_hit=s.now;s.label_wave=nil
-  if reason~='timeout'then s.construction_pending=0;s.sound_queue=clear(s.sound_queue);s.sound_head=1;s.next_sound=s.now;s.sound_wave=nil end
+  if reason~='timeout'then s.construction_pending=0;s.sound_queue=clear(s.sound_queue);s.sound_head=1;s.next_sound=s.now;s.last_sound=nil end
   s.xp_until=math.min(s.xp_until or s.now,s.now);s.xp_pending=clear(s.xp_pending);s.next_xp_due=nil;s.xp_phase="settle";s.xp_phase_until=s.now;s.fade_at=s.now;s.reset_reason=reason
   -- The streak expires independently of the remaining caption pages.
   if reason~='timeout' or (#s.labels==0 and s.head>#s.queue) then s.display_xp=0 end
@@ -6784,13 +6802,12 @@ return function(R)
    if pending>=256 then s.metrics.construction_overflow=(s.metrics.construction_overflow or 0)+1;return false end
    s.construction_pending=pending+1;s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil;return true
   end
-  local wave=s.sound_wave
-  if not wave or s.now+1e-9>=wave.start+.08 then wave={start=s.now,count=0};s.sound_wave=wave end
-  if not wave.limit or wave.setting~=c.max_per_wave then wave.limit=M.sound_cap(c);wave.setting=c.max_per_wave end
-  if wave.count<wave.limit and #s.sound_queue-s.sound_head+1<64 then
-   s.sound_queue[#s.sound_queue+1]=number;wave.count=wave.count+1
-  else s.metrics.suppressed_sounds=s.metrics.suppressed_sounds+1 end
-  if s.pending_hit or #s.hit_queue>0 or s.dot_hit then s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil end
+  -- Only this frame competes. No suppressed sound is replayed later.
+  local prev=s.sound_queue[1]
+  if prev then s.metrics.suppressed_sounds=s.metrics.suppressed_sounds+1 end
+  if not prev or number==9 or (prev~=9 and (number==107 or number==108))then
+   s.sound_queue[1]=number
+  end
   return true
  end
  function M.destroy(s,e,c,resolved_part)
@@ -6921,11 +6938,6 @@ return function(R)
   queue_sound(s,e.decapitated_headshot and r.sound or(headshot and(head_bonus==100 and 108 or 107)or r.sound),c)
   return true,r
  end
- function M.sound_cap(c)
-  local n=c and c.max_per_wave
-  if not valid_number(n)then return 8 end
-  return clamp(math.floor(n+.5),8,30)
- end
  -- Treatment awards are independent of kill counts, streak refresh and every audio queue.
  function M.treatment(s,e,c)
   local n=e.treatment_hits
@@ -6950,10 +6962,8 @@ return function(R)
   if not c.enabled or not c.hit_sound or (dot and (c.dot_volume or 30)<=0)or (not dot and (c.hit_sound_choice==1 or c.hit_volume<=0))or e.local_player~=true or not valid_number(e.hits)or e.hits<=0 then return false end
   -- Latest DOT batch owns one bounded slot; never queues delayed ticks behind direct hits.
   if dot then s.dot_hit=s.dot_hit or {};s.dot_hit.expires=s.now+.10;return true end
-  -- One sound per proven Runtime notification, not one per aggregated bullet.
-  if #s.hit_queue-s.hit_head+1>=16 then return false end
   local choice=c.hit_sound_choice;local asset=choice==3 and 19 or choice==4 and 20 or (choice and 1 or c.hit_sound_style==2 and 2 or 1)
-  s.hit_queue[#s.hit_queue+1]={asset=dot and 23 or asset,kind=dot and 'dot'or nil,heavy=not dot and heavy_override==true,due=s.now+(c.low_latency_audio and 0 or(not dot and asset==20 and 0 or .025)),expires=s.now+.30}
+  s.hit_queue[1]={asset=asset,heavy=heavy_override==true}
   return true
  end
  function M.complete(s,e,c)
@@ -6975,15 +6985,7 @@ return function(R)
    s.next_sound=s.now
   end
   if not c.enabled or not c.hit_sound then s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil
-  elseif c.hit_sound_choice==1 or c.hit_volume<=0 or (c.dot_volume or 30)<=0 then
-   -- Per-category mute drops only that category, preserving FIFO order and DOT independence.
-   if c.hit_sound_choice==1 or c.hit_volume<=0 then s.pending_hit=nil end
-   local q=s.hit_queue;local n=0;local length=#q
-   for i=s.hit_head,length do local item=q[i]
-    if item and ((item.kind=='dot'and (c.dot_volume or 30)>0)or(item.kind~='dot'and c.hit_sound_choice~=1 and c.hit_volume>0))then n=n+1;q[n]=item end
-   end
-   for i=n+1,length do q[i]=nil end;s.hit_head=1
-  end
+  elseif c.hit_sound_choice==1 or c.hit_volume<=0 then s.pending_hit=nil;s.hit_queue[1]=nil end
   if s.last_kill and s.now-s.last_kill>=M.chain_timeout(c) then M.reset(s,'timeout') end
   advance_xp(s)
   if not M.sound_enabled(24,c)then s.construction_pending=0
@@ -6992,39 +6994,22 @@ return function(R)
     s.construction_pending=s.construction_pending-1;s.metrics.sounds=s.metrics.sounds+1
    end
   end
-  -- A per-category mute removes waiting sounds in that category without blocking others.
-  while s.sound_head<=#s.sound_queue and not M.sound_enabled(s.sound_queue[s.sound_head],c)do s.sound_queue[s.sound_head]=false;s.sound_head=s.sound_head+1 end
-  if s.sound_head>#s.sound_queue then if #s.sound_queue>0 then for i=#s.sound_queue,1,-1 do s.sound_queue[i]=nil end end;s.sound_head=1 end
-  -- One launch per tick, never catch up by starting several sounds in one frame.
-  if s.sound_head<=#s.sound_queue and s.now>=s.next_sound then
-   local asset=s.sound_queue[s.sound_head]
-   local accepted=play(asset,c.kill_volume,'kill',1)
-   if accepted~=false then
-    s.sound_queue[s.sound_head]=false;s.sound_head=s.sound_head+1;s.metrics.sounds=s.metrics.sounds+1
-    s.next_sound=s.now+c.interval_ms/1000
-    if s.sound_head>#s.sound_queue then s.sound_queue=clear(s.sound_queue);s.sound_head=1
-    elseif s.sound_head>1024 and s.sound_head>#s.sound_queue/2 then
-     -- Amortized FIFO compaction bounds consumed storage without dropping queued audio.
-     local q=s.sound_queue;local remaining=#q-s.sound_head+1
-     for i=1,remaining do q[i]=q[s.sound_head+i-1]end
-     for i=remaining+1,#q do q[i]=nil end
-     s.sound_head=1
-    end
-   else
-    -- Cold PCM/occupied voice: retry without losing this unique kill sound.
-    s.next_sound=s.now+(c.low_latency_audio and 0 or .02)
+  local asset=s.sound_queue[1]
+  if asset then
+   s.sound_queue[1]=nil
+   local interrupt=asset==9 and (s.last_sound==7 or s.last_sound==8)
+   if M.sound_enabled(asset,c)and (interrupt or s.now+1e-9>=s.next_sound)
+     and play(asset,c.kill_volume,'kill',1)~=false then
+    s.next_sound=s.now+.120;s.last_sound=asset;s.metrics.sounds=s.metrics.sounds+1
+   else s.metrics.suppressed_sounds=s.metrics.suppressed_sounds+1 end
+  end
+  local hit=s.hit_queue[1]
+  if hit then
+   s.hit_queue[1]=nil
+   if s.now+1e-9>=s.next_hit and play(hit.asset,c.hit_volume,'hit',1,hit.heavy)~=false then
+    s.last_hit=s.now;s.next_hit=s.now+.045
    end
   end
-  -- Do not replace a waiting hit, or consume it when the audio device is temporarily busy.
-  while s.hit_head<=#s.hit_queue and s.now>s.hit_queue[s.hit_head].expires do s.hit_queue[s.hit_head]=false;s.hit_head=s.hit_head+1 end
-  local hit=s.hit_queue[s.hit_head]
-  if hit and s.now+1e-9>=hit.due and s.now+1e-9>=s.next_hit and c.enabled and c.hit_sound then
-   local kind=hit.kind or 'hit';local gain=kind=='dot'and (c.dot_volume or 30)or c.hit_volume
-   if play(hit.asset,gain,kind,1,hit.heavy==true)~=false then
-    s.last_hit=s.now;s.next_hit=s.now+(c.low_latency_audio and .010 or .035);s.hit_queue[s.hit_head]=false;s.hit_head=s.hit_head+1
-   end
-  end
-  if s.hit_head>#s.hit_queue then if #s.hit_queue>0 then for i=#s.hit_queue,1,-1 do s.hit_queue[i]=nil end end;s.hit_head=1 end
   local dot=s.dot_hit
   if dot then
    if not c.enabled or not c.hit_sound or(c.dot_volume or 30)<=0 or s.now>dot.expires then s.dot_hit=nil
@@ -12529,7 +12514,7 @@ local function detect_display_mode()
 end
 local detected_mode,detected_source=detect_display_mode()
 M.detected_display_mode=detected_mode==2 and'HDR'or'SDR';M.display_detection_source=detected_source
-local C={personal_feed=true,feed_inferred=true,feed_scale=100,feed_x=2,feed_y=50,caption_duration=2.5,low_latency_audio=true,killchains_glow=true,cod20_hitmarker_gap=100,cod20_hitmarker_thickness=100,cod16_hitmarker_gap=100,cod16_hitmarker_thickness=100,caption_position_preview=false,caption_offset_x=0,caption_offset_y=0,image_rendering=true,caption_style=2,max_per_wave=8,hit_sound_style=1,hit_effect=PACKAGE_HIT_EFFECT,hitmarker_style=2,hitmarker_fps=120,hitmarker_scale=115,armor_icon_scale=85,enabled=true,killchains=true,killchains_timeout=5,killchains_detail=2,killchains_scale=175,killchains_spacing=140,killchains_count=10,killchains_x=50,killchains_y=68.75,construction_sound=true,construction_sound_choice=1,construction_volume=60,kill_effect=true,hit_sound=true,kill_sound=true,hit_volume=60,dot_volume=50,kill_volume=50,scroll_speed=1,chain_timeout=5,render_fps=60,render_min_fps=60,brightness=100,mask_clarity=75,interval_ms=50,wave_ms=80,x=58.8235294,y=43.4782609,gap=8,scale=80,language=3,entry_bloom=true,exit_interference=true,font_style=2,warzone_pack=2,armor_sound_pack=2,armor_break_volume=50,hit_sound_choice=4,normal_sound_pack=2,heavy_sound_pack=2,headshot_sound_pack=3,heavy_headshot_sound_pack=2,friendly_sound_pack=2}
+local C={caption_duration=2.5,low_latency_audio=true,killchains_glow=true,cod20_hitmarker_gap=100,cod20_hitmarker_thickness=100,cod16_hitmarker_gap=100,cod16_hitmarker_thickness=100,caption_position_preview=false,caption_offset_x=0,caption_offset_y=0,image_rendering=true,caption_style=2,hit_sound_style=1,hit_effect=PACKAGE_HIT_EFFECT,hitmarker_style=2,hitmarker_fps=120,hitmarker_scale=115,armor_icon_scale=85,enabled=true,killchains=true,killchains_timeout=5,killchains_detail=2,killchains_scale=175,killchains_spacing=140,killchains_count=10,killchains_x=50,killchains_y=68.75,construction_sound=true,construction_sound_choice=1,construction_volume=60,kill_effect=true,hit_sound=true,kill_sound=true,hit_volume=60,dot_volume=50,kill_volume=50,scroll_speed=1,chain_timeout=5,render_fps=60,render_min_fps=60,brightness=100,mask_clarity=75,x=58.8235294,y=43.4782609,gap=8,scale=80,language=3,entry_bloom=true,exit_interference=true,font_style=2,warzone_pack=2,armor_sound_pack=2,armor_break_volume=50,hit_sound_choice=4,normal_sound_pack=2,heavy_sound_pack=2,headshot_sound_pack=3,heavy_headshot_sound_pack=2,friendly_sound_pack=2}
 
 local chain_preset
 C.font_preset,chain_preset=FontTheme.load(sr,chain_report)
@@ -12601,19 +12586,11 @@ local defs={
  {key='armor_sound_pack',type='choice',label=menu_text('Armor-break sound','破甲音效','破甲音效'),default=2,choices={menu_text('Off','关闭','關閉'),menu_text('Warzone 1','战区1','戰區1'),menu_text('Warzone 2','战区2','戰區2')},description=menu_text('Independent armor-break sound for special targets and turrets. The supplied source contains no WZ3 armor-break clip.','独立选择指定目标及炮台的碎甲音效；原素材没有战区3碎甲音效。','獨立選擇指定目標及砲台的碎甲音效；原素材沒有戰區3碎甲音效。')},
  {key='armor_break_volume',type='slider',label=menu_text('Armor-break volume','碎甲音效音量','碎甲音效音量'),default=50,min=0,max=100,step=5,integer=true,description=menu_text('Adjust only armor-break sounds.0 mutes armor only; the existing Kill sound master mute still applies.','单独调节碎甲音效。0仅静音碎甲；仍遵循原击杀音效总静音。','單獨調節碎甲音效。0僅靜音碎甲；仍遵循原擊殺音效總靜音。')},
  {key='friendly_sound_pack',type='choice',label=menu_text('Teammate kill sound','队友击杀音效','隊友擊殺音效'),default=2,choices={menu_text('Off','关闭','關閉'),menu_text('Warzone 1 teammate down (011)','战区1队友倒地（011）','戰區1隊友倒地（011）'),menu_text('Warzone 2 teammate down (012)','战区2队友倒地（012）','戰區2隊友倒地（012）')}},
- {key='low_latency_audio',type='toggle',label=menu_text('Low-latency audio','低延迟音效','低延遲音效'),default=true,description=menu_text('Enabled by default. Removes extra hit delay and prewarms selected sounds. Kill sounds always follow the MDL interval and per-wave limit.','默认开启。移除命中额外等待并预热所选音效；击杀音效始终按MDL设定的间隔和每波上限播放。','預設開啟。移除命中額外等待並預熱所選音效；擊殺音效始終按MDL設定的間隔和每波上限播放。')},
- {key='interval_ms',type='slider',label=menu_text('Kill interval (ms)','击杀音效间隔','擊殺音效間隔'),default=50,min=50,max=250,step=10,description=menu_text('Spacing between accepted kill sounds, including low-latency mode. The first ready sound starts without an extra hold.','击杀音效的起播间隔，低延迟模式下同样生效；首条就绪音效不增加额外等待。','擊殺音效的起播間隔，低延遲模式下同樣生效；首條就緒音效不增加額外等待。')},
- {key='personal_feed',type='toggle',label=menu_text('Personal kill feed','个人击杀列表','個人擊殺列表'),default=true},
- {key='feed_inferred',type='toggle',label=menu_text('Allow estimated source icons','允许推断来源图标','允許推斷來源圖示'),default=true,description=menu_text('Uses Hub held weapon and explosion estimates. Switching weapons or nearby explosions may affect accuracy.','采用 Hub 的手持武器和爆炸推断。换枪或附近爆炸时可能有误。','採用 Hub 的手持武器和爆炸推斷。換槍或附近爆炸時可能有誤。')},
- {key='feed_scale',type='slider',label=menu_text('Feed size (%)','击杀列表大小 (%)','擊殺列表大小 (%)'),default=100,min=60,max=150,step=5,integer=true},
- {key='feed_x',type='slider',label=menu_text('Feed left edge (%)','击杀列表左边距 (%)','擊殺列表左邊距 (%)'),default=2,min=0,max=45,step=1,integer=true},
- {key='feed_y',type='slider',label=menu_text('Feed vertical center (%)','击杀列表垂直中心 (%)','擊殺列表垂直中心 (%)'),default=50,min=15,max=85,step=1,integer=true},
- {key='max_per_wave',type='slider',label=menu_text('Sounds per 80ms wave','80ms内最大音效数','80ms內最大音效數'),default=8,min=8,max=30,step=1,integer=true,description=menu_text('At most8-30 kill sounds from one80ms event wave; default8. Remaining kills still earn full score and visuals. Accepted sounds play sequentially.','每80ms事件波最多保留8-30个击杀音效，默认8；超出仍保留完整计分与特效。保留音效顺序播放。','每80ms事件波最多保留8-30個擊殺音效，預設8；超出仍保留完整計分與特效。保留音效順序播放。')},
+ {key='low_latency_audio',type='toggle',label=menu_text('Prewarm audio','预热音效','預熱音效'),default=true,description=menu_text('Preload selected sounds first. Hits 45 ms, kills 120 ms.','优先预热所选音效。命中间隔45毫秒，击杀间隔120毫秒。','優先預熱所選音效。命中間隔45毫秒，擊殺間隔120毫秒。')},
 }
 local tests={
  {key='markers',label=menu_text('PREVIEW: Full hit/kill sequence','预览完整命中与击杀流程','預覽完整命中與擊殺流程')},
  {key='hit',label=menu_text('PREVIEW: Hit','预览命中音效','預覽命中音效')},
- {key='feed',label=menu_text('Personal kill feed preview','预览个人击杀列表','預覽個人擊殺列表')},
  {key='standard',label=menu_text('Light kill preview','轻型击杀预览','輕型擊殺預覽')},
  {key='medium',label=menu_text('Medium kill preview','中型击杀预览','中型擊殺預覽')},
  {key='heavy',label=menu_text('PREVIEW: Heavy','预览重型击杀','預覽重型擊殺')},
@@ -13332,7 +13309,7 @@ local menu_sections={
  hit=menu_text('Hit audio','命中音效','命中音效'),
  kill=menu_text('Kill audio','击杀音效','擊殺音效'),
  preview=menu_text('Preview tests','预览测试','預覽測試')}
-local menu_section_of={personal_feed='kill',feed_inferred='kill',feed_x='kill',feed_y='kill',feed_scale='kill',['low_latency_audio']='kill',['killchains_glow']='killchains',['armor_hit_gain_db']='hit',['killchains_entry_mode']='killchains',['cod16_hitmarker_thickness']='feedback',['cod16_hitmarker_gap']='feedback',['cod20_hitmarker_thickness']='feedback',['cod20_hitmarker_gap']='feedback',['image_rendering']='main',['construction_sound']='construction',['construction_sound_choice']='construction',['construction_volume']='construction',['killchains_scale']='killchains',['killchains_spacing']='killchains',['killchains_count']='killchains',['killchains_x']='killchains',['killchains_y']='killchains',['caption_style']='display',['caption_position_preview']='display',['caption_offset_x']='display',['caption_offset_y']='display',['language']='main',['kill_effect']='display',['killchains']='killchains',['scale']='display',['brightness']='display',['mask_clarity']='display',['caption_duration']='display',['chain_timeout']='display',['killchains_timeout']='killchains',['hitmarker_style']='feedback',['hitmarker_fps']='feedback',['render_min_fps']='feedback',['hitmarker_scale']='feedback',['armor_icon_scale']='feedback',['hit_sound']='hit',['hit_sound_choice']='hit',['hit_volume']='hit',['dot_volume']='hit',['kill_sound']='kill',['kill_volume']='kill',['headshot_sound_pack']='kill',['heavy_headshot_sound_pack']='kill',['normal_sound_pack']='kill',['heavy_sound_pack']='kill',['armor_break_volume']='kill',['armor_sound_pack']='kill',['friendly_sound_pack']='kill',['interval_ms']='kill',['max_per_wave']='kill'}
+local menu_section_of={['low_latency_audio']='kill',['killchains_glow']='killchains',['armor_hit_gain_db']='hit',['killchains_entry_mode']='killchains',['cod16_hitmarker_thickness']='feedback',['cod16_hitmarker_gap']='feedback',['cod20_hitmarker_thickness']='feedback',['cod20_hitmarker_gap']='feedback',['image_rendering']='main',['construction_sound']='construction',['construction_sound_choice']='construction',['construction_volume']='construction',['killchains_scale']='killchains',['killchains_spacing']='killchains',['killchains_count']='killchains',['killchains_x']='killchains',['killchains_y']='killchains',['caption_style']='display',['caption_position_preview']='display',['caption_offset_x']='display',['caption_offset_y']='display',['language']='main',['kill_effect']='display',['killchains']='killchains',['scale']='display',['brightness']='display',['mask_clarity']='display',['caption_duration']='display',['chain_timeout']='display',['killchains_timeout']='killchains',['hitmarker_style']='feedback',['hitmarker_fps']='feedback',['render_min_fps']='feedback',['hitmarker_scale']='feedback',['armor_icon_scale']='feedback',['hit_sound']='hit',['hit_sound_choice']='hit',['hit_volume']='hit',['dot_volume']='hit',['kill_sound']='kill',['kill_volume']='kill',['headshot_sound_pack']='kill',['heavy_headshot_sound_pack']='kill',['normal_sound_pack']='kill',['heavy_sound_pack']='kill',['armor_break_volume']='kill',['armor_sound_pack']='kill',['friendly_sound_pack']='kill'}
 local function option_group(api,section)
  if api.provider=='MDL'then if not menu_sections[section]then section='main'end;return menu_sections[section],'cod20_feedback.'..section end
  return menu_text('MW2019 &2023 KILL FEEDBACK','MW2019 & 2023 击杀反馈','MW2019 & 2023 擊殺回饋'),nil
@@ -13440,7 +13417,6 @@ embedded.has_head=function(key)
 end
 embedded.decapitation_proof=function(e)return HitValidation.decapitation_proof(V,e,S.now)end
 local killed
-M.feed=require('mods/codex/mw_personal_feed')()
 local function damaged(e)
  if M.stopped then return end
  if type(e)=='table'and e.local_attacker==true then
@@ -13449,7 +13425,7 @@ local function damaged(e)
    embedded.reserve_decapitation(e)
    killed({mission=e.mission,entity_id=e.entity_id,type=e.type,semantic_id=e.semantic_id,
     kind=e.kind,faction=e.faction,data_provider=e.data_provider,snapshot_proof=true,
-    local_killer=true,enemy=true,distance=e.distance,frame=e.frame,time=e.time,local_decap=true,hub_mission=e.hub_mission,feed_source=e.feed_source})
+    local_killer=true,enemy=true,distance=e.distance,frame=e.frame,time=e.time,local_decap=true})
   end
   if e.decapitation then return end
   local legs=HitValidation.leg_break(V,e,C)
@@ -13507,7 +13483,6 @@ killed=function(e)
  end
  if not ok and why=='unmapped_type'then M.last_unmapped_type=e.type end
  if ok or why=='unmapped_type'then HitStyle.kill(style,e,ok and why or nil,c)end
- if ok and c.personal_feed then pcall(M.feed.kill,e,why,c)end
  if ok and c.killchains and not previewing then
   chains.burst_count=(chains.burst_count or 0)+1
    local kind=chain_kind_cache[why]
@@ -13549,7 +13524,7 @@ local function lifecycle(reason,e)
  HitValidation.reset(V)
  installations.reset()
  Core.reset(S,reason,reason=='mission_change');audio.stop();previewing=false;timeline=nil;Core.reset(P,reason,true);HitStyle.reset_all();marker_timeline=nil
- chains.reset(reason);counter.reset(reason);M.feed.reset()
+ chains.reset(reason);counter.reset(reason)
 end
 local callbacks={
  entity_killed=killed,player_hit=hit,entity_damaged=damaged,entity_zone_damaged=damaged,
@@ -13621,13 +13596,11 @@ local function runtime_status()
 end
 local function preview_kill(s,h,e,c)
  local rule=Core.classify(e);if not Core.kill(s,e,c,rule or false,e.distance)then return end;counter.on_kill(s);HitStyle.factory[HitStyle.normalize(c)].kill(h,e,rule,c)
- if c.personal_feed then M.feed.preview_kill(e.type,rule)end
  if c.killchains then local kind=chains.category(e,rule,nil);if kind then chains.push(kind,e,e.bf4_headshot==true)end end
 end
 local function preview(key,c)
  local style=HitStyle.normalize(c);local PF,PS=HitStyle.preview_state(style)
- if key=='feed'then M.feed.preview();return end
- if key=='stop'then if M.feed.demo then M.feed.reset()end;end_preview('preview_stop');return end
+ if key=='stop'then end_preview('preview_stop');return end
  if not previewing then
   counter.reset('preview_start');P=Core.new();M.preview=P;PF.reset(PS);audio.stop();chains.reset('preview_start')
  end
@@ -13703,7 +13676,7 @@ local function play(number,gain,kind,voices,heavy,compact)
  if ok then return true end
  if audio.status=='warming_up' or audio.status=='ready'then return false end
  -- A missing/failed device cannot retain an ever-growing gameplay queue.
- M.last_audio_error=audio.status;return true
+ M.last_audio_error=audio.status;return kind=='dot'
 end
 local function preview_play(n,g,k,v,h)return play(n,g,k,v,h,preview_compact)end
 function M.mission_complete(event)
@@ -13715,7 +13688,6 @@ function M.stop()
  if M.stopped then return end
  M.stopped=true
  pcall(disconnect)
- pcall(M.feed.stop)
  cleanup()
 end
 M.on_disable=function()return M.stop()end
@@ -13741,14 +13713,10 @@ function M.tick(dt)
    if type(fn)=='function'then pcall(fn,sub)end
   end
  end
- local hub_now,mission_now,feed_player
- do local t=Diag.on and Diag.start('events');hub_now,mission_now,feed_player=embedded.tick(dt,c.enabled);if t then Diag.stop('events',t)end end
+ local hub_now,mission_now
+ do local t=Diag.on and Diag.start('events');hub_now,mission_now=embedded.tick(dt,c.enabled);if t then Diag.stop('events',t)end end
  do local t=Diag.on and Diag.start('installations');installations.tick(dt,c.enabled,hub_now,mission_now);if t then Diag.stop('installations',t)end end
  if not embedded.connected then M.live_kills_available=false;M.live_hits_available=false;M.recovery_capabilities.live_events=false;M.status=embedded.status end
- do
-  local ok,err=pcall(M.feed.tick,dt,c,hub_now,mission_now,feed_player)
-  if not ok then M.feed.error=tostring(err);pcall(M.feed.stop)end
- end
  if native_counter then native_counter.tick(dt,c.enabled)end;if S.now>=next_status then runtime_status()end
  audio.construction_config(c.enabled and c.construction_sound and c.construction_sound_choice~=3,c.construction_volume,c.construction_sound_choice)
  audio.warm(c.hit_sound and c.hit_volume or 0,c.kill_sound and c.kill_volume or 0,c.hit_sound and c.dot_volume or 0,c);do local t=Diag.on and Diag.start('audio');audio.tick(dt);if t then Diag.stop('audio',t)end end

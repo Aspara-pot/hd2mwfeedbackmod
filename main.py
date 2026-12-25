@@ -133,7 +133,7 @@ def inspect(lang,raw):
                 assert ar.resource_hash('mods/codex/'+mod) in available
             assert (ar.resource_hash('mods/codex/mw_cod16_counter_v0479/data') in available)==('COD16Counter' in groups)
             combos+=1
-        assert (combos,count,nr)==(36,37785,17)
+        assert (combos,count,nr)==(36,37402,16)
     if not args.development:assert sha(raw)==cfg['sha256'],sha(raw)
     return dict(lang=lang,zip=info(package(lang),raw),exact=sha(raw)==cfg['sha256'],resources=count,modules=nr,combinations=combos)
 def rebuild(lang):

@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #5
+
+[任务 #5](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/5) · 0.4.173 音频版以 0.4.171 为基线，移除击杀列表和旧波次选项，加入命中压低、共享冷却与碎甲抢占。
+
+<!-- end 开发记录 #5 -->
+
 ## 开发记录 #4
 
 [任务 #4](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/4) · 0.4.173 修复击杀列表计数字符和间距
