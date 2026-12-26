@@ -1,0 +1,91 @@
+"""Replay the WZ1-only routing after mix173 has installed simulated audio handles."""
+
+
+def check(n, rt, a):
+    t = n.t
+    mix = rt.globals().mix
+
+    def step(ms):
+        t.call(a, 'advance_dt', 1, ms/1000)
+
+    def option(name, value):
+        t.call(a, 'option', name.encode(), value)
+        step(20)
+
+    def keys():
+        return [int(v['key']) for v in n.sounds(a)]
+
+    def click(key, ms=50):
+        t.call(a, 'preview', key.encode())
+        step(0)
+        step(ms)
+
+    def head(i, ms):
+        t.call(a, 'mix_event', b'head', i)
+        step(ms)
+
+    option('headshot_sound_pack', 1)
+    option('heavy_headshot_sound_pack', 1)
+    n.fresh(a)
+    ids = []
+    for i in range(16):
+        head(i, 50)
+        ids.append(mix.id)
+        if i >= 3:
+            assert mix.halted[ids[i-3]]
+        assert all(not mix.halted[j] for j in ids[-3:])
+        if i == 7:
+            assert n.probe(a)['xp'] == 720
+    sounds = keys()
+    accents = [k for k in sounds if k != 40]
+    assert sounds.count(40) == 6 and len(accents) == 16, sounds
+    assert all(sorted(part) == list(range(41, 49)) for part in (accents[:8], accents[8:]))
+    assert all(x != y for x, y in zip(accents, accents[1:]))
+    n.fresh(a)
+    head(50, 1)
+    head(51, 44)
+    assert len(keys()) == 2
+    head(52, 1)
+    assert len(keys()) == 3
+    head(52, 80)
+    step(400)
+    assert len(keys()) == 3
+    n.fresh(a)
+    for i in range(6):
+        t.call(a, 'mix_event', b'head', 100+i)
+    step(10)
+    step(400)
+    assert len(keys()) == 2
+    n.fresh(a)
+    mix.fail = True
+    head(300, 1)
+    mix.fail = False
+    step(500)
+    assert not keys()
+    n.fresh(a)
+    for key in ('headshot','medium_headshot','heavy_headshot'):
+        click(key)
+    assert keys()[0] == 40 and len(keys()) == 4 and len(set(keys())) == 4, keys()
+    click('stop')
+    for key,field,choices in (
+        ('headshot','headshot_sound_pack',[(2,15),(3,16),(4,11),(5,12),(6,13),(7,None)]),
+        ('heavy_headshot','heavy_headshot_sound_pack',[(2,15),(3,16),(4,None)]),
+        ('heavy','heavy_sound_pack',[(2,14)]),
+    ):
+        for choice,expected in choices:
+            n.fresh(a)
+            option(field, choice)
+            click(key)
+            assert keys() == ([] if expected is None else [expected]), (key,choice,keys())
+            click('stop')
+    n.fresh(a)
+    option('headshot_sound_pack',1)
+    option('kill_sound',False)
+    head(400, 50)
+    assert not keys()
+    option('kill_sound',True)
+    option('headshot_sound_pack',3)
+    option('heavy_headshot_sound_pack',2)
+    n.fresh(a)
+    n.checked(rt)
+    return dict(bodies=6, accents=16, unique_per_round=8)

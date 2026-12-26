@@ -3285,7 +3285,7 @@ return function(R)
  function M.reset(s,reason,clear_seen)
   if reason~='timeout'then s.treatment_mission=nil;s.treatment_total=nil end
   s.installation_label=nil;s.installation_priority=nil;s.installation_serial=0;s.count=0;s.xp=0;s.last_kill=nil;s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil;s.next_hit=s.now;s.label_wave=nil
-  if reason~='timeout'then s.next_construction=0;s.construction_pending=0;s.sound_queue=clear(s.sound_queue);s.sound_head=1;s.next_sound=s.now;s.last_sound=nil end
+  if reason~='timeout'then s.wzImpact=nil;s.next_construction=0;s.construction_pending=0;s.sound_queue=clear(s.sound_queue);s.sound_head=1;s.next_sound=s.now;s.last_sound=nil end
   s.xp_until=math.min(s.xp_until or s.now,s.now);s.xp_pending=clear(s.xp_pending);s.next_xp_due=nil;s.xp_phase="settle";s.xp_phase_until=s.now;s.fade_at=s.now;s.reset_reason=reason
   if reason~='timeout' then
    s.visual_steps=nil;s.visual_serial=0;
@@ -3398,6 +3398,9 @@ return function(R)
   if not M.sound_enabled(number,c)then return false end
   if number==24 then
    s.construction_pending=1;return true
+  end
+  if (number==107 and c.headshot_sound_pack==1)or(number==108 and c.heavy_headshot_sound_pack==1)then
+   s.wzImpact=number
   end
   -- Only this frame competes. No suppressed sound is replayed later.
   local prev=s.sound_queue[1]
@@ -3582,6 +3585,13 @@ return function(R)
      and play(asset,c.kill_volume,'kill',1)~=false then
     s.next_sound=s.now+.120;s.last_sound=asset;s.metrics.sounds=s.metrics.sounds+1
    else s.metrics.suppressed_sounds=s.metrics.suppressed_sounds+1 end
+  end
+  local accent=s.wzImpact
+  if accent then
+   s.wzImpact=nil
+   if M.sound_enabled(accent,c)and ((accent==107 and c.headshot_sound_pack==1)or(accent==108 and c.heavy_headshot_sound_pack==1))then
+    play(accent,c.kill_volume,'impact',1)
+   end
   end
   local hit,dot=s.hit_queue[1],s.dot_hit
   s.hit_queue[1]=nil;s.dot_hit=nil
@@ -3910,7 +3920,15 @@ return function(assets)
   if not host then clearMix('construction');return false end
   return host==service and submit(key,'construction',volume,namespace)
  end
+ -- Reserve three of the existing six kill voices for impacts. API 2 can
+ -- retire an individual tail without touching the foreground kill or duck.
+ local impacts,bag={},{}
+ local lastAccent,nextAccent=nil,0
+ local function clearImpacts()
+  impacts={};nextAccent=0
+ end
  local function invalidate(rebuild)
+  clearImpacts()
   if rebuild then clearMix()end
   check_index,check_at=1,nil
   preview_ready={};ready_keys={};ready_count=0;all_ready=false;poll=1;A.cache_invalidations=A.cache_invalidations+1
@@ -3939,12 +3957,46 @@ return function(assets)
    if clock<repair_at then return false end
    local ok,why=s.define_format(NS,'AQACAIC7AAAA7gIABAAQAAAA')
    if not ok then A.status=tostring(why);return false end
-   ok,why=s.pool(NS,{kill=6,hit=3,dot=3});if not ok then A.status=tostring(why);return false end
+   ok,why=s.pool(NS,s.api==2 and type(s.halt)=='function'and {kill=6,hit=3,dot=3}or {kill=3,impact=3,hit=3,dot=3});if not ok then A.status=tostring(why);return false end
    initialized=true
   end
   return true
  end
  local priority_config={}
+ function A.impact(gain)
+  if stopped or gain<=0 or clock+1e-9<nextAccent or not init()then return false end
+  local handles=service.api==2 and type(service.halt)=='function'
+  for i=#impacts,1,-1 do
+   if impacts[i].expires<=clock then table.remove(impacts,i)end
+  end
+  if #impacts>=3 and not handles then return false end
+  -- Draw without replacement. Exclude the last successful draw at bag boundaries.
+  local choices={}
+  for pass=1,2 do
+   for k=41,48 do
+    if ready_keys[k]and k~=lastAccent and not bag[k]then choices[#choices+1]=k end
+   end
+   if #choices>0 then break end
+   bag={}
+  end
+  if #choices==0 then return false end
+  local k=choices[math.random(#choices)]
+  local role=handles and 'kill'or 'impact'
+  A.requested=A.requested+1
+  local id=service.play(NS,tostring(k),{role=role,volume=math.min(gain,100)})
+  if not id then
+   if not probe(k)then all_ready=false end
+   A.dropped=A.dropped+1;return false
+  end
+  if #impacts>=3 then
+   local old=table.remove(impacts,1)
+   if type(old.id)=='number'then service.halt(old.id)end
+  end
+  impacts[#impacts+1]={id=id,expires=clock+assets[k].duration}
+  lastAccent=k;bag[k]=true;nextAccent=clock+.045
+  A.played=A.played+1;A.submitted=A.submitted+1
+  return true
+ end
   local priority_fields={'low_latency_audio','hit_sound_choice','armor_hit_gain_db','normal_sound_pack','heavy_sound_pack','headshot_sound_pack','heavy_headshot_sound_pack','armor_sound_pack','friendly_sound_pack'}
   local function prioritize(c,hit,kill,dot)
    local changed=priority_config.hit~=hit or priority_config.kill~=kill or priority_config.dot~=dot
@@ -3960,11 +4012,17 @@ return function(assets)
    if kill>0 then
     if(c.normal_sound_pack or 1)>1 then add(9+c.normal_sound_pack)end
     if(c.heavy_sound_pack or 1)>1 then add(12+c.heavy_sound_pack)end
+    if c.headshot_sound_pack==1 or c.heavy_headshot_sound_pack==1 then
+     add(40);add(41);add(42)
+    end
     add(light_medium_head_assets[c.headshot_sound_pack or 3]);if c.heavy_headshot_sound_pack~=4 then add(13+(c.heavy_headshot_sound_pack or 2))end
     if(c.armor_sound_pack or 1)>1 then add(15+c.armor_sound_pack)end
     if(c.friendly_sound_pack or 1)>1 then add(c.friendly_sound_pack==2 and 21 or 22)end
    end
    if dot>0 then add(23)end
+   if kill>0 and (c.headshot_sound_pack==1 or c.heavy_headshot_sound_pack==1)then
+    for k=43,48 do add(k)end
+   end
    -- Only reorder the unregistered suffix. Uploaded prefix and poll indices remain valid.
    local ordered,used={},{}
    for _,n in ipairs(wanted)do for i=next_upload,#keys do if keys[i]==n then ordered[#ordered+1]=n;used[n]=true;break end end end
@@ -4073,7 +4131,14 @@ return function(assets)
    A.dropped=A.dropped+1;return false end
    A.played=A.played+1;A.submitted=A.submitted+1;return true
  end
- function A.stop(kind)if service then clearMix(kind);service.stop(NS,kind)end end
+ function A.stop(kind)
+  if not service then return end
+  if not kind or kind=='kill'then
+   clearImpacts()
+   if kind and (service.api~=2 or type(service.halt)~='function')then service.stop(NS,'impact')end
+  end
+  clearMix(kind);service.stop(NS,kind)
+ end
  function A.shutdown()if stopped then return end;stopped=true;if service then service.stop(NS);service.release(NS)end;service=nil;ready_keys={};ready_count=0;all_ready=false;A.status='stopped'end
  function A.reclaim()return 0 end
  return A
@@ -6608,7 +6673,7 @@ return function(R)
   s.cod16_jumps=0;s.xp_next=nil;s.cod16_award_at=nil;s.xp_head=1;s.xp_next=nil
   if reason~='timeout'then s.treatment_mission=nil;s.treatment_total=nil end
   s.installation_label=nil;s.installation_serial=0;s.count=0;s.xp=0;s.last_kill=nil;s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil;s.next_hit=s.now;s.label_wave=nil
-  if reason~='timeout'then s.next_construction=0;s.construction_pending=0;s.sound_queue=clear(s.sound_queue);s.sound_head=1;s.next_sound=s.now;s.last_sound=nil end
+  if reason~='timeout'then s.wzImpact=nil;s.next_construction=0;s.construction_pending=0;s.sound_queue=clear(s.sound_queue);s.sound_head=1;s.next_sound=s.now;s.last_sound=nil end
   s.xp_until=math.min(s.xp_until or s.now,s.now);s.xp_pending=clear(s.xp_pending);s.next_xp_due=nil;s.xp_phase="settle";s.xp_phase_until=s.now;s.fade_at=s.now;s.reset_reason=reason
   -- The streak expires independently of the remaining caption pages.
   if reason~='timeout' or (#s.labels==0 and s.head>#s.queue) then s.display_xp=0 end
@@ -6797,6 +6862,9 @@ return function(R)
   if not M.sound_enabled(number,c)then return false end
   if number==24 then
    s.construction_pending=1;return true
+  end
+  if (number==107 and c.headshot_sound_pack==1)or(number==108 and c.heavy_headshot_sound_pack==1)then
+   s.wzImpact=number
   end
   -- Only this frame competes. No suppressed sound is replayed later.
   local prev=s.sound_queue[1]
@@ -6998,6 +7066,13 @@ return function(R)
      and play(asset,c.kill_volume,'kill',1)~=false then
     s.next_sound=s.now+.120;s.last_sound=asset;s.metrics.sounds=s.metrics.sounds+1
    else s.metrics.suppressed_sounds=s.metrics.suppressed_sounds+1 end
+  end
+  local accent=s.wzImpact
+  if accent then
+   s.wzImpact=nil
+   if M.sound_enabled(accent,c)and ((accent==107 and c.headshot_sound_pack==1)or(accent==108 and c.heavy_headshot_sound_pack==1))then
+    play(accent,c.kill_volume,'impact',1)
+   end
   end
   local hit,dot=s.hit_queue[1],s.dot_hit
   s.hit_queue[1]=nil;s.dot_hit=nil
@@ -12395,7 +12470,7 @@ local KEY='__COD20_KILL_FEEDBACK_R01'
 if rawget(_G,KEY)then return rawget(_G,KEY)end
 local sr=rawget(_G,'stingray');local loader=rawget(_G,'CowboyBingusModLoader')or{};local previous=update;local previous_shutdown=shutdown
 if type(previous)~='function'then previous=function()end end
-local M={name="MW2019 & 2023 击杀反馈",version='0.4.173',bitmap_preset=BitmapProfile.label,dev_revision='0.4.173',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
+local M={name="MW2019 & 2023 击杀反馈",version='0.4.174',bitmap_preset=BitmapProfile.label,dev_revision='0.4.174',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
 if type(sr)~='table'then
  -- Dependencies are not ready yet. Never commit a permanently inactive singleton:
  -- a later load, once the loader and update chain exist, initializes normally.
@@ -13595,7 +13670,8 @@ local function preview(key,c)
   marker_head=1;marker_timeline={}
   local at=P.now
   local function add(kind,asset,enabled)
-   local clip=asset and PreviewAssets[asset]
+   local wzHead=asset==14 and (kind=='sequence_light_head'or kind=='sequence_medium_head'or kind=='sequence_heavy_head')
+   local clip=wzHead and Assets[40]or(asset and PreviewAssets[asset])
    local span=enabled and clip and clip.duration or .10
    local gap=span or .10
    marker_timeline[#marker_timeline+1]={at=at,kind=kind,gap=gap,audible=enabled and clip~=nil}
@@ -13630,6 +13706,7 @@ local function preview(key,c)
  local schedule=timeline or marker_timeline;local last=schedule and schedule[#schedule];preview_until=S.now+(last and math.max(0,last.at-P.now) or 0)+math.max(1,c.chain_timeout or 5)+3;preview_menu_seen=preview_menu_visible()==true
 end
 local function play(number,gain,kind,voices,heavy,compact)
+ if kind=='impact'then return audio.impact(gain)end
  local c=config()
  if number==24 then if c.enabled==false or c.construction_sound==false or c.construction_sound_choice==3 or c.construction_volume<=0 then return true end;return audio.play(24,c.construction_volume,'construction')end
  if kind=='kill'then
@@ -13637,6 +13714,7 @@ local function play(number,gain,kind,voices,heavy,compact)
   if number==9 then gain=c.armor_break_volume end
   if number==107 or number==108 then
    number=number==108 and 13+c.heavy_headshot_sound_pack or light_medium_head_assets[c.headshot_sound_pack]
+   if number==14 then number=40 end -- ordinary heavy kills still use 14
   elseif number~=24 then
   local choice=number==10 and c.friendly_sound_pack or number==9 and c.armor_sound_pack or number==8 and c.heavy_sound_pack or c.normal_sound_pack
   number=number==10 and (choice==2 and 21 or 22)or number==9 and (choice==2 and 17 or 18)or number==8 and 12+choice or 9+choice

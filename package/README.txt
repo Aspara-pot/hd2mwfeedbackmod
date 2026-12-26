@@ -1,3 +1,4 @@
+0.4.174 WZ1 Headshot only. Dedicated body and eight shuffled accents. Accents have a separate 45 ms interval and up to three voices. Select WZ1 Headshot for light/medium or heavy enemies. Defaults unchanged.
 0.4.173 Audio edition based on 0.4.171 without the kill feed. Direct hits 45 ms. Kills and headshots share 120 ms with armor breaks, which can interrupt normal kills. No delayed replay. Hit ducking -15 dB (5/100/150 ms). Frame-based ramps require MDL audio API 2.
 DOT and direct hits share the 45 ms interval. Construction and turret breaks share a separate 120 ms interval. Both kill and construction sounds duck hits. No queued replay.
 0.4.171 Count a lethal face break once with tier and headshot awards. Restore COD16 glyph shadows. Added Off for light/medium headshots, heavy headshots and construction breaks.

@@ -8,7 +8,7 @@ def run(root,package):
     sys.path.insert(0,str(tests))
     import support,events as n,capture
     support.package=package
-    import decap171,mix173
+    import decap171,mix173,wz174
     capture.EXTRA=mix173.API+capture.EXTRA
     t=n.t
     result={'hub':'0.7.0 offline fixture','events':[]}
@@ -37,6 +37,7 @@ def run(root,package):
         if profile=='COD20':assert t.obj(t.call(a,'state106'))['hit']['hits']==hits+1
         n.checked(rt)
         result.setdefault('mix173', []).append([lang,profile,vm,style,mix173.check(n,rt,a)])
+        result.setdefault('wz174', []).append([lang,profile,vm,style,wz174.check(n,rt,a)])
         result.setdefault('decap171', []).append([lang,profile,vm,style,decap171.check(n,rt,a)])
         print('event matrix',lang,profile,vm,style,flush=True)
         del rt,a

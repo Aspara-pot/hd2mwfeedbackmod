@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #7
+
+[任务 #7](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/7) · 0.4.174 为战区一爆头加入独立主体与八种随机重音，保留其他击杀声音与默认选项。
+
+<!-- end 开发记录 #7 -->
+
 ## 开发记录 #6
 
 [任务 #6](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/6) · 0.4.173 音频版的构筑破坏独立限频 120 毫秒，DOT 与直击共用 45 毫秒，新增碎甲预览和连点回归。
