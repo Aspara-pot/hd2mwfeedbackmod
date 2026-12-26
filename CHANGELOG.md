@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #15
+
+[任务 #15](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/15) · 0.4.180 保持原音调，仅将 WZ1 重型爆头的 06、04、07 重音层振幅提升 40%。
+
+<!-- end 开发记录 #15 -->
+
 ## 开发记录 #14
 
 [任务 #14](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/14) · 0.4.179 校准 WZ1 分层提示的响度，匹配 WZ2 与 WZ3，保持轻中型及重型分组。

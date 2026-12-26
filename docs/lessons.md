@@ -1,5 +1,11 @@
 # MW 开发经验
 
+## 开发记录 #15
+
+[任务 #15](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/15) · 通过播放音量调整，不改 PCM。回放检查单项试听与模拟击杀的实际音量，并对照原调试听波形。
+
+<!-- end 开发记录 #15 -->
+
 ## 开发记录 #14
 
 [任务 #14](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/14) · 分开核对起音与整体响度。补足主体延音，限制叠加峰值，延迟回调与即时播放使用同一音量规则。测试 25、50、100 三档。

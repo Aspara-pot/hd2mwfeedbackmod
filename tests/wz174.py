@@ -129,12 +129,14 @@ def check(n, rt, a):
     option('kill_sound',True)
     option('heavy_sound_pack',2)
     option('heavy_headshot_sound_pack',1)
+    option('kill_volume',50)
     for preview in (False,True):
         for event,pool in [('heavy',{43,45}),('heavy_headshot',{50,51,52})]:
             draws=[]
             n.fresh(a)
             for i in range(12):
                 before=len(keys())
+                first=mix.id
                 if preview:
                     click(event,1)
                     step(150)
@@ -146,6 +148,8 @@ def check(n, rt, a):
                 assert len(group)==3 and 40 in group and 49 in group,(preview,event,i,group)
                 draw=next(x for x in group if x not in (40,49))
                 assert draw in pool,(event,draw)
+                expected=70 if event=='heavy_headshot' else 50
+                assert abs(mix.vol[first+group.index(draw)+1]-expected)<1e-5,(preview,event,draw)
                 draws.append(draw)
             assert all(x!=y for x,y in zip(draws,draws[1:])),draws
             # Previous previews can leave the bag partway through a round.
@@ -178,7 +182,7 @@ def check(n, rt, a):
             step(150)
             assert sorted(k for k in keys() if k in (40,49))==[40,49] and len(keys())==3,keys()
             for j,k in enumerate(keys(),1):
-                expected=min(level,65.84154299433823)*(1.2 if k==40 else 1)
+                expected=min(level,65.84154299433823)*(1.2 if k==40 else 1.4 if k in (50,51,52) else 1)
                 assert abs(mix.vol[start+j]-expected)<1e-5,(event,level,k,mix.vol[start+j])
             click('stop')
     option('kill_volume',50)
