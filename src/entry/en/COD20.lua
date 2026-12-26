@@ -187,8 +187,6 @@ local CombatIdentity96=(function()
  local C={}
  local armor={
   ['EF570293245A17C2']={semantic='enemy/v1/automatons/assault_walker',[2]={3132428787,150},[3]={3219989280,150}},
-  ['E8F19A0AA958E46D']={semantic='enemy/v1/illuminate/beamer_champion',[6]={1718849480,100},[8]={910168392,100},[10]={2285536861,100},[12]={1292409874,100},[14]={2521122466,100},[16]={2287997415,100},[18]={1213493290,100},[20]={2654732204,100},[22]={542570689,150},[24]={2821435435,200}},
-  ['905809A4C28D8A45']={semantic='enemy/v1/illuminate/bodyhorror_helmetguy',[0]={3359845876,300}},
   ['1A7FCDFF98C664B0']={semantic='enemy/v1/terminids/charger',[5]={3645316777,800},[6]={642837133,800},[7]={1550611350,800},[8]={311157436,800},[9]={3649436600,800},[10]={3901216619,800}},
   ['6B202392F4AB605E']={semantic='enemy/v1/terminids/charger_acid',[5]={3645316777,800},[6]={642837133,800},[7]={1550611350,800},[8]={311157436,800},[9]={3649436600,800},[10]={3901216619,800}},
   ['3AFF5FD7D5450B99']={semantic='enemy/v1/terminids/charger_bull',[5]={3645316777,1000},[6]={642837133,1000},[7]={1550611350,1000},[8]={311157436,1000},[9]={3649436600,1000},[10]={3901216619,1000}},
@@ -198,15 +196,11 @@ local CombatIdentity96=(function()
   ['20B9C7734DAEAD65']={semantic='enemy/v1/illuminate/exomech_melee',[4]={555344623,400},[5]={1396685506,400}},
   ['453FE22C634EB30F']={semantic='enemy/v1/illuminate/exomech_ranged',[4]={555344623,400},[5]={1396685506,400},[10]={2731752840,200},[12]={4148128503,200},[15]={2508312486,200},[17]={1233155712,200},[22]={3684440353,200},[23]={3125654219,200},[26]={3407867444,200},[27]={3587805462,200},[30]={3858539604,200},[31]={2536471439,200}},
   ['D465D9C7F77A07CB']={semantic='enemy/v1/terminids/hive_lord',[2]={2163760507,15000},[3]={2445314871,15000},[4]={1158152972,15000},[5]={1514912418,15000},[6]={1490585339,15000},[7]={539385235,15000},[9]={1747222272,15000},[10]={1400675795,15000},[11]={2962192068,15000},[12]={1123363385,15000},[13]={3923484977,15000},[14]={2319925780,15000}},
-  ['DA40BB347C7447F2']={semantic='enemy/v1/illuminate/illuminate_guy_staff',[6]={1718849480,100},[8]={910168392,100},[10]={2285536861,100},[12]={1292409874,100},[14]={2521122466,100},[16]={2287997415,100},[18]={1213493290,100},[20]={2654732204,100},[22]={542570689,150},[24]={2821435435,200}},
-  ['08E6FFC2474287BD']={semantic='enemy/v1/illuminate/illuminate_guy_staff_tier_2',[6]={1718849480,100},[8]={910168392,100},[10]={2285536861,100},[12]={1292409874,100},[14]={2521122466,100},[16]={2287997415,100},[18]={1213493290,100},[20]={2654732204,100},[22]={542570689,150},[24]={2821435435,200}},
   ['DCF8E74212FBEE3B']={semantic='enemy/v1/terminids/impaler',[3]={3649436600,1000},[5]={3901216619,1000},[7]={1550611350,1000},[8]={311157436,1000},[11]={755679288,1000},[12]={3381574742,1000},[13]={1656873753,1000},[14]={1137817384,1000}},
-  ['604A794EC45BB820']={semantic='enemy/v1/illuminate/jet_champion',[6]={1718849480,100},[8]={910168392,100},[10]={2285536861,100},[12]={1292409874,100},[14]={2521122466,100},[16]={2287997415,100},[18]={1213493290,100},[20]={2654732204,100},[22]={542570689,150},[24]={2821435435,200}},
   ['D37E8D120D2836E3']={semantic='enemy/v1/automatons/spawner',[0]={3855409172,1500},[2]={3397250344,1500},[4]={1107268593,1500},[6]={3537040019,1500},[8]={3605070158,1500},[10]={2134717446,1500},[12]={1427854374,1500},[14]={2056349619,1500},[16]={3704032724,1500},[18]={795062091,1500},[20]={1014263934,2200},[21]={1267542692,2200},[22]={749543552,2200},[23]={3717870980,2200},[27]={1131732613,2200}},
   ['30F2DEE2333F227A']={semantic='enemy/v1/automatons/spawner_jammer',[0]={3855409172,1500},[2]={3397250344,1500},[4]={1107268593,1500},[6]={3537040019,1500},[8]={3605070158,1500},[10]={2134717446,1500},[12]={1427854374,1500},[14]={2056349619,1500},[16]={3704032724,1500},[18]={795062091,1500},[20]={1014263934,2200},[21]={1267542692,2200},[22]={749543552,2200},[23]={3717870980,2200},[27]={1131732613,2200}},
   ['9E2E17F2CCCCAFDD']={semantic='enemy/v1/terminids/strider',[0]={2788309256,1000},[1]={677146428,1000},[2]={1835607290,1000},[4]={1407126525,1000},[5]={3684288920,1000},[6]={955870979,1000},[8]={3238730028,1000},[9]={1740200548,1000},[10]={3598446782,1000},[12]={3399406593,1000},[13]={3442687536,1000},[14]={1456971760,1000},[17]={2385491650,1500},[18]={2196473125,1500}},
   ['EF04CB84D097A497']={semantic='enemy/v1/terminids/strider_gloom',[0]={2788309256,1000},[1]={677146428,1000},[2]={1835607290,1000},[4]={1407126525,1000},[5]={3684288920,1000},[6]={955870979,1000},[8]={3238730028,1000},[9]={1740200548,1000},[10]={3598446782,1000},[12]={3399406593,1000},[13]={3442687536,1000},[14]={1456971760,1000},[17]={2385491650,1500},[18]={2196473125,1500}},
-  ['A1F37BF2A40FBDE4']={semantic='enemy/v1/terminids/warrior_plus',[3]={4040905747,125},[4]={1543954086,125}},
  }
  for _,a in pairs(armor)do
   local known={}
@@ -214,9 +208,6 @@ local CombatIdentity96=(function()
   a.known=known
  end
  local function plate(a,z,e)
-  -- Four Overseer models share the same zone hash on the intact plate
-  -- (14) and its exposed layer (15). Only the former breaks armor.
-  if z.hash==2521122466 and z.index~=14 then return end
   if z.hash~=nil then return a.known[z.hash] and z.hash end
   -- Hub zone_diff emits zone_<index> and falls back to main HP if the
   -- definition lookup fails. Never reinterpret a conflicting hash.
@@ -865,6 +856,35 @@ return function(options)
    local_entity=nil;local_life=nil;reset_proof()
    return{event=name,mission=namespace(e.mission),hub_mission=e.mission,time=e.time,frame=e.frame,
           duration=e.duration,first_observation=e.first_observation,data_provider='HD2Data'}
+  end
+  -- A Devastator shield is a separate non-scoring entity. Hub 0.7 skips
+  -- zone diffs on single-zone entities and can emit only death on a lethal hit.
+  if e.type=='F96257FCAE258CAA' or e.type=='FEB484EE972469F7' then
+   local sem=e.type=='F96257FCAE258CAA' and 'enemy/v1/automatons/soldier_shield' or 'enemy/v1/automatons/soldier_shield_ivory_legion'
+   if e.semantic_id~=sem or e.kind~='enemy' or e.faction~='automatons' or e.avatar==true
+    or not finite(e.entity_id) or not finite(e.time) or not finite(m.now) or e.time>m.now or m.now-e.time>.20 then return end
+   local broken=death and e.local_killer==true and not e.killer_self and e.killer_entity~=e.entity_id
+    and (e.observed=='dead_state' or e.observed=='corpse')
+   if not death and (name=='entity_damaged' or name=='entity_zone_damaged') and e.local_attacker==true then
+    broken=name=='entity_damaged' and finite(e.damage) and e.damage>0 and e.health==0
+    if not broken and type(e.zones)=='table' then
+     for i,z in ipairs(e.zones)do
+      if i>64 then break end
+      if type(z)=='table' and z.hash==691778481 and z.index==0 and finite(z.max) and finite(z.before)
+       and z.before>0 and z.before<=z.max and finite(z.after) and z.after<=0 and z.damage==z.before
+       and z.destroyed==true then broken=true;break end
+     end
+    end
+   end
+   if broken then
+    local ok,p=pcall(D.player)
+    local peer=e.attacker_peer
+    if death then peer=e.killer_peer end
+    if ok and type(p)=='table' and type(peer)=='string' and peer~='' and peer==p.peer then
+     B.shield_break(e,namespace(e.mission))
+    end
+   end
+   return
   end
   -- The two rocket rails are separate non-scoring entities, not the walker body.
   if (e.type=='A8173FBA5DEC35C3'or e.type=='397FB7E4883AF100')and e.avatar~=true then
@@ -6621,6 +6641,12 @@ return function(Core,is_heavy)
   slot.heavy=heavy;slot.direct=direct;slot.audible=audible;return true
  end
  local ordinary={}
+ function G.shield_break(s,e,mission,now)
+  if armor_transition(s,{mission=mission,entity_id=e.entity_id,armor_local=true,
+   armor_changes={{hash=691778481,broken=true}}})then
+   assign_slot(s,e.entity_id,mission,e.frame,e.time,now,true,false,true,true)
+  end
+ end
  function G.rail(s,e,mission,now,fatal)
   local v=s.slots[e.entity_id]
   if v and v.rail and v.mission==mission and fatal and now-v.at<=G.proof_age then return end
@@ -12634,7 +12660,7 @@ local KEY='__COD20_KILL_FEEDBACK_R01'
 if rawget(_G,KEY)then return rawget(_G,KEY)end
 local sr=rawget(_G,'stingray');local loader=rawget(_G,'CowboyBingusModLoader')or{};local previous=update;local previous_shutdown=shutdown
 if type(previous)~='function'then previous=function()end end
-local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.185',bitmap_preset=BitmapProfile.label,dev_revision='0.4.185',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
+local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.186',bitmap_preset=BitmapProfile.label,dev_revision='0.4.186',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
 if type(sr)~='table'then
  -- Dependencies are not ready yet. Never commit a permanently inactive singleton:
  -- a later load, once the loader and update chain exist, initializes normally.
@@ -13622,6 +13648,7 @@ local function update_preview_lifetime()
  if preview_until and S.now>=preview_until and chains.total==0 and not chains.backlog then end_preview('preview_finished')end
 end
 local damage_hit_event={local_player=true,hits=1}
+embedded.shield_break=function(e,m)if not M.stopped and C.enabled then HitValidation.shield_break(V,e,m,S.now)end end
 embedded.rail_hit=function(e,m,fatal)if not M.stopped and C.enabled then HitValidation.rail(V,e,m,S.now,fatal)end end
 embedded.has_head=function(key)
  return V.head_marks[key] or V.decap_marks[key]

@@ -291,13 +291,18 @@ def armor185(n, rt, a, profile):
         '30F2DEE2333F227A': [(0, 3855409172, 1500), (2, 3397250344, 1500), (4, 1107268593, 1500), (6, 3537040019, 1500), (8, 3605070158, 1500), (10, 2134717446, 1500), (12, 1427854374, 1500), (14, 2056349619, 1500), (16, 3704032724, 1500), (18, 795062091, 1500), (20, 1014263934, 2200), (21, 1267542692, 2200), (22, 749543552, 2200), (23, 3717870980, 2200), (27, 1131732613, 2200)],
         '9E2E17F2CCCCAFDD': [(0, 2788309256, 1000), (1, 677146428, 1000), (2, 1835607290, 1000), (4, 1407126525, 1000), (5, 3684288920, 1000), (6, 955870979, 1000), (8, 3238730028, 1000), (9, 1740200548, 1000), (10, 3598446782, 1000), (12, 3399406593, 1000), (13, 3442687536, 1000), (14, 1456971760, 1000), (17, 2385491650, 1500), (18, 2196473125, 1500)],
         'EF04CB84D097A497': [(0, 2788309256, 1000), (1, 677146428, 1000), (2, 1835607290, 1000), (4, 1407126525, 1000), (5, 3684288920, 1000), (6, 955870979, 1000), (8, 3238730028, 1000), (9, 1740200548, 1000), (10, 3598446782, 1000), (12, 3399406593, 1000), (13, 3442687536, 1000), (14, 1456971760, 1000), (17, 2385491650, 1500), (18, 2196473125, 1500)],
-        'A1F37BF2A40FBDE4': [(3, 4040905747, 125), (4, 1543954086, 125)],
     }
-    cases = [(h, i, v, m, 'plate') for h, zones in plates.items() for i, v, m in zones]
+    # Keep the excluded Illuminate zones as negative controls.
+    excluded = {'E8F19A0AA958E46D', '905809A4C28D8A45', 'DA40BB347C7447F2',
+                '08E6FFC2474287BD', '604A794EC45BB820'}
+    cases = [(h, i, v, m, 'excluded' if h in excluded else 'plate')
+             for h, zones in plates.items() for i, v, m in zones]
     for h in ('DCF8E74212FBEE3B', '1A7FCDFF98C664B0'):
         for mode in ('rapid', 'mirror', 'reverse', 'body0', 'missing', 'wrong', 'peer',
                      'partial', 'flesh', 'duplicate', 'identity', 'overflow', 'invalid', 'anonymous'):
             cases.append((h, 3 if h[0]=='D' else 9, 3649436600, 1000 if h[0]=='D' else 800, mode))
+    for i, v in ((3, 4040905747), (4, 1543954086)):
+        cases.append(('A1F37BF2A40FBDE4', i, v, 125, 'guard'))
     for h, zones in plates.items():
         if (14, 2521122466, 100) in zones:
             cases.append((h, 15, 2521122466, 100, 'exposed'))
@@ -341,7 +346,7 @@ def armor185(n, rt, a, profile):
             t.call(a, 'advance_dt', 10, .01)
             n.fire(rt, a, 'entity_zone_damaged', ev)
             t.call(a, 'advance_dt', 8, .01)
-        broken = mode not in ('exposed', 'wrong', 'peer', 'partial', 'flesh', 'identity', 'invalid', 'anonymous')
+        broken = mode not in ('excluded', 'guard', 'exposed', 'wrong', 'peer', 'partial', 'flesh', 'identity', 'invalid', 'anonymous')
         keys = [v['key'] for v in n.sounds(a)]
         assert keys.count('17') == int(broken), (h, i, mode, keys)
         if profile=='COD20':
@@ -350,5 +355,57 @@ def armor185(n, rt, a, profile):
                 assert visual.get('icon')=='broken' and visual.get('cross')=='blue', (h, i, mode, visual)
         state = n.probe(a)
         assert state['kills']==before and state['chain']['total']==0 and state['xp']==25*(mode=='flesh'), (h, i, mode)
+        if mode=='guard':
+            assert [v['role'] for v in n.sounds(a)] == ['hit']
+            n.dead(rt, a, h, 951)
+            t.call(a, 'advance_dt', 60, .01)
+            assert n.probe(a)['xp']==50 and n.probe(a)['kills']==before+1
+            assert [v['role'] for v in n.sounds(a)] == ['hit', 'kill']
+    for h in ('F96257FCAE258CAA', 'FEB484EE972469F7'):
+        for mode in ('death', 'corpse', 'mirror', 'reverse', 'partial', 'zone', 'zero', 'foreign',
+                     'self', 'missing', 'mismatch', 'repeat', 'arm', 'nonlocal', 'wrong_zone'):
+            before = n.fresh(a)
+            ev = n.entity(h, 952, local_killer=mode!='nonlocal', killer_self=mode=='self',
+                          observed='corpse' if mode=='corpse' else 'dead_state',
+                          killer_peer='other' if mode=='foreign' else 'local-peer')
+            if mode=='missing':
+                del ev['killer_peer']
+            if mode=='mismatch':
+                ev['semantic_id'] = 'enemy/v1/automatons/other'
+            if mode=='arm':
+                arm = dict(index=7, hash=361496362, before=260, after=0, damage=260, max=260, destroyed=True)
+                n.fire(rt, a, 'entity_zone_damaged', n.entity('B92435FBF60F0748', 952, health=500, zones=[arm]))
+            elif mode in ('partial', 'zero', 'zone', 'repeat', 'wrong_zone'):
+                ev.update(health=0 if mode=='zero' else 300, damage=500)
+                if mode in ('zone', 'repeat', 'wrong_zone'):
+                    ev['zones'] = [dict(index=0, hash=123 if mode=='wrong_zone' else 691778481,
+                                        before=800, after=0, damage=800, max=800, destroyed=True)]
+                    n.fire(rt, a, 'entity_zone_damaged', ev)
+                else:
+                    n.fire(rt, a, 'entity_damaged', ev)
+                if mode=='repeat':
+                    t.call(a, 'advance_dt', 22, .01)
+                    n.fire(rt, a, 'entity_died', ev)
+            else:
+                if mode=='reverse':
+                    n.fire(rt, a, 'entity_killed', ev)
+                n.fire(rt, a, 'entity_died', ev)
+                if mode=='mirror':
+                    n.fire(rt, a, 'entity_killed', ev)
+            t.call(a, 'advance_dt', 9, .01)
+            expected = mode in ('death', 'corpse', 'mirror', 'reverse', 'zone', 'zero', 'repeat')
+            keys = [v['key'] for v in n.sounds(a)]
+            if mode=='arm':
+                assert '17' not in keys
+            else:
+                assert keys == (['17'] if expected else []), (h, mode, keys)
+            if profile=='COD20':
+                visual = t.obj(t.call(a, 'armor185'))
+                assert visual['breaks']==int(expected), (h, mode, visual)
+                if expected and mode!='repeat':
+                    assert visual.get('icon')=='broken' and visual.get('cross')=='blue'
+            state = n.probe(a)
+            assert state['kills']==before and state['chain']['total']==state['xp']==0
+            cases.append((h, mode))
     n.checked(rt)
     return len(cases)

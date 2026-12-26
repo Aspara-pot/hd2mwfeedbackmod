@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #21
+
+[任务 #21](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/21) · 0.4.186 移除巢穴守卫及光能族轻中型碎甲反馈，支持蹂躏者两种独立盾牌的破坏反馈。
+
+<!-- end 开发记录 #21 -->
+
 ## 开发记录 #20
 
 [任务 #20](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/20) · 0.4.185 保留未显示的碎甲反馈，补充穿刺虫等单位的可破坏装甲与受限的缺哈希识别。
