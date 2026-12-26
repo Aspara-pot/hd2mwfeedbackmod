@@ -1,5 +1,15 @@
 # MW 开发交接
 
+## 开发记录 #11
+
+[任务 #11](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/11) · 0.4.177 r2 平滑 Killchains 图标泛光圈，保留零偏移阴影与入场光条。
+
+后续与验证边界　实机复核不同背景下的泛光过渡。
+
+构建结果见任务页。
+
+<!-- end 开发记录 #11 -->
+
 ## 开发记录 #10
 
 [任务 #10](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/10) · 0.4.177 Killchains 默认与染色图标采用 B 方案，左上来光、灰色柔边、零偏移。

@@ -1,5 +1,11 @@
 # MW 开发经验
 
+## 开发记录 #11
+
+[任务 #11](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/11) · 图标近远泛光与入场光条分开处理。按透明区权重平滑 RG，逐级核对 BA 不变，同时检查轮廓外的渐变和亮度。
+
+<!-- end 开发记录 #11 -->
+
 ## 开发记录 #10
 
 [任务 #10](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/10) · 用原位双尺度模糊和局部梯度调节轮廓明暗，避免平移。按预览公式核对阴影像素，逐级检查前景和泛光通道。
