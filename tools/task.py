@@ -107,6 +107,17 @@ def changes():
     listing = git("diff","--name-only","-z","HEAD") + git("ls-files","--others","--exclude-standard","-z")
     return set(listing.split("\0")) - {""}
 
+def preview_deletion(old, new):
+    """Only an entire PCM table entry may disappear. All other bytes must match."""
+    if not (old.startswith('local PreviewAssets={') and new.startswith('local PreviewAssets={')):
+        return False
+    pos = next((i for i,(x,y) in enumerate(zip(old,new)) if x!=y),len(new))
+    start = old.rfind('[',0,pos+1)
+    if start < 0 or old[start-1] not in '{,':
+        return False
+    entry = re.compile(r'\[\d+\]=\{length=\d+,duration=[0-9.]+,base64="[a-zA-Z0-9+/=]+"\},').match(old,start)
+    return bool(entry and new == old[:start]+old[entry.end():])
+
 def review(paths):
     for n in paths:
         need(re.fullmatch(r"[\w./-]+",n) and not n.startswith(("-", "/")) and
@@ -115,10 +126,18 @@ def review(paths):
              "Unsafe path "+n)
         need(g.check(ROOT/n).is_file(), "Missing file or deletion: "+n)
     diff = git("diff","--no-ext-diff","--cached","--unified=0","HEAD")
+    removed = ''
     for line in diff.splitlines():
+        if line.startswith(("@@", "diff --git ")):
+            removed = ''
+        if line.startswith("-local PreviewAssets={"):
+            removed = line[1:]
         if line.startswith("+") and re.search(
             r"(?i)github_pat_[\w]{16,}|gh[pousr]_[\w]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY|"
             r"[a-z]:[\\/]users[\\/]|authorization:\s*bearer\s+\S+|AKIA[A-Z0-9]{16}",line):
+            if preview_deletion(removed,line[1:]):
+                removed = ''
+                continue
             raise SystemExit("Review possible sensitive data before upload")
 
 def record(path, label, text):

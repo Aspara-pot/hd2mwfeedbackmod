@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #13
+
+[任务 #13](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/13) · 0.4.178 r2 仅保留五条重音，轻中型爆头与重型普通击杀共用 03/05，重型爆头独用增强 3 dB 的 06/04/07。删除过时预混。
+
+<!-- end 开发记录 #13 -->
+
 ## 开发记录 #12
 
 [任务 #12](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/12) · 0.4.178 WZ1 重甲普通击杀抽取 05/03，重甲爆头抽取 06/04/07 并增强 3 dB，预览同步。

@@ -10,6 +10,17 @@ import task
 
 
 class TaskChecks(unittest.TestCase):
+    def test_preview_deletion(self):
+        prefix = 'local PreviewAssets={'
+        a = '[14]={length=3,duration=0.1,base64="AAAA"},'
+        b = '[15]={length=3,duration=0.1,base64="BBBB"}'
+        old, new = prefix+a+b+'}', prefix+b+'}'
+        self.assertTrue(task.preview_deletion(old,new))
+        self.assertFalse(task.preview_deletion(new,old))
+        self.assertFalse(task.preview_deletion(old,new.replace('BBBB','CCCC')))
+        self.assertFalse(task.preview_deletion(old,new+' extra'))
+        self.assertFalse(task.preview_deletion('',''))
+
     def test_public_text(self):
         for unsafe in ("C:/example","@person","closes #30","line\nbreak"):
             with self.assertRaises(SystemExit):

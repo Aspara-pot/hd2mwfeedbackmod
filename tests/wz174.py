@@ -38,16 +38,16 @@ def check(n, rt, a):
             assert n.probe(a)['xp'] == 720
     step(150)
     sounds = keys()
-    accents = [k for k in sounds if 41 <= k <= 48]
+    accents = [k for k in sounds if k in (43,45)]
     assert sounds.count(40) == sounds.count(49) == 6 and len(accents) == 16, sounds
-    assert all(sorted(part) == list(range(41, 49)) for part in (accents[:8], accents[8:]))
+    assert set(accents)=={43,45}
     assert all(x != y for x, y in zip(accents, accents[1:]))
     n.fresh(a)
     head(50, 1)
     head(51, 44)
-    assert sum(41 <= k <= 48 for k in keys()) == 1
+    assert sum(k in (43,45) for k in keys()) == 1
     head(52, 1)
-    assert sum(41 <= k <= 48 for k in keys()) == 2
+    assert sum(k in (43,45) for k in keys()) == 2
     head(52, 80)
     step(80)
     step(400)
@@ -161,8 +161,15 @@ def check(n, rt, a):
     assert sorted(k for k in keys() if k in (40,49))==[40,49],keys()
     assert len([k for k in keys() if k in (43,45)])==1 and len([k for k in keys() if k>=50])==1,keys()
     click('stop')
+    n.fresh(a)
+    for event in ('headshot','medium_headshot','heavy','medium_headshot','heavy','headshot'):
+        click(event,50)
+    step(150)
+    shared=[v for v in keys() if v not in (40,49)]
+    assert len(shared)==6 and set(shared)=={43,45} and all(x!=y for x,y in zip(shared,shared[1:])),shared
+    click('stop')
     option('headshot_sound_pack',3)
     option('heavy_headshot_sound_pack',2)
     n.fresh(a)
     n.checked(rt)
-    return dict(bodies=6, lfe=6, accents=16, unique_per_round=8,heavy_draws=48)
+    return dict(bodies=6, lfe=6, accents=16, unique_per_round=2,heavy_draws=48)
