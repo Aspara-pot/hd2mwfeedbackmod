@@ -131,7 +131,7 @@ def check(n, rt, a):
     option('heavy_headshot_sound_pack',1)
     option('kill_volume',50)
     for preview in (False,True):
-        for event,pool in [('heavy',{43,45}),('heavy_headshot',{50,51,52})]:
+        for event,pool in [('heavy',{43,45}),('heavy_headshot',{51,52})]:
             draws=[]
             n.fresh(a)
             for i in range(12):
@@ -163,7 +163,7 @@ def check(n, rt, a):
     click('heavy_headshot',20)
     step(150)
     assert sorted(k for k in keys() if k in (40,49))==[40,49],keys()
-    assert len([k for k in keys() if k in (43,45)])==1 and len([k for k in keys() if k>=50])==1,keys()
+    assert len([k for k in keys() if k in (43,45)])==1 and len([k for k in keys() if k in (51,52)])==1,keys()
     click('stop')
     n.fresh(a)
     for event in ('headshot','medium_headshot','heavy','medium_headshot','heavy','headshot'):
@@ -182,7 +182,7 @@ def check(n, rt, a):
             step(150)
             assert sorted(k for k in keys() if k in (40,49))==[40,49] and len(keys())==3,keys()
             for j,k in enumerate(keys(),1):
-                expected=min(level,65.84154299433823)*(1.2 if k==40 else 1.4 if k in (50,51,52) else 1)
+                expected=min(level,65.84154299433823)*(1.2 if k==40 else 1.4 if k in (51,52) else 1)
                 assert abs(mix.vol[start+j]-expected)<1e-5,(event,level,k,mix.vol[start+j])
             click('stop')
     option('kill_volume',50)

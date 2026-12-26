@@ -41,6 +41,16 @@ def run(root,package):
         result.setdefault('mix173', []).append([lang,profile,vm,style,mix173.check(n,rt,a)])
         result.setdefault('wz174', []).append([lang,profile,vm,style,wz174.check(n,rt,a)])
         result.setdefault('decap171', []).append([lang,profile,vm,style,decap171.check(n,rt,a)])
+        # Replay the full menu sequence using the packed, shared preview table.
+        n.fresh(a)
+        t.call(a,'preview',b'markers')
+        step(1100)
+        clips=[int(v['key']) for v in n.sounds(a) if int(v['key'])>=1000]
+        assert clips==[1020,1020,1020,1011,1016,1011,1016,1017,1015],(lang,profile,vm,style,clips)
+        result.setdefault('compact182',[]).append([lang,profile,vm,style,clips])
+        t.call(a,'preview',b'stop')
+        step(2)
+        n.checked(rt)
         print('event matrix',lang,profile,vm,style,flush=True)
         del rt,a
         gc.collect()

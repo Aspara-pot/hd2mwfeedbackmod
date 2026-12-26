@@ -10,8 +10,9 @@ base=n.d.actual_inputs
 def selected(lang,pr,tier,package):
  inp,keys=base(lang,pr,tier,package=package)
  with zipfile.ZipFile(io.BytesIO(f.read(package))) as z:
-  option=json.loads(z.read('manifest.json'))['Options'][-1]['SubOptions'][idx157]
-  name=option['Include'][0]+'/9ba626afa44a3aa3.patch_15'
+  option=json.loads(z.read('manifest.json'))['Options'][0]['SubOptions'][profile_idx]
+  assert pr in option['Include'] and 'SharedData95' in option['Include']
+  name=f.SHARED_MEMBER
   r=layer(z,name);keys=set(keys);keys.update(r);inp=dict(inp);inp['modules']=dict(inp['modules']);inp['modules'][STATIC]=r[sk][0][8:]
  return inp,keys
 n.d.actual_inputs=selected
@@ -32,16 +33,16 @@ n.d.EXTRA=DRAWS+'''cap168=function()
  local out={};for _,v in pairs(capture_nodes)do if v.c[1]>0 then local k=v.name or 'RECT';local id=tostring(v.p[3])..'/'..k;out[id]=(out[id]or 0)+1 end end;return out end,
 '''+n.d.EXTRA
 rows=[]
-for j,(tier,style,idx157) in enumerate(itertools.product(TIERS,[2,1],[0,1])):
- lang='en' if idx157 else 'zh-CN';pr='Original' if idx157 else 'COD20'
- rt,a=n.create(lang,pr,'lua51' if idx157 else 'luajit',style,tier)
+for j,(tier,style,profile_idx) in enumerate(itertools.product(TIERS,[2,1],[0,1])):
+ lang='en' if profile_idx else 'zh-CN';pr='Original' if profile_idx else 'COD20'
+ rt,a=n.create(lang,pr,'lua51' if profile_idx else 'luajit',style,tier)
  def step(k):t.call(a,'advance_dt',k,.01)
  def cap():return t.obj(t.call(a,'cap168'))
  def ap(k,v):t.call(a,'appearance_option',k.encode(),v);step(5)
  def click(k):t.call(a,'preview',k.encode());step(26)
  t.call(a,'option',b'caption_style',style);step(10)
  texts=sorted(set(seq(t.obj(t.call(a,'all_text105')))+['破坏','破壞','NEUTRALIZED','进攻者','進攻者','ATTACKER']))
- data=dict(tier=tier,style=style,flag=idx157,lang=lang,groups=[],icons=[])
+ data=dict(tier=tier,style=style,flag=0,lang=lang,groups=[],icons=[])
  for enabled in (False,True):
   ap('enabled',enabled)
   bad=[];rect=[];samples={}

@@ -1,3 +1,5 @@
+0.4.182 | All resolutions share the same headshot data. Both crosshair options share preview audio. No audio or image re-encoding.
+0.4.181 | WZ1 heavy headshots alternate between 07 and 04 at the same 40% boost. Structure destruction always uses the starburst.
 0.4.180 | WZ1 heavy headshots only: accents 06/04/07 play 40% louder at the original pitch.
 0.4.179 | Matched WZ1 layered headshot loudness to WZ2 and WZ3. Heavy kills using WZ1 share this mix.
 0.4.178 | WZ1 headshot selection on heavy kills uses accents 05/03. Heavy headshots use 06/04/07 at +3 dB. Preview follows the same routing. Light and medium WZ1 headshots share the unboosted heavy kill pool. Removed 01, 02, 08 and obsolete WZ1 premixes.
@@ -15,10 +17,8 @@ DOT and direct hits share the 45 ms interval. Construction and turret breaks sha
 0.4.167 Based on 0.4.166. KillChains colors and preview counter with rolling fade.
 0.4.166 Based on 0.4.165. Shared XP and caption duration slider (1-5 s, default 2.5 s).
 0.4.165 Based on 0.4.157. Shared installation and turret attribution with short blast reordering and separate rewards.
-0.4.157 Choose the orange starburst (default) or blue flag below resolution in the mod manager. White previews show shape only. Saved custom colors take priority.
 0.4.156 Default colors: structure #2FCEFF, turret #8AFF88.
 0.4.155 Updated palette. Light, medium and heavy previews, headshots and turret destruction. Click repeatedly to build a preview streak.
-0.4.154 KillChains: narrow flag and new palette in all three styles. Select Default under KillChains appearance preset to restore the new colors.
 0.4.153 Eye hits follow head rules. Turrets +100 ATTACKER. Structures +200 NEUTRALIZED.
 0.4.152 Count a destroyed War Strider eye or a lethal final eye hit as a headshot.
 0.4.151 Recover delayed Berserker and Shrieker headshots, announce decapitation once without a second kill and count destroyed Factory Strider head bodies.

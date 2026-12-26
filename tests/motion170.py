@@ -10,8 +10,9 @@ base=n.d.actual_inputs
 def selected(lang,pr,tier,package):
  inp,keys=base(lang,pr,tier,package=package)
  with zipfile.ZipFile(io.BytesIO(f.read(package))) as z:
-  option=json.loads(z.read('manifest.json'))['Options'][-1]['SubOptions'][idx157]
-  name=option['Include'][0]+'/9ba626afa44a3aa3.patch_15'
+  option=json.loads(z.read('manifest.json'))['Options'][0]['SubOptions'][profile_idx]
+  assert pr in option['Include'] and 'SharedData95' in option['Include']
+  name=f.SHARED_MEMBER
   r=layer(z,name);keys=set(keys);keys.update(r);inp=dict(inp);inp['modules']=dict(inp['modules']);inp['modules'][STATIC]=r[sk][0][8:]
  return inp,keys
 n.d.actual_inputs=selected
@@ -33,9 +34,9 @@ n.d.EXTRA=DRAWS+'''cap168=function()
 '''+n.d.EXTRA
 
 rows=[]
-for tier,idx157 in itertools.product(TIERS,[0,1]):
- lang='en'if idx157 else 'zh-CN'
- rt,a=n.create(lang,'Original' if idx157 else 'COD20','lua51' if idx157 else 'luajit',1,tier)
+for tier,profile_idx in itertools.product(TIERS,[0,1]):
+ lang='en'if profile_idx else 'zh-CN'
+ rt,a=n.create(lang,'Original' if profile_idx else 'COD20','lua51' if profile_idx else 'luajit',1,tier)
  def step(k):t.call(a,'advance_dt',k,.01)
  def cap():return t.obj(t.call(a,'cap168'))
  def sample(k):

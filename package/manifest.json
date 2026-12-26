@@ -1,7 +1,7 @@
 {
   "Version": 1,
   "Guid": "a8b0ea1b-cc74-5b19-83a1-fb9c0df404d5",
-  "Name": "MW2019 & 2023 Kill Feedback v0.4.180",
+  "Name": "MW2019 & 2023 Kill Feedback v0.4.182",
   "Description": "You can switch between MW2019 and MW2023 feedback and sound effects in the MDL menu. Before launching the game, remember to select the matching resolution in Options.",
   "Options": [
     {
@@ -19,7 +19,8 @@
             "SharedArt60",
             "ArmorIconImages63",
             "Appearance68",
-            "KillChainsGlow"
+            "KillChainsGlow",
+            "SharedData95"
           ]
         },
         {
@@ -31,7 +32,8 @@
             "ImageLayers57",
             "SharedArt60",
             "Appearance68",
-            "KillChainsGlow"
+            "KillChainsGlow",
+            "SharedData95"
           ]
         }
       ]
@@ -87,28 +89,6 @@
           "Description": "Prebaked text bitmaps; other quality pools are excluded.",
           "Include": [
             "Bitmap4K"
-          ]
-        }
-      ]
-    },
-    {
-      "Name": "Structure destruction icon",
-      "Description": "White previews show the shape. Custom colors take priority.",
-      "SubOptions": [
-        {
-          "Name": "Starburst (default)",
-          "Description": "Original orange starburst.",
-          "Image": "structure-star.png",
-          "Include": [
-            "SharedData95"
-          ]
-        },
-        {
-          "Name": "Flag",
-          "Description": "Light blue flag without the shield.",
-          "Image": "structure-flag.png",
-          "Include": [
-            "StructureFlag"
           ]
         }
       ]

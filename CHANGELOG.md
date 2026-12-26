@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #16
+
+[任务 #16](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/16) · 0.4.182 三档分辨率共用爆头数据，两套准星共用试听音频。包含 0.4.181 星芒构筑图标与重甲爆头 07、04 轮换。
+
+<!-- end 开发记录 #16 -->
+
 ## 开发记录 #15
 
 [任务 #15](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/15) · 0.4.180 保持原音调，仅将 WZ1 重型爆头的 06、04、07 重音层振幅提升 40%。

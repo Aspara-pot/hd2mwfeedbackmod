@@ -1,5 +1,11 @@
 # MW 开发经验
 
+## 开发记录 #16
+
+[任务 #16](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/16) · 按资源 ID 和完整字节确认重复数据后移到必选共享层。逐组合核对依赖和音频顺序，保留分辨率专属纹理与配置。
+
+<!-- end 开发记录 #16 -->
+
 ## 开发记录 #15
 
 [任务 #15](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/15) · 通过播放音量调整，不改 PCM。回放检查单项试听与模拟击杀的实际音量，并对照原调试听波形。

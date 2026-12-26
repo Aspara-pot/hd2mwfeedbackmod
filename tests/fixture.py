@@ -32,17 +32,16 @@ API=r"""return {advance_dt=function(n,dt)for i=1,n do update(dt)end end,chain_re
  state=status,advance="""
 # Do not use reset_audio_state: production exposes validation state privately; live proof events are consumed normally.
 def inputs(lang='zh-CN',profile='COD20',tier='1080p',package=None,updated=True,variant='sources',bound=False):
+ DATA='mods/codex/mw_headshot_data_v0497/data'
  p=package;inp,keys=t.inputs(p,profile);inp=dict(inp)
  with zipfile.ZipFile(io.BytesIO(f.read(p)))as zz:
   if SHARED_MEMBER in zz.namelist():
-   pool=t.ar.read_archive(zz.read(SHARED_MEMBER),zz.read(SHARED_MEMBER+'.gpu_resources'));extra={name:pool[t.ar.LUA_TYPE,t.ar.resource_hash(name)][0][8:]for name in(STATIC,ALIASES)}
+   pool=t.ar.read_archive(zz.read(SHARED_MEMBER),zz.read(SHARED_MEMBER+'.gpu_resources'));extra={name:pool[t.ar.LUA_TYPE,t.ar.resource_hash(name)][0][8:]for name in(STATIC,ALIASES,DATA)};keys.update(pool)
  inp['modules']=dict(inp['modules']);inp['modules'].update(extra)
  with zipfile.ZipFile(io.BytesIO(f.read(p)))as z:
   m='Bitmap'+tier+'/9ba626afa44a3aa3.patch_14';pool=t.ar.read_archive(z.read(m),z.read(m+'.gpu_resources'));
   inp['modules']=dict(inp['modules']);inp['modules'][PROFILE]=pool[t.ar.LUA_TYPE,t.ar.resource_hash(PROFILE)][0][8:];keys.update(pool)
- DATA='mods/codex/mw_headshot_data_v0497/data'
- if (t.ar.LUA_TYPE,t.ar.resource_hash(DATA))in pool:
-  inp['modules'][DATA]=pool[t.ar.LUA_TYPE,t.ar.resource_hash(DATA)][0][8:]
+ assert (t.ar.LUA_TYPE,t.ar.resource_hash(DATA)) not in pool
  script=fix_observation(inp['script']).replace(b"option('mask_clarity', 75)",b"assert(not opts.options['cod20_feedback.mask_clarity'])")
  script=script.replace(b"if z >= 700 and z <= 760 then return 'chain' end",b"if (z >= 700 and z <= 760)or(z >= 600 and z <= 640)then return 'chain'end")
  anchor=b"local M = assert(loadstring(source, '@mods/codex/cod20_kill_feedback'))()";assert script.count(anchor)==1;script=script.replace(anchor,MOCK.encode()+b'\n'+anchor)

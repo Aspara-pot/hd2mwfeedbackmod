@@ -1,7 +1,7 @@
 {
   "Version": 1,
   "Guid": "a8b0ea1b-cc74-5b19-83a1-fb9c0df404d5",
-  "Name": "MW2019 & 2023 击杀反馈 v0.4.180",
+  "Name": "MW2019 & 2023 击杀反馈 v0.4.182",
   "Description": "可在MDL菜单中更换MW2019和2023的反馈和音效，启动游戏前记得在选项中勾选对应的分辨率",
   "Options": [
     {
@@ -19,7 +19,8 @@
             "SharedArt60",
             "ArmorIconImages63",
             "Appearance68",
-            "KillChainsGlow"
+            "KillChainsGlow",
+            "SharedData95"
           ]
         },
         {
@@ -31,7 +32,8 @@
             "ImageLayers57",
             "SharedArt60",
             "Appearance68",
-            "KillChainsGlow"
+            "KillChainsGlow",
+            "SharedData95"
           ]
         }
       ]
@@ -87,28 +89,6 @@
           "Description": "预烘焙文字位图；另外两档资源不进入加载范围。",
           "Include": [
             "Bitmap4K"
-          ]
-        }
-      ]
-    },
-    {
-      "Name": "构筑破坏图标",
-      "Description": "白色预览仅展示形状，已保存的自定义颜色优先。",
-      "SubOptions": [
-        {
-          "Name": "星芒（默认）",
-          "Description": "原版橙色星芒。",
-          "Image": "structure-star.png",
-          "Include": [
-            "SharedData95"
-          ]
-        },
-        {
-          "Name": "旗帜",
-          "Description": "浅蓝色旗帜，无底板和外框。",
-          "Image": "structure-flag.png",
-          "Include": [
-            "StructureFlag"
           ]
         }
       ]

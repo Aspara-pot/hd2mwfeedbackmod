@@ -127,13 +127,15 @@ def inspect(lang,raw):
         combos=0
         for selection in itertools.product(*(x['SubOptions'] for x in man['Options'])):
             groups=set.union(*(set(s['Include']) for s in selection))
+            assert "SharedData95" in groups and "StructureFlag" not in groups
+            assert sum(0xef3f5e6a973bbde0 in lua_by_group[g] for g in groups)==1
             available=set.union(*(lua_by_group[g] for g in groups))
             assert set.union(*(calls[g] for g in groups))<=available
             for mod in ['mw_bitmap_profile_r20','cod20_appearance_menu_v069']:
                 assert ar.resource_hash('mods/codex/'+mod) in available
             assert (ar.resource_hash('mods/codex/mw_cod16_counter_v0479/data') in available)==('COD16Counter' in groups)
             combos+=1
-        assert (combos,count,nr)==(36,37384,16)
+        assert (combos,count,nr)==(18,37376,12)
     if not args.development:assert sha(raw)==cfg['sha256'],sha(raw)
     return dict(lang=lang,zip=info(package(lang),raw),exact=sha(raw)==cfg['sha256'],resources=count,modules=nr,combinations=combos)
 def rebuild(lang):
