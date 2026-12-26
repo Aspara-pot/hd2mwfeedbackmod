@@ -36,36 +36,79 @@ def check(n, rt, a):
         assert all(not mix.halted[j] for j in ids[-3:])
         if i == 7:
             assert n.probe(a)['xp'] == 720
+    step(150)
     sounds = keys()
-    accents = [k for k in sounds if k != 40]
-    assert sounds.count(40) == 6 and len(accents) == 16, sounds
+    accents = [k for k in sounds if 41 <= k <= 48]
+    assert sounds.count(40) == sounds.count(49) == 6 and len(accents) == 16, sounds
     assert all(sorted(part) == list(range(41, 49)) for part in (accents[:8], accents[8:]))
     assert all(x != y for x, y in zip(accents, accents[1:]))
     n.fresh(a)
     head(50, 1)
     head(51, 44)
-    assert len(keys()) == 2
+    assert sum(41 <= k <= 48 for k in keys()) == 1
     head(52, 1)
-    assert len(keys()) == 3
+    assert sum(41 <= k <= 48 for k in keys()) == 2
     head(52, 80)
+    step(80)
     step(400)
-    assert len(keys()) == 3
+    assert len(keys()) == 4
     n.fresh(a)
     for i in range(6):
         t.call(a, 'mix_event', b'head', 100+i)
     step(10)
+    step(150)
     step(400)
-    assert len(keys()) == 2
+    assert len(keys()) == 3
     n.fresh(a)
     mix.fail = True
     head(300, 1)
+    step(150)
     mix.fail = False
     step(500)
     assert not keys()
     n.fresh(a)
     for key in ('headshot','medium_headshot','heavy_headshot'):
         click(key)
-    assert keys()[0] == 40 and len(keys()) == 4 and len(set(keys())) == 4, keys()
+    step(150)
+    assert 40 in keys() and 49 in keys() and len(keys()) == len(set(keys())) == 5, keys()
+    click('stop')
+    # Deterministic independent offsets for both delay extremes.
+    rt.execute(b'''
+    original_random=math.random
+    offsets={149,0,60,100,100,110,110,120}
+    math.random=function(lo,hi)
+      if hi==149 then assert(lo==0);return table.remove(offsets,1)end
+      return original_random(lo)
+    end
+    ''')
+    n.fresh(a)
+    head(500,1)
+    assert 49 in keys() and 40 not in keys()
+    step(148)
+    assert 40 not in keys()
+    step(1)
+    assert keys().count(40)==1
+    n.fresh(a)
+    click('heavy_headshot',1)
+    assert len(keys())==1
+    step(60)
+    assert keys()[-1]==40 and 49 not in keys()
+    step(40)
+    assert keys()[-1]==49
+    click('stop')
+    n.fresh(a)
+    click('headshot',1)
+    click('stop',1)
+    step(120)
+    assert len(keys())==1
+    n.fresh(a)
+    head(501,1)
+    option('kill_sound',False)
+    step(130)
+    assert len(keys())==1
+    option('kill_sound',True)
+    rt.execute(b'assert(#offsets==0);math.random=original_random')
+
     click('stop')
     for key,field,choices in (
         ('headshot','headshot_sound_pack',[(2,15),(3,16),(4,11),(5,12),(6,13),(7,None)]),
@@ -88,4 +131,4 @@ def check(n, rt, a):
     option('heavy_headshot_sound_pack',2)
     n.fresh(a)
     n.checked(rt)
-    return dict(bodies=6, accents=16, unique_per_round=8)
+    return dict(bodies=6, lfe=6, accents=16, unique_per_round=8)

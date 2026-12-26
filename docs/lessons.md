@@ -1,5 +1,11 @@
 # MW 开发经验
 
+## 开发记录 #8
+
+[任务 #8](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/8) · 旧版八段试听受同步高增益主体遮盖。核对射手与受害者分支及低频引用，验证零与 149 毫秒边界、独立限频和停止预览清理。
+
+<!-- end 开发记录 #8 -->
+
 ## 开发记录 #7
 
 [任务 #7](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/7) · 普通重型击杀也使用原爆头素材。按事件和选项分流，重音独立限频，每轮随机无放回，跨轮避开上一条。回放核对连杀、预览与静音。

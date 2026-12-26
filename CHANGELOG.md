@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #8
+
+[任务 #8](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/8) · 0.4.175 战区一爆头恢复射手侧冲击、提示和低频三层，按音效别名使用原增益、音高和独立随机偏移。
+
+<!-- end 开发记录 #8 -->
+
 ## 开发记录 #7
 
 [任务 #7](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/7) · 0.4.174 为战区一爆头加入独立主体与八种随机重音，保留其他击杀声音与默认选项。
