@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #18
+
+[任务 #18](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/18) · 0.4.184 修复穿刺虫、蟑龙、两种工厂行者和两种喷射旅浩克头部证据晚到时的爆头漏报，并保留 Vox Engine 单独上报的本地头部伤害。
+
+<!-- end 开发记录 #18 -->
+
 ## 开发记录 #17
 
 [任务 #17](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/17) · 0.4.183 修复重型 head 和 eye 击杀在统计先到、同帧确认或仅收到部位伤害时漏报爆头字幕、图标和音效的问题。

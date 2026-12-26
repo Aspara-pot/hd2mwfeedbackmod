@@ -138,3 +138,130 @@ def weak183(n, rt, a):
     rt.globals().HD2Data.zones = old
     n.checked(rt)
     return rows
+
+
+def impaler184(n, rt, a):
+    t = n.t
+    old = rt.globals().HD2Data.zones
+    rows = []
+    for mode in ('direct', 'zone', 'snapshot', 'late', 'mirror', 'reverse', 'healthy',
+                 'wrong', 'peer', 'corpse', 'timeout', 'tentacle', 'live', 'other', 'cached'):
+        before = n.fresh(a)
+        h = '672F7DA17F3BA34A' if mode == 'tentacle' else 'DCF8E74212FBEE3B'
+        rt.execute(b"""
+            local mode=...
+            local calls=0
+            HD2Data.zones=function(id)
+                if id~=951 then return nil,'unavailable' end
+                calls=calls+1
+                if mode=='cached' or (calls>=3 and mode~='timeout' and mode~='late') then
+                    return {{index=0,hash=mode=='wrong' and 2948928094 or 2354409673,
+                             health=mode=='healthy' and 1250 or 0,max=1250,destroyed=mode~='healthy'}}
+                end
+            end
+        """, mode.encode())
+        z = dict(hash=2354409673, index=0, before=1250, after=0, max=1250, damage=1250, destroyed=True)
+        ev = n.entity(h, 951, zones=[z], damage=1250, health=0)
+        if mode in ('direct', 'zone', 'live'):
+            n.fire(rt, a, 'entity_zone_damaged' if mode == 'zone' else 'entity_damaged', ev)
+        death = n.entity(h, 951, local_killer=True, killer_peer='other' if mode == 'peer' else 'local-peer',
+                         observed='corpse' if mode == 'corpse' else 'dead_state', position=dict(x=40, y=0, z=0))
+        if mode == 'other':
+            n.stat(a)
+        if mode == 'reverse':
+            n.fire(rt, a, 'entity_killed', death)
+        if mode != 'live':
+            n.fire(rt, a, 'entity_died', death)
+        if mode == 'mirror':
+            n.fire(rt, a, 'entity_killed', death)
+        if mode == 'late':
+            t.call(a, 'advance_dt', 1, .01)
+            n.fire(rt, a, 'entity_damaged', ev)
+        t.call(a, 'advance_dt', 15 if mode == 'other' else 65, .01)
+        s = n.probe(a)
+        head = mode in ('direct', 'zone', 'snapshot', 'late', 'mirror', 'reverse', 'other')
+        kill = mode not in ('peer', 'tentacle', 'live')
+        art = t.call(a, 'art183')
+        keys = [v['key'] for v in n.sounds(a) if v['role'] == 'kill']
+        assert s['kills']-before == s['chain']['total'] == int(kill), (mode, s['xp'])
+        assert s['xp'] == 200*kill + 100*head and ('HEADSHOT' in n.tags(a)) == head, (mode, s['xp'])
+        assert art == (b'heavy' if head else b'heavy_skull' if kill else None), (mode, art)
+        assert (keys == ['15'] if head else '15' not in keys and bool(keys) == kill), (mode, keys)
+        if mode == 'other':
+            n.dead(rt, a, '1A7FCDFF98C664B0', 952, False)
+            t.call(a, 'advance_dt', 10, .01)
+            assert n.probe(a)['chain']['total'] == 2
+        rows.append([mode, s['xp'], art.decode() if art else None, keys])
+    rt.globals().HD2Data.zones = old
+    n.checked(rt)
+    return rows
+
+
+def heavy184(n, rt, a):
+    t = n.t
+    old = rt.globals().HD2Data.zones
+    rows = []
+    targets = [
+        ('1A7FCDFF98C664B0', 2354409673),
+        ('6B202392F4AB605E', 2354409673),
+        ('3AFF5FD7D5450B99', 2354409673),
+        ('A05BD1EC67B3AC4C', 2354409673),
+        ('9E2E17F2CCCCAFDD', 2354409673),
+        ('960B48A421A3FAAA', 2354409673),
+        ('0AB7B92B131C228C', 2354409673),
+        ('EF04CB84D097A497', 2354409673),
+        ('EF570293245A17C2', 2948928094),
+        ('1E66EE1F6F7FD00E', 2354409673),
+        ('3E0537D606438FEA', 2354409673),
+        ('96BA14C9EBB49CE1', 2354409673),
+        ('D37E8D120D2836E3', 3823307762),
+        ('30F2DEE2333F227A', 3823307762),
+        ('1897BDD32105D2DC', 2354409673),
+        ('6DAB2EADF5D8B692', 2354409673),
+        ('E44EC9F9B3FE1D2A', 2354409673),
+        ('32CDEADA234FB8DF', 2354409673),
+        ('965EAE5A51ACDD4A', 2948928094),
+        ('D63FCBFF0851B7AF', 2948928094),
+        ('137988CEA16458F7', 2354409673),
+        ('BC242702FB46B7E7', 2354409673),
+    ]
+    for h, zone in targets:
+        vox = h == 'BC242702FB46B7E7'
+        factory = zone == 3823307762
+        for mode in ('direct', 'zone', 'body', 'snapshot', 'late', 'wrong', 'partial', 'peer'):
+            before = n.fresh(a)
+            rt.execute(b"""
+                local m,h=...
+                local calls=0
+                HD2Data.zones=function(id)
+                    calls=calls+1
+                    if m=='snapshot' and calls>=2 then return {{hash=h,health=0,max=100,destroyed=true}} end
+                    if m=='wrong' and calls>=2 then return {{hash=123,health=0,max=100,destroyed=true}} end
+                end
+            """, mode.encode(), zone)
+            after = 50 if mode == 'partial' or vox else 0
+            z = dict(hash=zone, index=24 if vox else 0, before=100, after=after, max=100,
+                     damage=100-after, destroyed=not after)
+            ev = n.entity(h, 951, zones=[z], damage=100-after, health=after,
+                          attacker_peer='other' if mode == 'peer' else 'local-peer')
+            if mode in ('direct', 'zone', 'partial', 'peer'):
+                n.fire(rt, a, 'entity_damaged' if mode == 'direct' else 'entity_zone_damaged', ev)
+            n.dead(rt, a, h, 951)
+            if mode == 'late':
+                t.call(a, 'advance_dt', 1, .01)
+                n.fire(rt, a, 'entity_damaged', ev)
+            t.call(a, 'advance_dt', 65, .01)
+            s = n.probe(a)
+            head = (mode in ('direct', 'zone') or (mode == 'partial' and not factory)
+                    or (mode in ('snapshot', 'late') and not vox))
+            art = t.call(a, 'art183')
+            keys = [v['key'] for v in n.sounds(a) if v['role'] == 'kill']
+            xp = (150 if h == '960B48A421A3FAAA' else 200) + 100*head
+            assert s['kills']-before == s['chain']['total'] == 1, (h, mode, s['xp'])
+            assert s['xp'] == xp and ('HEADSHOT' in n.tags(a)) == head, (h, mode, s['xp'], xp)
+            assert art == (b'heavy' if head else b'heavy_skull'), (h, mode, art)
+            assert (keys == ['15'] if head else '15' not in keys and bool(keys)), (h, mode, keys)
+            rows.append([h, mode, s['xp'], art.decode(), keys])
+    rt.globals().HD2Data.zones = old
+    n.checked(rt)
+    return rows
