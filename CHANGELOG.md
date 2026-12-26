@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #22
+
+[任务 #22](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/22) · 0.4.187 仅 WZ1 重甲爆头 04、07 重音升高三个半音，保留 40% 音量加强。
+
+<!-- end 开发记录 #22 -->
+
 ## 开发记录 #21
 
 [任务 #21](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/21) · 0.4.186 移除巢穴守卫及光能族轻中型碎甲反馈，支持蹂躏者两种独立盾牌的破坏反馈。

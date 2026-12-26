@@ -1,3 +1,4 @@
+0.4.187 | Raise both WZ1 heavy headshot accents by three semitones. Keep the existing gain.
 0.4.186 | Exclude Hive Guards and light/medium Illuminate from armor breaks. Add Devastator shield destruction.
 0.4.185 | Preserve confirmed armor breaks across rapid hits and expand verified plate coverage.
 0.4.184 | Recover delayed fatal head evidence for Impalers, Dragonroaches, both Factory Striders and both Jet Brigade Hulks. Preserve local Vox Engine head damage from zone-only events. DOT markers and sound share a 214 ms interval, reducing the marker rate by 30%.

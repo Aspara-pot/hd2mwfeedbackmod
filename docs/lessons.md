@@ -1,5 +1,11 @@
 # MW 开发经验
 
+## 开发记录 #22
+
+[任务 #22](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/22) · 对重甲专用素材离线重采样，保持双声道与原均方根电平，核对主体、低频、轻中甲重音及随机播放池不变。
+
+<!-- end 开发记录 #22 -->
+
 ## 开发记录 #21
 
 [任务 #21](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/21) · 独立盾牌只有一个部位，Hub 可能仅上报死亡。用精确盾牌身份、本地归属和破坏证据去重，核验不计击杀、手臂和未破盾不触发，保留巢穴守卫普通命中与击杀。
