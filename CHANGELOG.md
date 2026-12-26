@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #20
+
+[任务 #20](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/20) · 0.4.185 保留未显示的碎甲反馈，补充穿刺虫等单位的可破坏装甲与受限的缺哈希识别。
+
+<!-- end 开发记录 #20 -->
+
 ## 开发记录 #19
 
 [任务 #19](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/19) · 0.4.184 DOT 命中十字和音效统一约 214 毫秒间隔，十字频率降低 30%，限频期间不再单独发声。

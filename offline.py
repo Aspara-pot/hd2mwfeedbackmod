@@ -42,6 +42,7 @@ def run(root,package):
         result.setdefault('wz174', []).append([lang,profile,vm,style,wz174.check(n,rt,a)])
         result.setdefault('decap171', []).append([lang,profile,vm,style,decap171.check(n,rt,a)])
         result.setdefault('weak183', []).append([lang,profile,vm,style,decap171.weak183(n,rt,a)])
+        result.setdefault('armor185', []).append([lang,profile,vm,style,decap171.armor185(n,rt,a,profile)])
         result.setdefault('impaler184', []).append([lang,profile,vm,style,decap171.impaler184(n,rt,a)])
         result.setdefault('heavy184', []).append([lang,profile,vm,style,decap171.heavy184(n,rt,a)])
         result.setdefault('cadence184', []).append([lang,profile,vm,style,mix173.cadence184(n,rt,a,profile)])

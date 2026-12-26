@@ -1,3 +1,4 @@
+0.4.185 | Preserve confirmed armor breaks across rapid hits and expand verified plate coverage.
 0.4.184 | Recover delayed fatal head evidence for Impalers, Dragonroaches, both Factory Striders and both Jet Brigade Hulks. Preserve local Vox Engine head damage from zone-only events. DOT markers and sound share a 214 ms interval, reducing the marker rate by 30%.
 0.4.183 | Heavy head and eye kills now check delayed zone evidence before choosing the caption, icon and sound.
 0.4.182 | All resolutions share the same headshot data. Both crosshair options share preview audio. No audio or image re-encoding.
