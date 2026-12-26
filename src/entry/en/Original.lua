@@ -2018,11 +2018,11 @@ return function(S,Data,TempScope,Reporter,Theme)
   local source=meshes[v[1]].image
   variant_images[key]={name='mods/codex/mw_kc_v04107/'..key,texture=source.name,width=source.width,height=source.height,ox=source.ox,oy=source.oy}
  end
- -- Stock and custom masks share B black backing and A foreground.
+ -- Stock and custom masks share B gray shadow and A foreground.
  do
   local function tint(image,key)
    local c=kc154[key]
-   image.vectors={{0,0,0,0},{0,0,0,0},{1,0,0,0},{1,c[1]/255,c[2]/255,c[3]/255}}
+   image.vectors={{0,0,0,0},{0,0,0,0},{1,49/255,49/255,49/255},{1,c[1]/255,c[2]/255,c[3]/255}}
   end
   for key,c in pairs(kc154)do tint(meshes[key].image,key);colors[key]=c end
   for key,item in pairs(variant_images)do tint(item,variants[key][2])end
@@ -2055,9 +2055,9 @@ return function(S,Data,TempScope,Reporter,Theme)
   for kind,image in pairs(images or{})do
    local v=glow_defaults[kind]and image.vectors and image.vectors[1]
    if v and not image.skill_shadow and image.name=='mods/codex/cod20_appearance_v069/fill_'..kind then
-    -- R edge and near glow, G broad glow, B untinted shadow, A foreground.
+    -- R edge and near glow, G broad glow, B gray shadow, A foreground.
     local c=image.vectors
-    image.vectors={{v[1]+c[2][1]*.45,v[2],v[3],v[4]},c[3],{1,0,0,0},c[4]}
+    image.vectors={{v[1]+c[2][1]*.45,v[2],v[3],v[4]},c[3],{1,49/255,49/255,49/255},c[4]}
     image.skill_shadow=true
    end
    if v then image.glow_color=pale_glow(v[2]*255,v[3]*255,v[4]*255)end
@@ -9135,7 +9135,7 @@ local KEY='__COD20_KILL_FEEDBACK_R01'
 if rawget(_G,KEY)then return rawget(_G,KEY)end
 local sr=rawget(_G,'stingray');local loader=rawget(_G,'CowboyBingusModLoader')or{};local previous=update;local previous_shutdown=shutdown
 if type(previous)~='function'then previous=function()end end
-local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.176',bitmap_preset=BitmapProfile.label,dev_revision='0.4.176',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
+local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.177',bitmap_preset=BitmapProfile.label,dev_revision='0.4.177',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
 if type(sr)~='table'then
  -- Dependencies are not ready yet. Never commit a permanently inactive singleton:
  -- a later load, once the loader and update chain exist, initializes normally.

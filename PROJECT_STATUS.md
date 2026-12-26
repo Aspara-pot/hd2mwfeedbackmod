@@ -1,5 +1,15 @@
 # MW 开发交接
 
+## 开发记录 #10
+
+[任务 #10](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/10) · 0.4.177 Killchains 默认与染色图标采用 B 方案，左上来光、灰色柔边、零偏移。
+
+后续与验证边界　实机复核明暗场景中的图标对比度。
+
+构建结果见任务页。
+
+<!-- end 开发记录 #10 -->
+
 ## 开发记录 #9
 
 [任务 #9](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/9) · 0.4.176 计数字幕原行重播，移除白芯彩边并统一连杀图标阴影，补齐已确认本地死亡与延迟统计匹配。

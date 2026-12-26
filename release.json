@@ -1,14 +1,14 @@
 {
-  "version": "0.4.176",
+  "version": "0.4.177",
   "loader": "MDL",
   "packages": {
-    "en": "618c09e2bd54d0f9a908d21a27ebf3f8aa923d3c3576964474c25f601da01012",
-    "zh-CN": "e1e7668d8dfee15a5fe9614e59af20cc64260d6165273e9908a5a89f41142087"
+    "en": "fb38bd537e6dd60b6576ac7dbde6607a61ef1ae9fbfcb5b225e09df9b0d70e07",
+    "zh-CN": "2f43e7541e23ead748c6d2c76686970af58f330b83a2d53ed41d4e2801ee3093"
   },
   "locks": {
     "guard.py": "5a999dca6d3766203d058608fd871f9ef2fcd118ee78893bdac7a0e82a5b551c",
-    "baseline.json": "f8e4ac1ae15119da1125462940ab6961267732f04e2c320af34801b1a61d24a1",
-    "layout.json": "171e287d6770d8f3ddc57c93c6761f1c21adbb6a18a5ce315e7acdb4db0fac1a",
+    "baseline.json": "abaad8217aab89976be471895696a9d43bdd1f47f9aa6f1fe9cc627704779816",
+    "layout.json": "882d911aac8252600823957e93fc76f884bc5a900e3f8efe3004990f896f798c",
     "tools.lock.json": "2074f5a5d40c843bef425708d77fbad37bbca7bc05be9ea35d4c31bce140b62c"
   }
 }

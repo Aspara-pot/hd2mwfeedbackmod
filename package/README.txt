@@ -1,3 +1,4 @@
+0.4.177 | Killchains icons use softer gray shadows with upper-left lighting and zero offset.
 0.4.176 Replay the active caption on count changes. Unified soft KillChains shadows, shared masks and retired white-core style. Recover typed feedback for verified deaths and delayed credit.
 0.4.175 WZ1 shooter headshot. Eight impacts with a separately timed alert and low-frequency layer. Restored dry alias gain, pitch and random offsets. MW intervals remain 120/45 ms.
 0.4.174 WZ1 Headshot only. Dedicated body and eight shuffled accents. Accents have a separate 45 ms interval and up to three voices. Select WZ1 Headshot for light/medium or heavy enemies. Defaults unchanged.
