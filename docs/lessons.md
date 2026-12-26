@@ -1,5 +1,11 @@
 # MW 开发经验
 
+## 开发记录 #19
+
+[任务 #19](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/19) · 以原 150 毫秒除以 0.70 计算新间隔。连续伤害回放逐帧核对标记与音频请求，分开验证原生准星入口和直接命中。
+
+<!-- end 开发记录 #19 -->
+
 ## 开发记录 #18
 
 [任务 #18](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/18) · 穿刺虫本体由本地死亡归属直接确认，复用短时部位复查但不消费个人统计。飞行分类、特殊致死部位及未解析身份要分别回放。Vox Engine 头部非致死，不从归零快照推断爆头。

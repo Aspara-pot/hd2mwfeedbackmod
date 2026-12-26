@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #19
+
+[任务 #19](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/19) · 0.4.184 DOT 命中十字和音效统一约 214 毫秒间隔，十字频率降低 30%，限频期间不再单独发声。
+
+<!-- end 开发记录 #19 -->
+
 ## 开发记录 #18
 
 [任务 #18](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/18) · 0.4.184 修复穿刺虫、蟑龙、两种工厂行者和两种喷射旅浩克头部证据晚到时的爆头漏报，并保留 Vox Engine 单独上报的本地头部伤害。

@@ -44,6 +44,7 @@ def run(root,package):
         result.setdefault('weak183', []).append([lang,profile,vm,style,decap171.weak183(n,rt,a)])
         result.setdefault('impaler184', []).append([lang,profile,vm,style,decap171.impaler184(n,rt,a)])
         result.setdefault('heavy184', []).append([lang,profile,vm,style,decap171.heavy184(n,rt,a)])
+        result.setdefault('cadence184', []).append([lang,profile,vm,style,mix173.cadence184(n,rt,a,profile)])
         # Replay the full menu sequence using the packed, shared preview table.
         n.fresh(a)
         t.call(a,'preview',b'markers')

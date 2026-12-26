@@ -5953,7 +5953,6 @@ function G.take_damage_hit(s,now,c)
   if not c.enabled then G.reset(s);return false end
   if s.head_due or s.decap_due then prune_hits(s,now)end
   if s.slot_count==0 then return false end
-  local dotAudio=false
   local dot_ready=now+1e-9>=(s.next_dot_hit or 0)
   local found,heavy,audible,direct,broken=false,false,false,false,false
   -- Expire, select and consume in one bounded pass. DOT suppression drops stale cues.
@@ -5963,12 +5962,15 @@ function G.take_damage_hit(s,now,c)
    elseif not v.shown and now>=v.due then
     if(v.direct and now>=s.next_damage_hit)or(not v.direct and(v.armor_break or dot_ready))then
      v.shown=true;found=true;heavy=heavy or v.heavy;audible=audible or v.audible;direct=direct or v.direct;broken=broken or v.armor_break
-    elseif not v.direct then dotAudio=dotAudio or v.audible;v.shown=true;s.dot_suppressed=s.dot_suppressed+1 end
+    elseif not v.direct then v.shown=true;s.dot_suppressed=s.dot_suppressed+1 end
    end
   end
-  if not found then return false,nil,nil,nil,nil,dotAudio end
+  if not found then return false end
   if direct then s.next_damage_hit=now+G.damage_interval
-  elseif not broken then s.next_dot_hit=now+.15 end
+  elseif not broken then
+   -- One gate for both DOT marker and audio. Keep 70% of the former marker rate.
+   s.next_dot_hit=now+.15/.70
+  end
   s.damage_feedback=s.damage_feedback+1;return true,heavy,audible,direct,broken
  end
  -- A treatment hit has no damage certificate and must never consume enemy damage proof.
@@ -9889,13 +9891,9 @@ function M.tick(dt)
  end
  disabled_reset=false
  -- Core.tick advances this frame clock below; test proof deadlines at the same frame time.
- local damage_ready,damage_heavy,damage_audible,damage_direct,damage_broken,dotAudio
+ local damage_ready,damage_heavy,damage_audible,damage_direct,damage_broken
  if V.slot_count~=0 or V.head_due or V.decap_due then
-  damage_ready,damage_heavy,damage_audible,damage_direct,damage_broken,dotAudio=HitValidation.take_damage_hit(V,S.now+dt,c)
- end
- if dotAudio then
-  end_preview('live_damage')
-  Core.hit(S,damage_hit_event,c,true,false)
+  damage_ready,damage_heavy,damage_audible,damage_direct,damage_broken=HitValidation.take_damage_hit(V,S.now+dt,c)
  end
  if damage_ready then
   end_preview('live_damage')

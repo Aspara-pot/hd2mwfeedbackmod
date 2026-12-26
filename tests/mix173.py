@@ -1,5 +1,23 @@
 """Verify frame arbitration and simulated MDL handle updates in packed Lua."""
-API = """mix_event=function(kind,i)
+API = """dotstream=function(frames,hz,direct)
+ local hs=M.hit_style and M.hit_style.state[M.hit_style.active] or M.hit_state
+ local visual,sound,accepted={},{},{}
+ local function sample(i)
+  local v=hs.metrics.hits or 0
+  local count=#audio_events
+  local acceptedBefore=M.hit_validation.damage_feedback
+  local id=99000+(i%12)
+  h.fire('entity_damaged',{entity_id=id,enemy=true,local_attacker=true,attacker_peer='local-peer',health=100,damage=10,type='8FF0A839830A7692',semantic_id='enemy/v1/terminids/scavenger_base',mission=epoch})
+  if direct then h.fire('player_hit',{local_player=true,hits=1,mission=epoch})end
+  update(1/hz)
+  if M.hit_validation.damage_feedback>acceptedBefore then accepted[#accepted+1]=i end
+  if (hs.metrics.hits or 0)>v then visual[#visual+1]=i end
+  for j=count+1,#audio_events do if audio_events[j].role=='dot'then sound[#sound+1]=i end end
+ end
+ for i=1,frames do sample(i)end
+ return {accepted=accepted,visual=visual,sound=sound}
+end,
+mix_event=function(kind,i)
  local core=M.caption_runtime.cores[M.caption_runtime.active]
  local c=M.effective_config
  if kind=='hit' or kind=='dot' then core.hit(M.state,{local_player=true,hits=1},c,kind=='dot',false)
@@ -174,3 +192,24 @@ def check(n, rt, a):
     n.fresh(a)
     n.checked(rt)
     return 'ok'
+
+
+def cadence184(n, rt, a, profile):
+    t = n.t
+    rows = []
+    for hz in (60, 140):
+        for direct in (False, True):
+            n.fresh(a)
+            stream = t.obj(t.call(a, 'dotstream', hz*3, hz, direct))
+            visual, sound = n.seq(stream['visual']), n.seq(stream['sound'])
+            keys = [v['key'] for v in n.sounds(a)]
+            if direct:
+                assert not sound and len(keys) == 60 and '23' not in keys, (hz, keys)
+            else:
+                assert visual == (sound if profile == 'COD20' else [])
+                assert n.seq(stream['accepted']) == sound and len(sound) == 14 and keys == ['23']*14, (hz, visual, sound, keys)
+                assert all(b-a == (13 if hz == 60 else 30) for a, b in zip(sound, sound[1:]))
+            rows.append([hz, direct, len(visual), len(keys), sound])
+    n.fresh(a)
+    n.checked(rt)
+    return rows
