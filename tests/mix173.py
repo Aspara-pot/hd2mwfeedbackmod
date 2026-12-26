@@ -4,7 +4,7 @@ API = """mix_event=function(kind,i)
  local c=M.effective_config
  if kind=='hit' or kind=='dot' then core.hit(M.state,{local_player=true,hits=1},c,kind=='dot',false)
  elseif kind=='armor' then core.armor_break(M.state,c)
- else core.kill(M.state,{type='8FF0A839830A7692',mission='test',entity_id=800000+i,local_killer=true,bf4_headshot=kind=='head'},c) end
+ else core.kill(M.state,{type=(kind=='heavy' or kind=='heavy_headshot') and '1A7FCDFF98C664B0' or '8FF0A839830A7692',mission='test',entity_id=800000+i,local_killer=true,bf4_headshot=kind=='head' or kind=='heavy_headshot'},c) end
 end,
 """
 
@@ -135,7 +135,7 @@ def check(n, rt, a):
     for key in ('standard','medium','heavy','headshot','medium_headshot','heavy_headshot','construction','turret'):
         click(key)
     step(170)
-    assert keys()==['11','12'],keys()
+    assert keys() in (['11','43','12'],['11','45','12']),keys()
     stop()
     for _ in range(6):
         click('construction')

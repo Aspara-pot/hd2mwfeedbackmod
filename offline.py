@@ -28,7 +28,8 @@ def run(root,package):
             step(72);s=n.probe(a)
             expected=int(mode not in ('teammate','missing'))
             obs=[s['kills']-before,s['xp'],len(n.sounds(a)),chain(),len(s['tags'])]
-            assert obs==[expected,200*expected,expected,expected,2*expected],(lang,profile,vm,style,mode,obs)
+            assert obs==[expected,200*expected,3*expected,expected,2*expected],(lang,profile,vm,style,mode,obs)
+            if expected:assert sorted(int(v['key']) for v in n.sounds(a)) in ([40,43,49],[40,45,49])
             result['events'].append([lang,profile,vm,style,mode,obs])
         n.fresh(a)
         if profile=='COD20':hits=t.obj(t.call(a,'state106'))['hit']['hits']

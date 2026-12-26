@@ -1,5 +1,11 @@
 # MW 开发经验
 
+## 开发记录 #12
+
+[任务 #12](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/12) · 相同菜单名称按事件分流，重型普通击杀使用分层主体与独立重音池。重甲爆头独立增益副本避免影响轻中型。回放核对三层请求和随机轮换。
+
+<!-- end 开发记录 #12 -->
+
 ## 开发记录 #11
 
 [任务 #11](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/11) · 图标近远泛光与入场光条分开处理。按透明区权重平滑 RG，逐级核对 BA 不变，同时检查轮廓外的渐变和亮度。

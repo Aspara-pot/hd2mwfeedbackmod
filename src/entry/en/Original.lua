@@ -3415,8 +3415,8 @@ return function(R)
   if number==24 then
    s.construction_pending=1;return true
   end
-  if (number==107 and c.headshot_sound_pack==1)or(number==108 and c.heavy_headshot_sound_pack==1)then
-   s.wzImpact=number
+  if (number==107 and c.headshot_sound_pack==1)or(number==108 and c.heavy_headshot_sound_pack==1)or(number==8 and c.heavy_sound_pack==2)then
+   if number~=8 or not s.wzImpact then s.wzImpact=number end
   end
   -- Only this frame competes. No suppressed sound is replayed later.
   local prev=s.sound_queue[1]
@@ -3605,7 +3605,7 @@ return function(R)
   local accent=s.wzImpact
   if accent then
    s.wzImpact=nil
-   if M.sound_enabled(accent,c)and ((accent==107 and c.headshot_sound_pack==1)or(accent==108 and c.heavy_headshot_sound_pack==1))then
+   if M.sound_enabled(accent,c)and ((accent==107 and c.headshot_sound_pack==1)or(accent==108 and c.heavy_headshot_sound_pack==1)or(accent==8 and c.heavy_sound_pack==2))then
     play(accent,c.kill_volume,'impact',1)
    end
   end
@@ -3939,7 +3939,10 @@ return function(assets)
  end
  -- Reserve three of the existing six kill voices for impacts. API 2 can
  -- retire an individual tail without touching the foreground kill or duck.
- local impacts,bag={},{}
+ local impacts,bags={},{}
+ local pools={[8]={45,43},[108]={50,51,52},[107]={41,42,43,44,45,46,47,48}}
+ -- Boosted copies are the same takes as 06, 04 and 07 for repeat avoidance.
+ local originalTake={[50]=46,[51]=44,[52]=47}
  local lastAccent,nextAccent=nil,0
  local function clearImpacts()
   impacts={};pending={};nextAccent=0
@@ -4018,7 +4021,7 @@ return function(assets)
   return true
  end
  local priority_config={}
- function A.impact(gain)
+ function A.impact(gain,number)
   if stopped or gain<=0 or clock+1e-9<nextAccent or not init()then return false end
   local handles=service.api==2 and type(service.halt)=='function'
   for i=#impacts,1,-1 do
@@ -4026,10 +4029,13 @@ return function(assets)
   end
   if #impacts>=3 and not handles then return false end
   -- Draw without replacement. Exclude the last successful draw at bag boundaries.
+  local pool=pools[number]
+  if not pool then return false end
+  local bag=bags[number]or{}
   local choices={}
   for pass=1,2 do
-   for k=41,48 do
-    if ready_keys[k]and k~=lastAccent and not bag[k]then choices[#choices+1]=k end
+   for _,k in ipairs(pool)do
+    if ready_keys[k]and (originalTake[k]or k)~=lastAccent and not bag[k]then choices[#choices+1]=k end
    end
    if #choices>0 then break end
    bag={}
@@ -4048,7 +4054,7 @@ return function(assets)
    if type(old.id)=='number'then service.halt(old.id)end
   end
   impacts[#impacts+1]={id=id,expires=clock+assets[k].duration}
-  lastAccent=k;bag[k]=true;nextAccent=clock+.045
+  lastAccent=originalTake[k]or k;bag[k]=true;bags[number]=bag;nextAccent=clock+.045
   A.played=A.played+1;A.submitted=A.submitted+1
   return true
  end
@@ -4066,8 +4072,10 @@ return function(assets)
    end
    if kill>0 then
     if(c.normal_sound_pack or 1)>1 then add(9+c.normal_sound_pack)end
-    if(c.heavy_sound_pack or 1)>1 then add(12+c.heavy_sound_pack)end
-    if c.headshot_sound_pack==1 or c.heavy_headshot_sound_pack==1 then
+    if c.heavy_sound_pack==2 then add(40);add(45);add(49);add(43)
+    elseif(c.heavy_sound_pack or 1)>2 then add(12+c.heavy_sound_pack)end
+    if c.heavy_headshot_sound_pack==1 then add(40);add(50);add(49);add(51);add(52)end
+    if c.headshot_sound_pack==1 then
      add(40);add(41);add(49);add(42)
     end
     add(light_medium_head_assets[c.headshot_sound_pack or 3]);if c.heavy_headshot_sound_pack~=4 then add(13+(c.heavy_headshot_sound_pack or 2))end
@@ -4075,7 +4083,7 @@ return function(assets)
     if(c.friendly_sound_pack or 1)>1 then add(c.friendly_sound_pack==2 and 21 or 22)end
    end
    if dot>0 then add(23)end
-   if kill>0 and (c.headshot_sound_pack==1 or c.heavy_headshot_sound_pack==1)then
+   if kill>0 and c.headshot_sound_pack==1 then
     for k=43,48 do add(k)end
    end
    -- Only reorder the unregistered suffix. Uploaded prefix and poll indices remain valid.
@@ -4088,7 +4096,7 @@ return function(assets)
    if #pending>0 and c then
     for i=#pending,1,-1 do
      local v=pending[i]
-     if not c.enabled or not c.kill_sound or kill<=0 or c[v.field]~=1 then table.remove(pending,i)
+     if not c.enabled or not c.kill_sound or kill<=0 or c[v.field]~=(v.field=='heavy_sound_pack'and 2 or 1) then table.remove(pending,i)
      else v.volume=math.min(100,kill)end
     end
    end
@@ -6155,8 +6163,8 @@ return function(R)
   if number==24 then
    s.construction_pending=1;return true
   end
-  if (number==107 and c.headshot_sound_pack==1)or(number==108 and c.heavy_headshot_sound_pack==1)then
-   s.wzImpact=number
+  if (number==107 and c.headshot_sound_pack==1)or(number==108 and c.heavy_headshot_sound_pack==1)or(number==8 and c.heavy_sound_pack==2)then
+   if number~=8 or not s.wzImpact then s.wzImpact=number end
   end
   -- Only this frame competes. No suppressed sound is replayed later.
   local prev=s.sound_queue[1]
@@ -6362,7 +6370,7 @@ return function(R)
   local accent=s.wzImpact
   if accent then
    s.wzImpact=nil
-   if M.sound_enabled(accent,c)and ((accent==107 and c.headshot_sound_pack==1)or(accent==108 and c.heavy_headshot_sound_pack==1))then
+   if M.sound_enabled(accent,c)and ((accent==107 and c.headshot_sound_pack==1)or(accent==108 and c.heavy_headshot_sound_pack==1)or(accent==8 and c.heavy_sound_pack==2))then
     play(accent,c.kill_volume,'impact',1)
    end
   end
@@ -9135,7 +9143,7 @@ local KEY='__COD20_KILL_FEEDBACK_R01'
 if rawget(_G,KEY)then return rawget(_G,KEY)end
 local sr=rawget(_G,'stingray');local loader=rawget(_G,'CowboyBingusModLoader')or{};local previous=update;local previous_shutdown=shutdown
 if type(previous)~='function'then previous=function()end end
-local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.177',bitmap_preset=BitmapProfile.label,dev_revision='0.4.177',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
+local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.178',bitmap_preset=BitmapProfile.label,dev_revision='0.4.178',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
 if type(sr)~='table'then
  -- Dependencies are not ready yet. Never commit a permanently inactive singleton:
  -- a later load, once the loader and update chain exist, initializes normally.
@@ -9716,7 +9724,7 @@ local function preview(key,c)
   marker_head=1;marker_timeline={}
   local at=P.now
   local function add(kind,asset,enabled)
-   local wzHead=asset==14 and (kind=='sequence_light_head'or kind=='sequence_medium_head'or kind=='sequence_heavy_head')
+   local wzHead=asset==14 and (kind=='sequence_light_head'or kind=='sequence_medium_head'or kind=='sequence_heavy_head'or kind=='sequence_heavy')
    local clip=wzHead and Assets[40]or(asset and PreviewAssets[asset])
    local span=enabled and clip and (clip.duration+(wzHead and .149 or 0))or .10
    local gap=span or .10
@@ -9752,16 +9760,17 @@ local function preview(key,c)
  local schedule=timeline or marker_timeline;local last=schedule and schedule[#schedule];preview_until=S.now+(last and math.max(0,last.at-P.now) or 0)+math.max(1,c.chain_timeout or 5)+3;preview_menu_seen=preview_menu_visible()==true
 end
 local function play(number,gain,kind,voices,heavy,compact)
- if kind=='impact'then return audio.impact(gain)end
+ if kind=='impact'then return audio.impact(gain,number)end
  local c=config()
  if number==24 then if c.enabled==false or c.construction_sound==false or c.construction_sound_choice==3 or c.construction_volume<=0 then return true end;return audio.play(24,c.construction_volume,'construction')end
  if kind=='kill'then
   if not Core.sound_enabled(number,c)then return true end
   if number==9 then gain=c.armor_break_volume end
+  if number==8 and c.heavy_sound_pack==2 then return audio.alert(gain,'heavy_sound_pack')end
   if number==107 or number==108 then
    local field=number==108 and 'heavy_headshot_sound_pack'or 'headshot_sound_pack'
    number=number==108 and 13+c.heavy_headshot_sound_pack or light_medium_head_assets[c.headshot_sound_pack]
-   if number==14 then return audio.alert(gain,field)end -- ordinary heavy kills still use 14
+   if number==14 then return audio.alert(gain,field)end
   elseif number~=24 then
   local choice=number==10 and c.friendly_sound_pack or number==9 and c.armor_sound_pack or number==8 and c.heavy_sound_pack or c.normal_sound_pack
   number=number==10 and (choice==2 and 21 or 22)or number==9 and (choice==2 and 17 or 18)or number==8 and 12+choice or 9+choice

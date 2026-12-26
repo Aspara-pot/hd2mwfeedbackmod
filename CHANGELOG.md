@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #12
+
+[任务 #12](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/12) · 0.4.178 WZ1 重甲普通击杀抽取 05/03，重甲爆头抽取 06/04/07 并增强 3 dB，预览同步。
+
+<!-- end 开发记录 #12 -->
+
 ## 开发记录 #11
 
 [任务 #11](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/11) · 0.4.177 r2 平滑 Killchains 图标泛光圈，保留零偏移阴影与入场光条。

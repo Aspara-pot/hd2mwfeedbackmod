@@ -113,7 +113,7 @@ def check(n, rt, a):
     for key,field,choices in (
         ('headshot','headshot_sound_pack',[(2,15),(3,16),(4,11),(5,12),(6,13),(7,None)]),
         ('heavy_headshot','heavy_headshot_sound_pack',[(2,15),(3,16),(4,None)]),
-        ('heavy','heavy_sound_pack',[(2,14)]),
+        ('heavy','heavy_sound_pack',[(1,None),(3,15),(4,16)]),
     ):
         for choice,expected in choices:
             n.fresh(a)
@@ -127,8 +127,42 @@ def check(n, rt, a):
     head(400, 50)
     assert not keys()
     option('kill_sound',True)
+    option('heavy_sound_pack',2)
+    option('heavy_headshot_sound_pack',1)
+    for preview in (False,True):
+        for event,pool in [('heavy',{43,45}),('heavy_headshot',{50,51,52})]:
+            draws=[]
+            n.fresh(a)
+            for i in range(12):
+                before=len(keys())
+                if preview:
+                    click(event,1)
+                    step(150)
+                else:
+                    t.call(a,'mix_event',event.encode(),900+i)
+                    step(1)
+                    step(150)
+                group=keys()[before:]
+                assert len(group)==3 and 40 in group and 49 in group,(preview,event,i,group)
+                draw=next(x for x in group if x not in (40,49))
+                assert draw in pool,(event,draw)
+                draws.append(draw)
+            assert all(x!=y for x,y in zip(draws,draws[1:])),draws
+            # Previous previews can leave the bag partway through a round.
+            size=len(pool)
+            assert any(all(set(draws[j:j+size])==pool for j in range(offset,13-size,size))
+                       for offset in range(size)),draws
+            click('stop')
+    n.fresh(a)
+    click('heavy',20)
+    click('heavy_headshot',25)
+    click('heavy_headshot',20)
+    step(150)
+    assert sorted(k for k in keys() if k in (40,49))==[40,49],keys()
+    assert len([k for k in keys() if k in (43,45)])==1 and len([k for k in keys() if k>=50])==1,keys()
+    click('stop')
     option('headshot_sound_pack',3)
     option('heavy_headshot_sound_pack',2)
     n.fresh(a)
     n.checked(rt)
-    return dict(bodies=6, lfe=6, accents=16, unique_per_round=8)
+    return dict(bodies=6, lfe=6, accents=16, unique_per_round=8,heavy_draws=48)

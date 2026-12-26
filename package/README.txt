@@ -1,3 +1,4 @@
+0.4.178 | WZ1 headshot selection on heavy kills uses accents 05/03. Heavy headshots use 06/04/07 at +3 dB. Preview follows the same routing.
 0.4.177 r2 | Smoother Killchains icon halo gradients.
 0.4.177 | Killchains icons use softer gray shadows with upper-left lighting and zero offset.
 0.4.176 Replay the active caption on count changes. Unified soft KillChains shadows, shared masks and retired white-core style. Recover typed feedback for verified deaths and delayed credit.

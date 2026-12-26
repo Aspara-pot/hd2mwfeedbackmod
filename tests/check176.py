@@ -57,7 +57,13 @@ def check(n,rt,a,style):
             assert ('POINT BLANK' in n.tags(a))==typed,(mode,h,s['tags'])
             expected=int(mode!='missing_stat')
             assert s['xp']==(xp if typed else 50*expected),(mode,h,s['xp'])
-            assert s['kills']-before==len(n.sounds(a))==expected
+            assert s['kills']-before==expected
+            if typed and xp==200:
+                step(160)
+                keys=sorted(int(v['key']) for v in n.sounds(a))
+                assert keys in ([40,43,49],[40,45,49]),(h,mode,keys)
+            else:
+                assert len(n.sounds(a))==expected
             if typed:assert s['chain']['total']==1
             count+=1
     n.checked(rt)
