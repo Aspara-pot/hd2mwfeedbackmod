@@ -1,4 +1,5 @@
 0.4.173 Audio edition based on 0.4.171 without the kill feed. Direct hits 45 ms. Kills and headshots share 120 ms with armor breaks, which can interrupt normal kills. No delayed replay. Hit ducking -15 dB (5/100/150 ms). Frame-based ramps require MDL audio API 2.
+DOT and direct hits share the 45 ms interval. Construction and turret breaks share a separate 120 ms interval. Both kill and construction sounds duck hits. No queued replay.
 0.4.171 Count a lethal face break once with tier and headshot awards. Restore COD16 glyph shadows. Added Off for light/medium headshots, heavy headshots and construction breaks.
 0.4.170 Based on 0.4.169. Soft shadows for COD20 captions and settled XP.
 0.4.169 Based on 0.4.168. Add the MW2019 Z bitmap for NEUTRALIZED.

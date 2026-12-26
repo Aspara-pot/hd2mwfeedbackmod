@@ -3281,8 +3281,8 @@ return function(R)
  end
  function M.reset(s,reason,clear_seen)
   if reason~='timeout'then s.treatment_mission=nil;s.treatment_total=nil end
-  s.installation_label=nil;s.installation_priority=nil;s.installation_serial=0;s.count=0;s.xp=0;s.last_kill=nil;s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil;s.next_dot_sound=0;s.next_hit=s.now;s.label_wave=nil
-  if reason~='timeout'then s.construction_pending=0;s.sound_queue=clear(s.sound_queue);s.sound_head=1;s.next_sound=s.now;s.last_sound=nil end
+  s.installation_label=nil;s.installation_priority=nil;s.installation_serial=0;s.count=0;s.xp=0;s.last_kill=nil;s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil;s.next_hit=s.now;s.label_wave=nil
+  if reason~='timeout'then s.next_construction=0;s.construction_pending=0;s.sound_queue=clear(s.sound_queue);s.sound_head=1;s.next_sound=s.now;s.last_sound=nil end
   s.xp_until=math.min(s.xp_until or s.now,s.now);s.xp_pending=clear(s.xp_pending);s.next_xp_due=nil;s.xp_phase="settle";s.xp_phase_until=s.now;s.fade_at=s.now;s.reset_reason=reason
   if reason~='timeout' then
    s.visual_steps=nil;s.visual_serial=0;
@@ -3394,9 +3394,7 @@ return function(R)
  local function queue_sound(s,number,c)
   if not M.sound_enabled(number,c)then return false end
   if number==24 then
-   local pending=s.construction_pending or 0
-   if pending>=256 then s.metrics.construction_overflow=(s.metrics.construction_overflow or 0)+1;return false end
-   s.construction_pending=pending+1;s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil;return true
+   s.construction_pending=1;return true
   end
   -- Only this frame competes. No suppressed sound is replayed later.
   local prev=s.sound_queue[1]
@@ -3539,8 +3537,7 @@ return function(R)
  function M.armor_break(s,c)return queue_sound(s,9,c)end
  function M.hit(s,e,c,dot,heavy_override)
   if not c.enabled or not c.hit_sound or (dot and (c.dot_volume or 30)<=0)or (not dot and (c.hit_sound_choice==1 or c.hit_volume<=0))or e.local_player~=true or not valid_number(e.hits)or e.hits<=0 then return false end
-  -- Latest DOT batch owns one bounded slot; never queues delayed ticks behind direct hits.
-  if dot then s.dot_hit=s.dot_hit or {};s.dot_hit.expires=s.now+.10;return true end
+  if dot then s.dot_hit=true;return true end
   local choice=c.hit_sound_choice;local asset=choice==3 and 19 or choice==4 and 20 or (choice and 1 or c.hit_sound_style==2 and 2 or 1)
   s.hit_queue[1]={asset=asset,heavy=heavy_override==true}
   return true
@@ -3569,8 +3566,9 @@ return function(R)
   if s.last_kill and s.now-s.last_kill>=M.chain_timeout(c) then M.reset(s,'timeout') end
   if not M.sound_enabled(24,c)then s.construction_pending=0
   elseif(s.construction_pending or 0)>0 then
-   if play(24,c.construction_volume or c.kill_volume or 50,'construction')~=false then
-    s.construction_pending=s.construction_pending-1;s.metrics.sounds=s.metrics.sounds+1
+   s.construction_pending=0
+   if s.now+1e-9>=(s.next_construction or 0)and play(24,c.construction_volume or 50,'construction')~=false then
+    s.next_construction=s.now+.120;s.metrics.sounds=s.metrics.sounds+1
    end
   end
   local asset=s.sound_queue[1]
@@ -3582,17 +3580,13 @@ return function(R)
     s.next_sound=s.now+.120;s.last_sound=asset;s.metrics.sounds=s.metrics.sounds+1
    else s.metrics.suppressed_sounds=s.metrics.suppressed_sounds+1 end
   end
-  local hit=s.hit_queue[1]
-  if hit then
-   s.hit_queue[1]=nil
-   if s.now+1e-9>=s.next_hit and play(hit.asset,c.hit_volume,'hit',1,hit.heavy)~=false then
-    s.last_hit=s.now;s.next_hit=s.now+.045
-   end
-  end
-  local dot=s.dot_hit
-  if dot then
-   if not c.enabled or not c.hit_sound or(c.dot_volume or 30)<=0 or s.now>dot.expires then s.dot_hit=nil
-   elseif s.now+1e-9>=(s.next_dot_sound or 0)and play(23,c.dot_volume or 30,'dot',1,false)~=false then s.dot_hit=nil;s.next_dot_sound=s.now+.15 end
+  local hit,dot=s.hit_queue[1],s.dot_hit
+  s.hit_queue[1]=nil;s.dot_hit=nil
+  if s.now+1e-9>=s.next_hit then
+   local accepted=false
+   if hit then accepted=play(hit.asset,c.hit_volume,'hit',1,hit.heavy)~=false
+   elseif dot and (c.dot_volume or 30)>0 then accepted=play(23,c.dot_volume or 30,'dot',1,false)~=false end
+   if accepted then s.last_hit=s.now;s.next_hit=s.now+.045 end
   end
   local made=0
   while s.head<=#s.queue and s.queue[s.head].born<=s.now and made<6 and #s.labels<8 do
@@ -3887,24 +3881,31 @@ return function(assets)
  end
  local function clearMix(role)
   if not role then live,tail={},{};duckAt=nil;return end
-  live[role]=nil;tail[role]=nil
-  if role=='kill'then duckAt=nil;updateMix()end
+  local slot=role=='dot'and 'hit'or role
+  if live[slot]and live[slot].role==role then live[slot]=nil end
+  if tail[slot]and tail[slot].role==role then tail[slot]=nil end
+  if not live.kill and not live.construction and duckAt then duckAt=nil;updateMix()end
  end
- local function submit(n,role,base)
-  local old=live[role]
-  if old and not old.id then service.stop(NS,role);live[role]=nil end
-  local volume=role=='hit'and base*10^(-attenuation()/20)or base
-  local id=service.play(NS,tostring(n),{role=role,volume=volume})
-  if not id or (role~='kill'and role~='hit')then return id end
+ local function submit(n,role,base,namespace)
+  local slot=role=='dot'and 'hit'or role
+  local old=live[slot]
+  if old and not old.id then service.stop(namespace or NS,old.role);live[slot]=nil end
+  local volume=slot=='hit'and base*10^(-attenuation()/20)or base
+  local id=service.play(namespace or NS,tostring(n),{role=role,volume=volume})
+  if not id then return false end
   if old and old.id then
-   if tail[role]then service.halt(tail[role].id)end
-   old.start=old.volume;old.duration=role=='kill'and .025 or .008
-   old.untilTime=clock+old.duration;tail[role]=old
+   if tail[slot]then service.halt(tail[slot].id)end
+   old.start=old.volume;old.duration=slot=='hit'and .008 or .025
+   old.untilTime=clock+old.duration;tail[slot]=old
   end
   local handle=type(id)=='number'and service.set and service.halt and id
-  live[role]={id=handle,base=base,volume=volume}
-  if role=='kill'then initial=attenuation();duckAt=clock end
+  live[slot]={id=handle,role=role,base=base,volume=volume}
+  if slot=='kill'or slot=='construction'then initial=attenuation();duckAt=clock end
   return true
+ end
+ function A.submitConstruction(host,namespace,key,volume)
+  if not host then clearMix('construction');return false end
+  return host==service and submit(key,'construction',volume,namespace)
  end
  local function invalidate(rebuild)
   if rebuild then clearMix()end
@@ -3935,7 +3936,7 @@ return function(assets)
    if clock<repair_at then return false end
    local ok,why=s.define_format(NS,'AQACAIC7AAAA7gIABAAQAAAA')
    if not ok then A.status=tostring(why);return false end
-   ok,why=s.pool(NS,{kill=8,hit=3,dot=1});if not ok then A.status=tostring(why);return false end
+   ok,why=s.pool(NS,{kill=6,hit=3,dot=3});if not ok then A.status=tostring(why);return false end
    initialized=true
   end
   return true
@@ -4062,11 +4063,7 @@ return function(assets)
    if not ok or not ready then preview_ready[n]=nil;A.dropped=A.dropped+1;return false end
    n=1000+n
   end
-  if kind=='dot'then
-  -- One dedicated voice: a new observed tick replaces the old tail, never waits for it.
-  if not service.stop(NS,'dot')then return false end
- end
- local ok=submit(n,kind or'kill',volume)
+  local ok=submit(n,kind or'kill',volume)
   if not ok then
    -- A.play checks readiness itself. Busy voices keep their valid cache.
    if preview_key then local ok,ready=pcall(service.ready,NS,tostring(n));if not ok or not ready then preview_ready[preview_key]=nil end elseif not probe(n)then all_ready=false end
@@ -5763,6 +5760,7 @@ function G.take_damage_hit(s,now,c)
   if not c.enabled then G.reset(s);return false end
   if s.head_due or s.decap_due then prune_hits(s,now)end
   if s.slot_count==0 then return false end
+  local dotAudio=false
   local dot_ready=now+1e-9>=(s.next_dot_hit or 0)
   local found,heavy,audible,direct,broken=false,false,false,false,false
   -- Expire, select and consume in one bounded pass. DOT suppression drops stale cues.
@@ -5772,10 +5770,10 @@ function G.take_damage_hit(s,now,c)
    elseif not v.shown and now>=v.due then
     if(v.direct and now>=s.next_damage_hit)or(not v.direct and(v.armor_break or dot_ready))then
      v.shown=true;found=true;heavy=heavy or v.heavy;audible=audible or v.audible;direct=direct or v.direct;broken=broken or v.armor_break
-    elseif not v.direct then v.shown=true;s.dot_suppressed=s.dot_suppressed+1 end
+    elseif not v.direct then dotAudio=dotAudio or v.audible;v.shown=true;s.dot_suppressed=s.dot_suppressed+1 end
    end
   end
-  if not found then return false end
+  if not found then return false,nil,nil,nil,nil,dotAudio end
   if direct then s.next_damage_hit=now+G.damage_interval
   elseif not broken then s.next_dot_hit=now+.15 end
   s.damage_feedback=s.damage_feedback+1;return true,heavy,audible,direct,broken
@@ -5834,8 +5832,8 @@ return function(R)
  function M.reset(s,reason,clear_seen)
   s.cod16_jumps=0;s.xp_next=nil;s.cod16_award_at=nil;s.xp_head=1;s.xp_next=nil
   if reason~='timeout'then s.treatment_mission=nil;s.treatment_total=nil end
-  s.installation_label=nil;s.installation_serial=0;s.count=0;s.xp=0;s.last_kill=nil;s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil;s.next_dot_sound=0;s.next_hit=s.now;s.label_wave=nil
-  if reason~='timeout'then s.construction_pending=0;s.sound_queue=clear(s.sound_queue);s.sound_head=1;s.next_sound=s.now;s.last_sound=nil end
+  s.installation_label=nil;s.installation_serial=0;s.count=0;s.xp=0;s.last_kill=nil;s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil;s.next_hit=s.now;s.label_wave=nil
+  if reason~='timeout'then s.next_construction=0;s.construction_pending=0;s.sound_queue=clear(s.sound_queue);s.sound_head=1;s.next_sound=s.now;s.last_sound=nil end
   s.xp_until=math.min(s.xp_until or s.now,s.now);s.xp_pending=clear(s.xp_pending);s.next_xp_due=nil;s.xp_phase="settle";s.xp_phase_until=s.now;s.fade_at=s.now;s.reset_reason=reason
   -- The streak expires independently of the remaining caption pages.
   if reason~='timeout' or (#s.labels==0 and s.head>#s.queue) then s.display_xp=0 end
@@ -6023,9 +6021,7 @@ return function(R)
  local function queue_sound(s,number,c)
   if not M.sound_enabled(number,c)then return false end
   if number==24 then
-   local pending=s.construction_pending or 0
-   if pending>=256 then s.metrics.construction_overflow=(s.metrics.construction_overflow or 0)+1;return false end
-   s.construction_pending=pending+1;s.pending_hit=nil;s.hit_queue=clear(s.hit_queue);s.hit_head=1;s.dot_hit=nil;return true
+   s.construction_pending=1;return true
   end
   -- Only this frame competes. No suppressed sound is replayed later.
   local prev=s.sound_queue[1]
@@ -6185,8 +6181,7 @@ return function(R)
  function M.armor_break(s,c)return queue_sound(s,9,c)end
  function M.hit(s,e,c,dot,heavy_override)
   if not c.enabled or not c.hit_sound or (dot and (c.dot_volume or 30)<=0)or (not dot and (c.hit_sound_choice==1 or c.hit_volume<=0))or e.local_player~=true or not valid_number(e.hits)or e.hits<=0 then return false end
-  -- Latest DOT batch owns one bounded slot; never queues delayed ticks behind direct hits.
-  if dot then s.dot_hit=s.dot_hit or {};s.dot_hit.expires=s.now+.10;return true end
+  if dot then s.dot_hit=true;return true end
   local choice=c.hit_sound_choice;local asset=choice==3 and 19 or choice==4 and 20 or (choice and 1 or c.hit_sound_style==2 and 2 or 1)
   s.hit_queue[1]={asset=asset,heavy=heavy_override==true}
   return true
@@ -6215,8 +6210,9 @@ return function(R)
   advance_xp(s)
   if not M.sound_enabled(24,c)then s.construction_pending=0
   elseif(s.construction_pending or 0)>0 then
-   if play(24,c.construction_volume or c.kill_volume or 50,'construction')~=false then
-    s.construction_pending=s.construction_pending-1;s.metrics.sounds=s.metrics.sounds+1
+   s.construction_pending=0
+   if s.now+1e-9>=(s.next_construction or 0)and play(24,c.construction_volume or 50,'construction')~=false then
+    s.next_construction=s.now+.120;s.metrics.sounds=s.metrics.sounds+1
    end
   end
   local asset=s.sound_queue[1]
@@ -6228,17 +6224,13 @@ return function(R)
     s.next_sound=s.now+.120;s.last_sound=asset;s.metrics.sounds=s.metrics.sounds+1
    else s.metrics.suppressed_sounds=s.metrics.suppressed_sounds+1 end
   end
-  local hit=s.hit_queue[1]
-  if hit then
-   s.hit_queue[1]=nil
-   if s.now+1e-9>=s.next_hit and play(hit.asset,c.hit_volume,'hit',1,hit.heavy)~=false then
-    s.last_hit=s.now;s.next_hit=s.now+.045
-   end
-  end
-  local dot=s.dot_hit
-  if dot then
-   if not c.enabled or not c.hit_sound or(c.dot_volume or 30)<=0 or s.now>dot.expires then s.dot_hit=nil
-   elseif s.now+1e-9>=(s.next_dot_sound or 0)and play(23,c.dot_volume or 30,'dot',1,false)~=false then s.dot_hit=nil;s.next_dot_sound=s.now+.15 end
+  local hit,dot=s.hit_queue[1],s.dot_hit
+  s.hit_queue[1]=nil;s.dot_hit=nil
+  if s.now+1e-9>=s.next_hit then
+   local accepted=false
+   if hit then accepted=play(hit.asset,c.hit_volume,'hit',1,hit.heavy)~=false
+   elseif dot and (c.dot_volume or 30)>0 then accepted=play(23,c.dot_volume or 30,'dot',1,false)~=false end
+   if accepted then s.last_hit=s.now;s.next_hit=s.now+.045 end
   end
   local had_rows=#s.labels>0
   advance_captions(s,c)
@@ -8840,14 +8832,14 @@ end)()
 Rules.installations=InstallationEvents.targets
 local ConstructionAudio=(function()
 -- Dedicated construction-break audio namespace. Pure public MDL audio API1/2 only.
-return function(old,wz2)
+return function(old,wz2,submit)
  local namespace='mods/codex/cod20_kill_feedback/construction'
  local choices={'12','24'} -- WZ2 Kill, WZ1 Optic Unlock; saved OLD remains2
  local assets={['24']=old,['12']=wz2}
- local C={enabled=true,volume=50,key=choices[1],pending=0,limit=128,enqueued=0,submitted=0,busy_retries=0,backpressure=0,status='waiting',clock=0}
+ local C={enabled=true,volume=50,key=choices[1],pending=0,submitted=0,status='waiting',clock=0}
  local service,initialized=nil,false
  local uploaded,ready={},{}
- local retry_at,last_submit=0,-1
+ local retry_at=0
 
  local function call(fn,...)
   local ok,result,reason=pcall(fn,...)
@@ -8924,22 +8916,8 @@ return function(old,wz2)
   C.status='ready'
   return true
  end
- local function flush()
-  if not C.enabled or C.pending==0 or last_submit==C.clock or not prepare(C.key) then return end
-  local handle,why=call(service.play,namespace,C.key,{role='construction',volume=C.volume})
-  if handle then
-   C.pending=C.pending-1
-   C.submitted=C.submitted+1
-   last_submit=C.clock
-  else
-   C.busy_retries=C.busy_retries+1
-   C.last_error=tostring(why)
-   C.status='construction audio retry'
-   readiness(C.key)
-  end
- end
  function C.clear()
-  C.pending=0
+  submit(nil)
   if service then call(service.stop,namespace,'construction') end
  end
  function C.configure(enabled,volume,choice)
@@ -8952,34 +8930,27 @@ return function(old,wz2)
    release()
    C.status='muted'
   elseif key~=C.key then
-   -- Keep queued events and the decoded keys. Only voices already playing
-   -- the outgoing selection need to be stopped.
-   if service then call(service.stop,namespace,'construction') end
-   retry_at=0
+    C.clear()
+    retry_at=0
   end
   C.key,C.enabled=key,enabled
   if enabled then C.volume=math.min(100,volume) end
  end
- function C.enqueue(volume)
-  if C.stopped or not C.enabled or type(volume)~='number' or volume~=volume or volume<=0 then return true end
-  if C.pending>=C.limit then C.backpressure=C.backpressure+1;return false end
-  C.volume=math.min(100,volume)
-  C.pending=C.pending+1
-  C.enqueued=C.enqueued+1
-  flush()
-  return true
+ function C.play(volume)
+  if C.stopped or not C.enabled or volume<=0 or not prepare(C.key)then return false end
+  local ok=call(submit,service,namespace,C.key,math.min(100,volume))
+  if ok then C.submitted=C.submitted+1 else readiness(C.key)end
+  return ok
  end
  function C.tick(dt)
   if C.stopped then return end
   C.clock=C.clock+dt
   if not C.enabled then return end
-  if C.pending==0 and initialized and ready[choices[1]] and ready[choices[2]] then
+  if initialized and ready[choices[1]] and ready[choices[2]] then
    local host=rawget(_G,'MDL3')
    if type(host)=='table' and host.audio==service and (service.api==1 or service.api==2) then return end
   end
-  if C.pending>0 then
-   flush()
-  elseif prepare(C.key) then
+  if prepare(C.key) then
    if ready[choices[1]] and ready[choices[2]] then return end
    -- Give the selected cue priority. While idle, ready the alternate cue
    -- so switching from MDL normally needs no asset transfer.
@@ -9003,9 +8974,9 @@ return function(old,wz2)
 end
 end)()
 Audio=(function(Original)return function(assets)
-local A=Original(assets);local C=ConstructionAudio(assets[24],assets[12]);A.construction=C
+local A=Original(assets);local C=ConstructionAudio(assets[24],assets[12],A.submitConstruction);A.construction=C
 local play,tick,stop,shutdown=A.play,A.tick,A.stop,A.shutdown
-function A.play(n,g,kind,boost_db,compact)if n==24 then A.requested=A.requested+1;local before=C.submitted;local ok=C.enqueue(g);local d=C.submitted-before;A.played=A.played+d;A.submitted=A.submitted+d;return ok end;return play(n,g,kind,boost_db,compact)end
+function A.play(n,g,kind,boost_db,compact)if n==24 then A.requested=A.requested+1;local before=C.submitted;local ok=C.play(g);local d=C.submitted-before;A.played=A.played+d;A.submitted=A.submitted+d;return ok end;return play(n,g,kind,boost_db,compact)end
 function A.construction_config(enabled,volume,choice)
  if C.enabled and enabled and C.volume==volume and C.last_choice==choice then return end
  C.configure(enabled,volume,choice);C.last_choice=choice
@@ -9184,6 +9155,7 @@ local defs={
 local tests={
  {key='markers',label=menu_text('PREVIEW: Full hit/kill sequence','预览完整命中与击杀流程','預覽完整命中與擊殺流程')},
  {key='hit',label=menu_text('PREVIEW: Hit','预览命中音效','預覽命中音效')},
+ {key='armor',label=menu_text('Armor break preview','碎甲预览','碎甲預覽')},
  {key='standard',label=menu_text('Light kill preview','轻型击杀预览','輕型擊殺預覽')},
  {key='medium',label=menu_text('Medium kill preview','中型击杀预览','中型擊殺預覽')},
  {key='heavy',label=menu_text('PREVIEW: Heavy','预览重型击杀','預覽重型擊殺')},
@@ -9655,7 +9627,7 @@ local function play(number,gain,kind,voices,heavy,compact)
  if ok then return true end
  if audio.status=='warming_up' or audio.status=='ready'then return false end
  -- A missing/failed device cannot retain an ever-growing gameplay queue.
- M.last_audio_error=audio.status;return kind=='dot'
+ M.last_audio_error=audio.status;return false
 end
 local function preview_play(n,g,k,v,h)return play(n,g,k,v,h,preview_compact)end
 function M.mission_complete(event)
@@ -9709,9 +9681,13 @@ function M.tick(dt)
  end
  disabled_reset=false
  -- Core.tick advances this frame clock below; test proof deadlines at the same frame time.
- local damage_ready,damage_heavy,damage_audible,damage_direct,damage_broken
+ local damage_ready,damage_heavy,damage_audible,damage_direct,damage_broken,dotAudio
  if V.slot_count~=0 or V.head_due or V.decap_due then
-  damage_ready,damage_heavy,damage_audible,damage_direct,damage_broken=HitValidation.take_damage_hit(V,S.now+dt,c)
+  damage_ready,damage_heavy,damage_audible,damage_direct,damage_broken,dotAudio=HitValidation.take_damage_hit(V,S.now+dt,c)
+ end
+ if dotAudio then
+  end_preview('live_damage')
+  Core.hit(S,damage_hit_event,c,true,false)
  end
  if damage_ready then
   end_preview('live_damage')

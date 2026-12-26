@@ -1,5 +1,11 @@
 # MW 开发经验
 
+## 开发记录 #6
+
+[任务 #6](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/6) · 每隔 16 毫秒点六次构筑破坏曾发出六次请求。移除两层补播，击杀和构筑独立触发压低。菜单回调在帧末派发，需再推进一帧核对实际请求。
+
+<!-- end 开发记录 #6 -->
+
 ## 开发记录 #5
 
 [任务 #5](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/5) · 六次同帧击杀在旧版分六次发声。新版逐帧择一，仅接受后开启冷却并压低命中，使用模拟句柄核验替换与恢复，同时保留六次计分。
