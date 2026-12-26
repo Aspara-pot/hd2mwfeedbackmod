@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #14
+
+[任务 #14](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/14) · 0.4.179 校准 WZ1 分层提示的响度，匹配 WZ2 与 WZ3，保持轻中型及重型分组。
+
+<!-- end 开发记录 #14 -->
+
 ## 开发记录 #13
 
 [任务 #13](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/13) · 0.4.178 r2 仅保留五条重音，轻中型爆头与重型普通击杀共用 03/05，重型爆头独用增强 3 dB 的 06/04/07。删除过时预混。

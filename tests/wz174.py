@@ -168,8 +168,22 @@ def check(n, rt, a):
     shared=[v for v in keys() if v not in (40,49)]
     assert len(shared)==6 and set(shared)=={43,45} and all(x!=y for x,y in zip(shared,shared[1:])),shared
     click('stop')
+    # Check volume at submission, including callbacks delayed by the alert scheduler.
+    for level in (25,50,100):
+        option('kill_volume',level)
+        for event in ('headshot','medium_headshot','heavy','heavy_headshot'):
+            n.fresh(a)
+            start=mix.id
+            click(event,1)
+            step(150)
+            assert sorted(k for k in keys() if k in (40,49))==[40,49] and len(keys())==3,keys()
+            for j,k in enumerate(keys(),1):
+                expected=min(level,65.84154299433823)*(1.2 if k==40 else 1)
+                assert abs(mix.vol[start+j]-expected)<1e-5,(event,level,k,mix.vol[start+j])
+            click('stop')
+    option('kill_volume',50)
     option('headshot_sound_pack',3)
     option('heavy_headshot_sound_pack',2)
     n.fresh(a)
     n.checked(rt)
-    return dict(bodies=6, lfe=6, accents=16, unique_per_round=2,heavy_draws=48)
+    return dict(bodies=6, lfe=6, accents=16, unique_per_round=2,heavy_draws=48,level_checks=12)

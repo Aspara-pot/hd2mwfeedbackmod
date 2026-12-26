@@ -3870,9 +3870,9 @@ return function(assets)
  local check_index,check_at=1,nil
  A.host_reuploads=0
  local keys={};for n in pairs(assets)do if n~=24 then keys[#keys+1]=n end end;table.sort(keys)
- local balance_gain={[1]=1.0,[11]=0.7951395438410609,[12]=0.806201036749921,[13]=1.1,[15]=0.7691304402866095,[16]=1.0,[17]=0.7252704780912472,[18]=1.0,[19]=5.0640734952385085,[20]=3.885974979543935}
- local balance_cap={[1]=19.746948794093317,[11]=75.18086441526653,[12]=75.18086441526653,[13]=75.18086441526653,[15]=65.84154299433823,[16]=65.84154299433823,[17]=87.49837752274361,[18]=87.49837752274361,[19]=19.746948794093317,[20]=19.746948794093317}
- -- Original PCM stays byte-identical. Shared group headroom preserves equal loudness at high menu volume.
+ local balance_gain={[40]=1.2,[1]=1.0,[11]=0.7951395438410609,[12]=0.806201036749921,[13]=1.1,[15]=0.7691304402866095,[16]=1.0,[17]=0.7252704780912472,[18]=1.0,[19]=5.0640734952385085,[20]=3.885974979543935}
+ local balance_cap={[40]=65.84154299433823,[49]=65.84154299433823,[43]=65.84154299433823,[45]=65.84154299433823,[50]=65.84154299433823,[51]=65.84154299433823,[52]=65.84154299433823,[1]=19.746948794093317,[11]=75.18086441526653,[12]=75.18086441526653,[13]=75.18086441526653,[15]=65.84154299433823,[16]=65.84154299433823,[17]=87.49837752274361,[18]=87.49837752274361,[19]=19.746948794093317,[20]=19.746948794093317}
+ -- WZ1 alert PCM reserves 1.2x playback headroom. Shared group headroom preserves equal loudness at high menu volume.
  function A.balanced_volume(n,gain,kind)
   if type(gain)~='number'or gain~=gain or gain<=0 or gain==math.huge then return 0 end
   if kind=='dot'then return math.min(100,gain)end
@@ -4013,7 +4013,7 @@ return function(assets)
   if stopped or gain<=0 or not init()or not ready_keys[40]then return false end
   serial=serial+1
   local function schedule(key)
-   local v={key=key,volume=math.min(100,gain),serial=serial,field=field,due=clock+math.random(0,149)*.001}
+   local v={key=key,volume=A.balanced_volume(key,gain),serial=serial,field=field,due=clock+math.random(0,149)*.001}
    local i=#pending+1
    while i>1 and pending[i-1].due>v.due do i=i-1 end
    table.insert(pending,i,v)
@@ -4049,7 +4049,7 @@ return function(assets)
   local k=choices[math.random(#choices)]
   local role=handles and 'kill'or 'impact'
   A.requested=A.requested+1
-  local id=service.play(NS,tostring(k),{role=role,volume=math.min(gain,100)})
+  local id=service.play(NS,tostring(k),{role=role,volume=A.balanced_volume(k,gain)})
   if not id then
    if not probe(k)then all_ready=false end
    A.dropped=A.dropped+1;return false
@@ -4096,7 +4096,7 @@ return function(assets)
     for i=#pending,1,-1 do
      local v=pending[i]
      if not c.enabled or not c.kill_sound or kill<=0 or c[v.field]~=(v.field=='heavy_sound_pack'and 2 or 1) then table.remove(pending,i)
-     else v.volume=math.min(100,kill)end
+     else v.volume=A.balanced_volume(v.key,kill)end
     end
    end
    if stopped or not((hit or 0)>0 or(kill or 0)>0 or(dot or 0)>0)then return end
@@ -12541,7 +12541,7 @@ local KEY='__COD20_KILL_FEEDBACK_R01'
 if rawget(_G,KEY)then return rawget(_G,KEY)end
 local sr=rawget(_G,'stingray');local loader=rawget(_G,'CowboyBingusModLoader')or{};local previous=update;local previous_shutdown=shutdown
 if type(previous)~='function'then previous=function()end end
-local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.178',bitmap_preset=BitmapProfile.label,dev_revision='0.4.178',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
+local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.179',bitmap_preset=BitmapProfile.label,dev_revision='0.4.179',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
 if type(sr)~='table'then
  -- Dependencies are not ready yet. Never commit a permanently inactive singleton:
  -- a later load, once the loader and update chain exist, initializes normally.

@@ -1,3 +1,4 @@
+0.4.179 | Matched WZ1 layered headshot loudness to WZ2 and WZ3. Heavy kills using WZ1 share this mix.
 0.4.178 | WZ1 headshot selection on heavy kills uses accents 05/03. Heavy headshots use 06/04/07 at +3 dB. Preview follows the same routing. Light and medium WZ1 headshots share the unboosted heavy kill pool. Removed 01, 02, 08 and obsolete WZ1 premixes.
 0.4.177 r2 | Smoother Killchains icon halo gradients.
 0.4.177 | Killchains icons use softer gray shadows with upper-left lighting and zero offset.
