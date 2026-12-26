@@ -367,7 +367,7 @@ return function(options)
   private_free[#private_free+1]=q
  end
  local function recycle(v)
-  v.q=nil;v.deliver=nil;v.key=nil;v.source=nil;v.head_requested=nil;v.light_wait=nil;v.verified_wait=nil
+  v.q=nil;v.deliver=nil;v.key=nil;v.source=nil;v.head_requested=nil;v.weak_poll=nil;v.light_wait=nil;v.verified_wait=nil
   if #spare<32 then spare[#spare+1]=v end
  end
  local publish
@@ -453,6 +453,14 @@ return function(options)
    if not allowed and v.source and B.now-v.at>=.25 and artillery_match(v)then
     reserve_shell(key,v.at);allowed=true
    end
+   if allowed and v.weak_poll and not B.has_head(key)then
+    if B.now>v.weak_poll and B.now-v.at<=.50 then
+     v.weak_poll=B.now
+     B.head_snapshot(v.q,provider,v.head_requested)
+    end
+    if not v.q.resolved_head and B.now-v.at<.060 then allowed=false
+    else v.head_requested=nil end
+   end
    if allowed then deliver_pending(v)
    elseif B.now-v.at>((v.q.vox or v.q.turret_credit) and .90 or v.q.suppress_feedback and .70 or (v.verified_wait or v.light_wait or v.q.semantic_id and recoverable[v.q.type]==v.q.semantic_id) and .500001 or .30)then
     if not v.q.suppress_feedback then proof_stats.expired=proof_stats.expired+1 end
@@ -494,7 +502,13 @@ return function(options)
   local key=tostring(q.mission)..'/'..tostring(q.entity_id)
   if mid and mid==q.entity_id and mns==q.mission and not q.suppress_feedback then mid=nil end
   q.confirm_key=key
-  if approved[key]then deliver(q);return end
+  if approved[key]then
+   -- A duplicate must not overtake a confirmed death awaiting its zone lease.
+   for _,v in ipairs(pending)do
+    if v.key==key and v.weak_poll and q.private_kill then release_private(q);return end
+   end
+   deliver(q);return
+  end
   local c=credits[1]
   if c and impacts and (verified or raw and raw.killer_entity and raw.killer_entity~=local_entity and raw.killer_entity~=raw.entity_id
    and not raw.killer_self and raw.local_killer and raw.killer_peer and raw.enemy and not raw.avatar
@@ -504,7 +518,15 @@ return function(options)
      source=source or raw.killer_entity,epoch=verified and verified.epoch or raw.mission,time=verified and verified.time or raw.time,
      x=p.x,y=p.y,z=p.z})then reserve_shell(key,B.now);deliver(q);return end
   end
-  if c and #pending==0 and not q.suppress_feedback and B.now-c.at<=.35 and B.now<=approval_due then
+  -- A dead-state transition can replace both damage buses. Lease only the
+  -- exact victim and reserve personal credit on the normal confirmation path.
+  local weak
+  if raw and raw.observed=='dead_state'and raw.killer_peer and q.private_kill
+   and B.heavy_match(raw)and not B.has_head(key)then
+   local ok,p=pcall(provider.player)
+   if ok and type(p)=='table'and B.exact_death(raw,p)then weak=B.head_snapshot(q,provider,false)end
+  end
+  if not weak and c and #pending==0 and not q.suppress_feedback and B.now-c.at<=.35 and B.now<=approval_due then
    c.left=c.left-1;if c.left==0 then table.remove(credits,1)end
    approved[key]=B.now;approval_due=math.min(approval_due,B.now+.75)
    proof_stats.confirmed=proof_stats.confirmed+1
@@ -523,9 +545,8 @@ return function(options)
     v.source,v.epoch,v.time,v.x,v.y,v.z=raw.killer_entity,raw.mission,raw.time,p.x,p.y,p.z
    end
   end
-  -- Request the public snapshot only during an existing wait for personal credit.
-  -- Never delay a confirmed kill or retain an Entity handle.
-  if not c and raw and raw.observed=='dead_state'and raw.local_killer and raw.killer_peer and not raw.killer_self
+  if weak then v.head_requested=weak;v.weak_poll=B.now
+  elseif not c and raw and raw.observed=='dead_state'and raw.local_killer and raw.killer_peer and not raw.killer_self
    and not q.suppress_feedback and q.enemy and not q.confirm_body and not B.has_head(key)
    then v.head_requested=B.head_snapshot(q,provider,false) end
   if raw and (v.head_requested or B.has_head(key)) and B.light_match(raw) and raw.killer_peer and
@@ -728,6 +749,12 @@ return function(options)
    and B.light_heads[e.semantic_id]==e.type and e.local_killer==true and not e.killer_self
    and e.killer_entity~=e.entity_id and e.avatar~=true and (e.observed=='dead_state'or e.observed=='corpse')
  end
+ function B.heavy_match(e)
+  local h=head_models[e.type]
+  if h~=2354409673 and h~=2320312581 and h~=2948928094 then return false end
+  local r=options.rules.semantic[e.semantic_id]
+  return r and r.id==e.type and r.tier=='heavy'
+ end
  local function is_head(id,z)
   local h=z.hash
   if h then return h==2354409673 or h==2320312581 or h==head_models[id] end
@@ -779,7 +806,12 @@ return function(options)
    end
   end
   -- Positive body damage is mirrored on the zone bus. No extra transition here.
-  if name=='entity_zone_damaged'then return true end
+  if name=='entity_zone_damaged'then
+   if head and B.heavy_match(e)and local_proof(e,D,'local_attacker','attacker_peer')then
+    B.direct_hit({entity_id=e.entity_id},namespace(e.mission),true)
+   end
+   return true
+  end
   if not local_proof(e,D,'local_attacker','attacker_peer')then return true end
   B.direct_hit(e,namespace(e.mission),head)
   return true
@@ -964,7 +996,12 @@ return function(options)
     end
     if name=='entity_zone_damaged'then
     -- Hub0.7 mirrors body damage on this bus too; only accept zone-only deltas here.
-     if finite(e.damage)and e.damage>0 and not q.armor_changes and not q.decapitation and not q.leg_breaks then return end
+     if finite(e.damage)and e.damage>0 and not q.armor_changes and not q.decapitation and not q.leg_breaks then
+      if q.local_attacker and q.head_zone_hit and B.heavy_match(e)then
+       B.direct_hit({entity_id=q.entity_id},q.mission,true)
+      end
+      return
+     end
     local total=0
     if type(e.zones)=='table'then
      for i,z in ipairs(e.zones)do
@@ -9139,7 +9176,7 @@ local KEY='__COD20_KILL_FEEDBACK_R01'
 if rawget(_G,KEY)then return rawget(_G,KEY)end
 local sr=rawget(_G,'stingray');local loader=rawget(_G,'CowboyBingusModLoader')or{};local previous=update;local previous_shutdown=shutdown
 if type(previous)~='function'then previous=function()end end
-local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.182',bitmap_preset=BitmapProfile.label,dev_revision='0.4.182',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
+local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.183',bitmap_preset=BitmapProfile.label,dev_revision='0.4.183',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
 if type(sr)~='table'then
  -- Dependencies are not ready yet. Never commit a permanently inactive singleton:
  -- a later load, once the loader and update chain exist, initializes normally.

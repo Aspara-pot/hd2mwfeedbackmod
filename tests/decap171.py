@@ -78,3 +78,63 @@ def check(n, rt, a):
             t.call(a, 'preview', b'stop')
     n.checked(rt)
     return rows
+
+
+API183 = """art183=function()local k=M.killchains;local b=k.pending or k.batches[1];return b and b.icons[1].art end,
+"""
+
+
+def weak183(n, rt, a):
+    t = n.t
+    old = rt.globals().HD2Data.zones
+    rows = []
+    t.call(a, 'option', b'heavy_headshot_sound_pack', 2)
+    t.call(a, 'advance_dt', 5, .01)
+    for h, zone in [('1A7FCDFF98C664B0', 2354409673), ('965EAE5A51ACDD4A', 2948928094)]:
+        for mode in ('first', 'same', 'late', 'duplicate', 'zone', 'partial', 'peer', 'missing',
+                     'wrong', 'healthy', 'cached', 'timeout', 'full', 'live', 'foreign'):
+            before = n.fresh(a)
+            eid = 86000 + len(rows)
+            data = dict(hash=zone if mode != 'wrong' else 123, health=int(mode == 'healthy'),
+                        max=100, destroyed=mode != 'healthy')
+            rt.execute(b"""
+                local id,mode,z=...
+                local calls=0
+                HD2Data.zones=function(i)
+                  assert(i==id)
+                  calls=calls+1
+                  if mode=='full' then return nil,'limit' end
+                  if mode=='cached' or (calls>=3 and mode~='timeout' and mode~='foreign') then return {z} end
+                end
+            """, eid, mode.encode(), rt.table_from({k.encode(): v for k, v in data.items()}))
+            if mode in ('zone', 'partial', 'live', 'foreign'):
+                after = 0 if mode == 'zone' else 50
+                z = dict(hash=zone, index=1, before=100, after=after, max=100,
+                         damage=100-after, destroyed=not after)
+                ev = n.entity(h, eid, zones=[z], damage=100-after, health=after,
+                              attacker_peer='remote' if mode == 'foreign' else 'local-peer')
+                n.fire(rt, a, 'entity_zone_damaged', ev)
+                assert n.probe(a)['marks'] == int(mode != 'foreign'), (mode, h)
+            if mode != 'live':
+                death = n.dead(rt, a, h, eid, mode not in ('late', 'same', 'missing', 'peer'),
+                               killer_peer='remote' if mode == 'peer' else 'local-peer')
+                if mode == 'duplicate':
+                    n.fire(rt, a, 'entity_killed', death)
+                if mode in ('late', 'same'):
+                    if mode == 'late':
+                        t.call(a, 'advance_dt', 4, .01)
+                    n.stat(a)
+            t.call(a, 'advance_dt', 65, .01)
+            s = n.probe(a)
+            head = mode in ('first', 'same', 'late', 'duplicate', 'zone', 'partial')
+            kill = mode not in ('peer', 'missing', 'live')
+            art = t.call(a, 'art183')
+            keys = [v['key'] for v in n.sounds(a) if v['role'] == 'kill']
+            assert s['kills']-before == s['chain']['total'] == int(kill), (mode, h, s['xp'])
+            assert s['xp'] == 200*kill + 100*head and ('HEADSHOT' in n.tags(a)) == head, (mode, h, n.tags(a), s['xp'])
+            assert art == (b'heavy' if head else b'heavy_skull' if kill else None), (mode, art)
+            assert (keys == ['15'] if head else '15' not in keys and bool(keys) == kill), (mode, keys)
+            rows.append([h, mode, s['xp'], art.decode() if art else None, keys])
+    rt.globals().HD2Data.zones = old
+    n.checked(rt)
+    return rows

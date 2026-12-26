@@ -1,3 +1,4 @@
+0.4.183 | Heavy head and eye kills now check delayed zone evidence before choosing the caption, icon and sound.
 0.4.182 | All resolutions share the same headshot data. Both crosshair options share preview audio. No audio or image re-encoding.
 0.4.181 | WZ1 heavy headshots alternate between 07 and 04 at the same 40% boost. Structure destruction always uses the starburst.
 0.4.180 | WZ1 heavy headshots only: accents 06/04/07 play 40% louder at the original pitch.

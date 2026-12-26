@@ -9,7 +9,7 @@ def run(root,package):
     import support,events as n,capture
     support.package=package
     import decap171,mix173,wz174,check176
-    capture.EXTRA=check176.API+mix173.API+capture.EXTRA
+    capture.EXTRA=decap171.API183+check176.API+mix173.API+capture.EXTRA
     t=n.t
     result={'hub':'0.7.0 offline fixture','events':[]}
     for lang,profile,vm,style in itertools.product(('en','zh-CN'),('COD20','Original'),('luajit','lua51'),(1,2)):
@@ -41,6 +41,7 @@ def run(root,package):
         result.setdefault('mix173', []).append([lang,profile,vm,style,mix173.check(n,rt,a)])
         result.setdefault('wz174', []).append([lang,profile,vm,style,wz174.check(n,rt,a)])
         result.setdefault('decap171', []).append([lang,profile,vm,style,decap171.check(n,rt,a)])
+        result.setdefault('weak183', []).append([lang,profile,vm,style,decap171.weak183(n,rt,a)])
         # Replay the full menu sequence using the packed, shared preview table.
         n.fresh(a)
         t.call(a,'preview',b'markers')

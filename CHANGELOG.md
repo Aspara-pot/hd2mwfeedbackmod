@@ -1,5 +1,11 @@
 # 更新记录
 
+## 开发记录 #17
+
+[任务 #17](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/17) · 0.4.183 修复重型 head 和 eye 击杀在统计先到、同帧确认或仅收到部位伤害时漏报爆头字幕、图标和音效的问题。
+
+<!-- end 开发记录 #17 -->
+
 ## 开发记录 #16
 
 [任务 #16](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/16) · 0.4.182 三档分辨率共用爆头数据，两套准星共用试听音频。包含 0.4.181 星芒构筑图标与重甲爆头 07、04 轮换。

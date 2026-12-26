@@ -1,5 +1,11 @@
 # MW 开发经验
 
+## 开发记录 #17
+
+[任务 #17](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/17) · 0.4.181 和 182 回放均复现。Hub 可能省略致死帧伤害，先确认本地归属，仅为匹配重型死亡短暂复查同一实体的部位快照。首读已毁、超时或无可靠证据时保留普通击杀。
+
+<!-- end 开发记录 #17 -->
+
 ## 开发记录 #16
 
 [任务 #16](https://github.com/Aspara-pot/hd2mwfeedbackmod/issues/16) · 按资源 ID 和完整字节确认重复数据后移到必选共享层。逐组合核对依赖和音频顺序，保留分辨率专属纹理与配置。

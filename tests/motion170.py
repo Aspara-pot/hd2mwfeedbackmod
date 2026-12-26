@@ -52,8 +52,14 @@ for tier,profile_idx in itertools.product(TIERS,[0,1]):
   print(tier,lang,custom,v,flush=True)
   assert v[0][0]==v[1][0]==0 and v[2][0]==5 and v[2][1]>0 and v[3][0]==0 and v[4][0]>0 and v[-1]==[0,0],v
   t.call(a,'preview',b'stop');step(15)
-  n.fresh(a);n.dead(rt,a,'1A7FCDFF98C664B0',711)
-  u=[sample(i)for i in (22,58,170,65)]
+  # Compare motion at the same age after feedback starts, including the
+  # settlement frame. Bound the extra wait independently at 10 ms per step.
+  base_kills=n.fresh(a);n.dead(rt,a,'1A7FCDFF98C664B0',711)
+  elapsed=0
+  while n.probe(a)['kills']==base_kills and elapsed<7:
+   step(1);elapsed+=1
+  assert n.probe(a)['kills']==base_kills+1
+  u=[sample(i)for i in (22-int(elapsed>0),58,170,65)]
   assert u[0][0]==0 and u[1][0]==5 and u[1][1]>0 and u[-1]==[0,0],u
   rows.append([tier,lang,custom,v,u])
   n.fresh(a)
