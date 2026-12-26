@@ -1,3 +1,4 @@
+0.4.176 Replay the active caption on count changes. Unified soft KillChains shadows, shared masks and retired white-core style. Recover typed feedback for verified deaths and delayed credit.
 0.4.175 WZ1 shooter headshot. Eight impacts with a separately timed alert and low-frequency layer. Restored dry alias gain, pitch and random offsets. MW intervals remain 120/45 ms.
 0.4.174 WZ1 Headshot only. Dedicated body and eight shuffled accents. Accents have a separate 45 ms interval and up to three voices. Select WZ1 Headshot for light/medium or heavy enemies. Defaults unchanged.
 0.4.173 Audio edition based on 0.4.171 without the kill feed. Direct hits 45 ms. Kills and headshots share 120 ms with armor breaks, which can interrupt normal kills. No delayed replay. Hit ducking -15 dB (5/100/150 ms). Frame-based ramps require MDL audio API 2.

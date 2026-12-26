@@ -8,8 +8,8 @@ def run(root,package):
     sys.path.insert(0,str(tests))
     import support,events as n,capture
     support.package=package
-    import decap171,mix173,wz174
-    capture.EXTRA=mix173.API+capture.EXTRA
+    import decap171,mix173,wz174,check176
+    capture.EXTRA=check176.API+mix173.API+capture.EXTRA
     t=n.t
     result={'hub':'0.7.0 offline fixture','events':[]}
     for lang,profile,vm,style in itertools.product(('en','zh-CN'),('COD20','Original'),('luajit','lua51'),(1,2)):
@@ -36,6 +36,7 @@ def run(root,package):
         assert len(n.sounds(a))==1
         if profile=='COD20':assert t.obj(t.call(a,'state106'))['hit']['hits']==hits+1
         n.checked(rt)
+        result.setdefault('check176', []).append([lang,profile,vm,style,check176.check(n,rt,a,style)])
         result.setdefault('mix173', []).append([lang,profile,vm,style,mix173.check(n,rt,a)])
         result.setdefault('wz174', []).append([lang,profile,vm,style,wz174.check(n,rt,a)])
         result.setdefault('decap171', []).append([lang,profile,vm,style,decap171.check(n,rt,a)])

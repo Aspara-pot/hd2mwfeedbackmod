@@ -55,7 +55,12 @@ for j,(tier,style,idx157) in enumerate(itertools.product(TIERS,[2,1],[0,1])):
    if txt in ['破坏','进攻者','ATTACKER','NEUTRALIZED','爆头']:samples[txt]=v
   data['groups'].append(dict(total=len(texts),enabled=enabled,bad=bad,rect=rect,samples=samples))
   print(tier,style,lang,enabled,len(texts),len(bad),len(rect),bad[:4],flush=True)
- for mode in (1,2,3):
+ # The removed white-core preset must be unavailable to new selections.
+ try:ap('chain_mode',3)
+ except Exception as exc:
+  assert 'chain_mode' in str(exc),exc
+ else:raise AssertionError('retired KillChains mode is still selectable')
+ for mode in (1,2):
   ap('chain_mode',mode)
   for k in ['construction','turret','heavy_headshot']:
    click(k);v=cap();data['icons'].append([mode,k,v]);click('stop')

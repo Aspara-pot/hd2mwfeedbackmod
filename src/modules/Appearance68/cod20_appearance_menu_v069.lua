@@ -320,7 +320,6 @@ local Assets={glyphs={
 ["mods/codex/cod20_xp_v057/sprite_initial_exptext_ghost"]={"mods/codex/cod20_appearance_v069/g316",0.0546875000,0.1029411765,1.1093750000,1.2058823529},
 },chains={
 [2]={normal={"mods/codex/cod20_appearance_v069/fill_normal",132.8188775509,117.4468085105,0.1785714286,-0.0892857143},medium={"mods/codex/cod20_appearance_v069/fill_medium",133.7837837841,134.3433179727,-0.8064516129,0.4435483871},heavy={"mods/codex/cod20_appearance_v069/fill_heavy",133.5524040123,128.3749828679,-2.0581113801,0.4842615012},installation={"mods/codex/cod20_appearance_v069/fill_installation",135.5784899512,127.1363602476,0.3422053232,0.2661596958},turret={"mods/codex/cod20_appearance_v069/fill_turret",135.5784899512,127.1363602476,0.3422053232,0.2661596958},},
-[3]={normal={"mods/codex/cod20_appearance_v069/rim_normal",132.8188775509,117.4468085105,0.1785714286,-0.0892857143},medium={"mods/codex/cod20_appearance_v069/rim_medium",133.7837837841,134.3433179727,-0.8064516129,0.4435483871},heavy={"mods/codex/cod20_appearance_v069/rim_heavy",133.5524040123,128.3749828679,-2.0581113801,0.4842615012},installation={"mods/codex/cod20_appearance_v069/rim_installation",135.5784899512,127.1363602476,0.3422053232,0.2661596958},turret={"mods/codex/cod20_appearance_v069/rim_turret",135.5784899512,127.1363602476,0.3422053232,0.2661596958},},
 }}
 local ID='cod20_appearance.'
 local saved_defaults={
@@ -440,7 +439,7 @@ return function(sr,Font,stock_font,stock_chains,report,locale,caption_style,lega
  section=tr('KillChains icons','KillChains 图标')
  group='cod20_appearance.killchains'
  add('chain_mode','choice',tr('KillChains style','KillChains 图标样式'),1,nil,nil,
-   {tr('Previous appearance','原有外观'),tr('Full recolor','整枚染色'),tr('White core and colored outline','白芯彩边')})
+   {tr('Previous appearance','原有外观'),tr('Full recolor','整枚染色')})
   add('chain_quick','choice',tr('KillChains appearance preset','KillChains 快捷方案'),1,nil,
    tr('Default restores colors and glow for the selected icon style. Editing a value returns to Custom.','默认恢复当前图标风格的颜色与光效；修改参数后切回自定义。'),
    {tr('Default','默认','預設'),tr('Custom','自定义')})
@@ -469,6 +468,9 @@ return function(sr,Font,stock_font,stock_chains,report,locale,caption_style,lega
     accepted[key]=true
    end
    values[key]=host.get(id)
+   if key=='chain_mode' and (values[key]==3 or (not migration_done and tonumber(persisted(key))==3))then
+    values[key]=2;host.set(id,2)
+   end
   end
   -- Migrate once using the existing rb preferences read; never infer a new palette index from an old one.
   local selected=values.font_color_preset or 1
@@ -539,11 +541,12 @@ return function(sr,Font,stock_font,stock_chains,report,locale,caption_style,lega
    font=Font.custom(sr,r,g,b,highlight,level,radius,edge,Assets.glyphs,report)
   end
   local mode=read('chain_mode')
-  if mode==2 or mode==3 then
+  if mode==3 then mode=2 end -- retired rim preference
+  if mode==2 then
    local glow=integer(read('chain_glow'),0,100)/100
    local spread=(math.max(1,integer(read('chain_radius'),12,24))-1)/23
    local width=Font.edge_weight(read('chain_edge'),6,2.4)
-   local edge=mode==3 and width or glow*width
+   local edge=glow*width
    chains={}
    for _,key in ipairs(kinds) do
     local r,g,b=color(read,key)
@@ -551,7 +554,7 @@ return function(sr,Font,stock_font,stock_chains,report,locale,caption_style,lega
     chains[key]={name=source[1],width=source[2],height=source[3],ox=source[4],oy=source[5],
       vectors={{edge,r/255,g/255,b/255},{glow*(1-spread),r/255,g/255,b/255},
                {glow*spread,r/255,g/255,b/255},
-               {1,mode==3 and 1 or r/255,mode==3 and 1 or g/255,mode==3 and 1 or b/255}}}
+               {1,r/255,g/255,b/255}}}
    end
   end
   return font,chains

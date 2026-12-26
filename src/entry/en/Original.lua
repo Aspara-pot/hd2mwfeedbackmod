@@ -367,14 +367,26 @@ return function(options)
   private_free[#private_free+1]=q
  end
  local function recycle(v)
-  v.q=nil;v.deliver=nil;v.key=nil;v.source=nil;v.head_requested=nil;v.light_wait=nil
+  v.q=nil;v.deliver=nil;v.key=nil;v.source=nil;v.head_requested=nil;v.light_wait=nil;v.verified_wait=nil
   if #spare<32 then spare[#spare+1]=v end
  end
  local publish
+ -- A death snapshot must identify both the victim and its local killer.
+ -- A personal delta, weapon selection or nearby explosion cannot supply ownership.
+ function B.exact_death(e,p)
+  if not e or not p or e.local_killer~=true or e.enemy~=true or e.avatar or e.killer_self
+   or e.killer_entity==e.entity_id or e.entity_id==nil or e.entity_id==p.entity
+   or (e.observed~='dead_state' and e.observed~='corpse')then return false end
+  local r=options.rules.semantic[e.semantic_id]
+  if not r or r.id~=e.type or not (r.tier=='light' or r.tier=='medium' or r.tier=='heavy')then return false end
+  if type(p.peer)~='string'or p.peer==''then return false end
+  if e.killer_peer~=nil then return e.killer_peer==p.peer end
+  return type(p.entity)=='number'and p.entity>0 and p.entity==local_entity and e.killer_entity==p.entity
+ end
  local function mirror_matches(v,credit)
   if approved[v.key] or (B.closed and B.closed[v.key] and B.now-B.closed[v.key].at<=30)then return false end
   local delay=credit.at-v.at
-  return delay>=-.30 and delay<=.500001
+  return delay>=-.500001 and delay<=.500001
  end
  local function recover_typed(credit)
   if credit.left<=0 then return end
@@ -419,7 +431,11 @@ return function(options)
   end
   for i=#grace,1,-1 do
    local c=grace[i]
-   if B.now-c.at>.500001 then flush_generic(c);table.remove(grace,i)end
+   if B.now-c.at>.500001 then
+    if mid then retain_mirror()end
+    if mirror_pos>0 then recover_typed(c)end
+    flush_generic(c);table.remove(grace,i)
+   end
   end
   if B.now>approval_due then
    approval_due=math.huge
@@ -438,7 +454,7 @@ return function(options)
     reserve_shell(key,v.at);allowed=true
    end
    if allowed then deliver_pending(v)
-   elseif B.now-v.at>((v.q.vox or v.q.turret_credit) and .90 or v.q.suppress_feedback and .70 or (v.light_wait or v.q.semantic_id and recoverable[v.q.type]==v.q.semantic_id) and .500001 or .30)then
+   elseif B.now-v.at>((v.q.vox or v.q.turret_credit) and .90 or v.q.suppress_feedback and .70 or (v.verified_wait or v.light_wait or v.q.semantic_id and recoverable[v.q.type]==v.q.semantic_id) and .500001 or .30)then
     if not v.q.suppress_feedback then proof_stats.expired=proof_stats.expired+1 end
     if v.q.private_kill then release_private(v.q)end
     recycle(v)
@@ -450,7 +466,7 @@ return function(options)
    local dst=0
    for i=1,keep do
     local v=pending[i];local c=credits[1]
-    local light=v.light_wait and B.now-v.at>.30
+    local light=v.light_wait and not v.verified_wait and B.now-v.at>.30
     if light and c and v.head_requested and not B.has_head(v.key)then
      B.head_snapshot(v.q,provider,v.head_requested);v.head_requested=nil
     end
@@ -516,6 +532,11 @@ return function(options)
    q.local_killer and q.enemy and not q.suppress_feedback and not q.confirm_body and q.type==raw.type and q.semantic_id==raw.semantic_id then
    local ok,p=pcall(provider.player)
    v.light_wait=ok and type(p)=='table' and type(p.peer)=='string' and p.peer~='' and p.peer==raw.killer_peer
+  end
+  if not c and raw and q.private_kill and not recoverable[q.type] and raw.type==q.type
+   and raw.semantic_id==q.semantic_id and type(raw.time)=='number'then
+   local ok,p=pcall(provider.player)
+   v.verified_wait=ok and type(p)=='table' and B.exact_death(raw,p)
   end
   v.key=key;v.at=B.now;v.q=q;v.deliver=deliver;pending[#pending+1]=v
   if credits[1]then drain_proof()end
@@ -834,11 +855,11 @@ return function(options)
   end
   if (common or (name=='entity_died' and B.light_match(e) and B.has_head(namespace(e.mission)..'/'..tostring(e.entity_id)))) and name=='entity_died' and listener==B.fast_listener and B.fast_listener then
    if not finite(e.time)or not finite(m.now)or e.time>m.now or m.now-e.time>.20 then return end
-   if (recoverable[e.type]==e.semantic_id or (B.light_match(e) and B.has_head(namespace(e.mission)..'/'..tostring(e.entity_id)))) and e.local_killer==true and e.killer_self~=true and e.killer_entity~=e.entity_id
+   if (common or recoverable[e.type]==e.semantic_id or (B.light_match(e) and B.has_head(namespace(e.mission)..'/'..tostring(e.entity_id)))) and e.local_killer==true and e.killer_self~=true and e.killer_entity~=e.entity_id
     and (e.observed=='dead_state'or e.observed=='corpse')then
     local ok,p=pcall(D.player)
-    if ok and type(p)=='table' and type(p.peer)=='string' and p.peer~='' and p.peer==e.killer_peer then
-     if mid then retain_mirror()end
+    if ok and type(p)=='table' and type(p.peer)=='string' and p.peer~='' and (B.exact_death(e,p) or (p.peer==e.killer_peer and (recoverable[e.type]==e.semantic_id or B.light_match(e) and B.has_head(namespace(e.mission)..'/'..tostring(e.entity_id)))))then
+     if mid and (mid~=e.entity_id or mns~=namespace(e.mission))then retain_mirror()end
      mid,mns,mtype,msem,mat,mtime,mframe=e.entity_id,namespace(e.mission),e.type,e.semantic_id,B.now,e.time,e.frame
      local a,b=p.position,e.position;mx=nil
      if a and b and finite(a.x)and finite(a.y)and finite(a.z)and finite(b.x)and finite(b.y)and finite(b.z)then
@@ -884,9 +905,10 @@ return function(options)
   end
   if common then
    if name=='entity_killed'then
+    if e.killer_self or e.killer_entity==e.entity_id or not finite(e.time)or not finite(m.now)or e.time>m.now or m.now-e.time>.20 then return end
     if e.local_killer~=true then return end
     local ok,p=pcall(D.player)
-    if ok and type(p)=='table'and type(p.peer)=='string'and p.peer~=''and e.killer_peer==p.peer then
+    if ok and type(p)=='table'and type(p.peer)=='string'and p.peer~=''and (p.peer==e.killer_peer or B.exact_death(e,p))then
      local q
      if B.kill_listener and listener==B.kill_listener then
       local n=#private_free
@@ -1076,14 +1098,15 @@ return function(options)
     return
    end
    if grace[1] and q and (s.event=='entity_killed' or (q.body_signal=='death' and q.type==siege))
-    and q.semantic_id and (recoverable[q.type]==q.semantic_id or
+    and q.semantic_id and (ordinary or recoverable[q.type]==q.semantic_id or
      (B.light_match(e) and B.has_head(tostring(q.mission)..'/'..tostring(q.entity_id)))) and q.local_killer==true and q.enemy==true
     and e.avatar~=true and e.killer_self~=true and e.killer_entity~=q.entity_id
     and (e.observed=='dead_state'or e.observed=='corpse') and not credits[1]then
     local key=tostring(q.mission)..'/'..tostring(q.entity_id)
     local m=mission(D);local ok,p=pcall(D.player)
     if not approved[key] and m and finite(e.time) and finite(m.now) and m.now>=e.time and m.now-e.time<=.20
-     and ok and type(p)=='table' and type(p.peer)=='string' and p.peer~='' and p.peer==e.killer_peer then
+     and ok and type(p)=='table' and type(p.peer)=='string' and p.peer~='' and (p.peer==e.killer_peer or B.exact_death(e,p)) and
+     (not ordinary or recoverable[q.type]==q.semantic_id or B.exact_death(e,p) or B.light_match(e) and B.has_head(key))then
      for i=#grace,1,-1 do
       local c=grace[i]
       if B.now-c.at<=.500001 then
@@ -1993,16 +2016,13 @@ return function(S,Data,TempScope,Reporter,Theme)
  local variant_images={}
  for key,v in pairs(variants)do
   local source=meshes[v[1]].image
-  variant_images[key]={name='mods/codex/mw_kc_v04107/'..key,width=source.width,height=source.height,ox=source.ox,oy=source.oy}
+  variant_images[key]={name='mods/codex/mw_kc_v04107/'..key,texture=source.name,width=source.width,height=source.height,ox=source.ox,oy=source.oy}
  end
- -- Original artwork uses a different channel scale per texture.
+ -- Stock and custom masks share B black backing and A foreground.
  do
   local function tint(image,key)
-   local c=kc154[key];local z=key=='turret' and 3 or 1
-   local gain=palette[key][z]
-   local v={{1,0,0,0},{1,0,0,0},{1,0,0,0},{1,0,0,0}}
-   v[z]={1,c[1]/gain,c[2]/gain,c[3]/gain}
-   image.vectors=v
+   local c=kc154[key]
+   image.vectors={{0,0,0,0},{0,0,0,0},{1,0,0,0},{1,c[1]/255,c[2]/255,c[3]/255}}
   end
   for key,c in pairs(kc154)do tint(meshes[key].image,key);colors[key]=c end
   for key,item in pairs(variant_images)do tint(item,variants[key][2])end
@@ -2034,8 +2054,7 @@ return function(S,Data,TempScope,Reporter,Theme)
  local function prepare_glow_colors(images)
   for kind,image in pairs(images or{})do
    local v=glow_defaults[kind]and image.vectors and image.vectors[1]
-   if (kind=='turret' or (kind=='installation' and not meshes.installation.star157)) and v and not image.skill_shadow and
-     (image.name=='mods/codex/cod20_appearance_v069/fill_turret' or image.name=='mods/codex/cod20_appearance_v069/rim_turret' or image.name=='mods/codex/cod20_appearance_v069/fill_installation' or image.name=='mods/codex/cod20_appearance_v069/rim_installation')then
+   if v and not image.skill_shadow and image.name=='mods/codex/cod20_appearance_v069/fill_'..kind then
     -- R edge and near glow, G broad glow, B untinted shadow, A foreground.
     local c=image.vectors
     image.vectors={{v[1]+c[2][1]*.45,v[2],v[3],v[4]},c[3],{1,0,0,0},c[4]}
@@ -2814,7 +2833,7 @@ return function(S,Data,TempScope,Reporter,Theme)
    local tint=themed[icon.kind]
    local shape=themed[icon.shape]
    if tint and tint.vectors and shape and shape.vectors then
-    local mode=shape.name:match('/(fill)_') or shape.name:match('/(rim)_')
+    local mode=shape.name:match('/(fill)_')
     if mode then
      custom={name='mods/codex/mw_kc_v04107/'..mode..'_'..icon.art,texture=shape.name,
              width=shape.width,height=shape.height,ox=shape.ox,oy=shape.oy,vectors=tint.vectors,glow_color=tint.glow_color}
@@ -3653,7 +3672,7 @@ return function(R)
    xp.exit=exit;xp.noise_frame=exit>0 and math.floor(s.now*60)or 0;xp.entry_start=s.entry_start;xp.elapsed=age;xp.update_elapsed=update;xp.previous_text="+"..(s.previous_display_xp or 0);xp.visual_steps=s.visual_steps;xp.visual_serial=s.visual_serial or 0;xp.presentation_now=s.now;xp.priority_token=s.installation_priority
   end
   for _,row in ipairs(s.labels)do
-   local age=s.now-row.born;local out=smooth((s.now-math.max(row.born+label_hold,(row.merged_at or -100)+label_hold))/((1/3)/c.scroll_speed))
+   local age=s.now-math.max(row.born,row.merged_at or row.born);local out=smooth((s.now-math.max(row.born+label_hold,(row.merged_at or -100)+label_hold))/((1/3)/c.scroll_speed))
    local count=row.count or 1
    if row.display_language~=c.language or row.display_count~=count or row.display_en~=row.en then
     local text=(R.display_aliases and R.display_aliases[row.en])or row.en
@@ -6410,7 +6429,7 @@ return function(R)
   local speed=caption_speed(c)
   for _,row in ipairs(s.labels)do
    local age=math.max(0,s.now-row.born)
-   local motion_age=age*speed
+   local motion_age=math.max(0,s.now-math.max(row.born,row.merged_at or row.born))*speed
    local start,fade=caption_fade(row,speed)
    local alpha=1-clamp((s.now-start)/fade,0,1)
    if alpha>0 then
@@ -9116,7 +9135,7 @@ local KEY='__COD20_KILL_FEEDBACK_R01'
 if rawget(_G,KEY)then return rawget(_G,KEY)end
 local sr=rawget(_G,'stingray');local loader=rawget(_G,'CowboyBingusModLoader')or{};local previous=update;local previous_shutdown=shutdown
 if type(previous)~='function'then previous=function()end end
-local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.175',bitmap_preset=BitmapProfile.label,dev_revision='0.4.175',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
+local M={name="MW2019 &2023 KILL FEEDBACK",version='0.4.176',bitmap_preset=BitmapProfile.label,dev_revision='0.4.176',active=false,status='initializing',notes={},subscriptions={},runtime_status={}}
 if type(sr)~='table'then
  -- Dependencies are not ready yet. Never commit a permanently inactive singleton:
  -- a later load, once the loader and update chain exist, initializes normally.
